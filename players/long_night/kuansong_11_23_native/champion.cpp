@@ -1,0 +1,128 @@
+#include "knowledge.hpp"
+#include "numbered-sounds.hpp"
+#include <iostream>
+
+using namespace night;
+json frozenDecision(const json& input);
+
+json interval(const json& input,int begin,int end,const json& memory,int round,int turn){
+    json ob={{"player_id",input.at("player_id")},{"round",round},{"turn_id",turn},
+        {"legal_actions",input.at("legal_actions")},{"memory",memory}};
+    for(auto key:{"public_messages","private_messages"}){
+        json part=json::array();
+        for(const auto& m:input.at(key)){
+            int seq=m.at("seq");
+            if(begin<=seq && seq<end)part.push_back(m);
+        }
+        ob[key]=move(part);
+    }
+    for(auto key:{"numbered_sounds","numbered_terrain"}){
+        ob[key]=json::array();
+        for(const auto& cue:input.at(key))
+            if(cue.at("source")<end && cue.at("move")<end)ob[key].push_back(cue);
+    }
+    return ob;
+}
+
+json originalInput(const json& input){
+    if(!input.contains("previous_memory"))return input;
+    const auto& batch=input.at("previous_batch");
+    int cursor=input.at("previous_cursor"),round=batch.at("round"),seat=input.at("player_id");
+    for(auto key:{"numbered_sounds","numbered_terrain"})
+        for(const auto& cue:input.at(key))if(cue.at("move")<cursor && cue.at("source")>=cursor)return input;
+    int step=batch.at("step");
+    const string command=batch.at("command");
+    auto memory=input.at("previous_memory");
+    // Rebuild the original entry's proposal memory for skipped dispatches.
+    // Use only the actual receipts already visible at this decision.
+    if(command!="停止" && command.size()>3){
+        int remaining=int(command.size()/3)-1;
+        for(const auto& msg:input.at("public_messages")){
+            const int seq=msg.at("seq");
+            if(seq<cursor)continue;
+            const auto text=textOf(msg);
+            if(has(text,"在公屏选择方向") || has(text,"本回合的完整行动轨迹"))break;
+            if(!has(text,"[第 ") || numberAfter(text,"[第 ")!=step)continue;
+            if(!has(text,"向 "+command.substr((step-int(batch.at("step")))*3,3)+" 移动") || has(text,"碰撞【墙壁】"))break;
+            const int turn=(round-1)*2+seat+1;
+            auto next=interval(input,cursor,seq+1,memory,round,turn);
+            memory=frozenDecision(next).at("memory");
+            cursor=seq+1;
+            ++step;
+            if(--remaining==0)break;
+        }
+    }
+    return interval(input,cursor,input.at("cursor"),memory,input.at("round"),input.at("turn_id"));
+}
+
+json respond(json input) {
+    sound_receipts::index(input,textOf,numberAfter);
+    Record record(input);
+    sound_receipts::apply(record,input,MOVE,GRASS,WET,BERRY,MASKED);
+    Pool pool(record.ids);
+    Ensemble ensemble(pool,record);
+    json empty={{"facts",json::array()},{"hypotheses",json::array()}};
+    const auto addSounds=[&](json& analysis){
+        sound_receipts::grouped(input,"numbered_sounds","bearing",[&](const json& cue){
+            const int dir=cue.at("bearing");
+            analysis["facts"].push_back({{"text","第 "+to_string(int(cue.at("round")))+" 回合对手第 "+
+                to_string(int(cue.at("step")))+(dir>=0?" 步的声响私信指向"+bearings[dir]+"。":" 步收到了方向冲突的声响私信，该步方位待定。")},
+                {"evidence_seq",cue.at("evidence_seq")}});
+            const int last=input.value("cursor",0)-1;
+            if(last>cue.at("move") && std::find(cue.at("evidence_seq").begin(),cue.at("evidence_seq").end(),last)!=cue.at("evidence_seq").end())
+                analysis["soundReceipt"]={{"source",last},{"move",cue.at("move")},{"actor",record.pid^1},{"round",cue.at("round")},{"step",cue.at("step")}};
+        });
+        sound_receipts::grouped(input,"numbered_terrain","terrain",[&](const json& cue){
+            const int terrain=cue.at("terrain");
+            const string observation=terrain<0?"步收到相互冲突的心跳私信，地形待定。":
+                string("步的")+(terrain?"啪嗒声":"树丛声")+"被心跳掩盖。";
+            analysis["facts"].push_back({{"text","第 "+to_string(int(cue.at("round")))+" 回合本人第 "+
+                to_string(int(cue.at("step")))+" "+observation},{"evidence_seq",cue.at("evidence_seq")}});
+            if(cue.at("source")==input.value("cursor",0)-1 && cue.at("move")<cue.at("source"))
+                analysis["terrainReceipt"]={{"source",cue.at("source")},{"move",cue.at("move")},{"actor",record.pid},
+                    {"round",cue.at("round")},{"step",cue.at("step")}};
+        });
+    };
+    if(input.value("map_only",false)){
+        auto analysis=explain(record,pool,ensemble,empty);
+        addSounds(analysis);
+        return {{"mapOnly",true},{"analysis",move(analysis)}};
+    }
+    json result=frozenDecision(originalInput(input));
+    auto analysis=explain(record,pool,ensemble,result.at("knowledge"));
+    addSounds(analysis);
+    analysis["calculation"]=result.at("calculation");
+    if(result.contains("stopComparison")){
+        analysis["stopComparison"]=result.at("stopComparison");
+        result.erase("stopComparison");
+    }
+    analysis["mapSource"]="宽松 C++ 按本席可见前缀复算";
+    const bool complete=record.fromStart && !record.recovery && !ensemble.pruned && ensemble.valid && !ensemble.states.empty();
+    const bool together=record.round>1 && complete && all_of(ensemble.states.begin(),ensemble.states.end(),
+        [](const State& s){return s.phase[0]==0 && s.phase[1]==0 && s.pos[0]==s.pos[1];});
+    Planner mapPlanner(pool,record,ensemble);
+    auto route=input.value("allow_batch",false) && !together?mapPlanner.confirmedRoute():pair<string,bool>{};
+    const auto& legal=input.at("legal_actions");
+    if(together && find(legal.begin(),legal.end(),"停止")!=legal.end()){
+        result["action"]="停止";
+        result["reason"]="所有相容状态中双方都在当前格，停止即可点杀。";
+        analysis["calculation"]["stages"].push_back({{"name","同格核验"},{"action","停止"},{"reason",result["reason"]}});
+    }else if(!route.first.empty() && find(legal.begin(),legal.end(),route.first.substr(0,3))!=legal.end()){
+        string reason=route.second?"所有相容状态中，该路线抵达逃生舱。":"所有相容状态中，该路线抵达对手所在格。";
+        if(!route.second){
+            const auto wall=mapPlanner.captureEndingWall(route.first);
+            if(!wall.empty()){
+                route.first+=wall;
+                reason+="末方向有确定的墙，撞墙即在目标格结束行动并点杀。";
+            }
+        }
+        analysis["calculation"]["stages"].push_back({{"name",route.first.size()>3?"确定终点的合并发令":"确定终点的通路核验"},{"action",route.first},{"reason",reason}});
+        result["reason"]=reason;
+        result["action"]=route.first;
+    }
+    result["analysis"]=move(analysis);
+    result["memory_schema"]="astra-seat-v1";
+    result.erase("calculation");
+    result.erase("knowledge");
+    return result;
+}

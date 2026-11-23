@@ -8,11 +8,14 @@ from contextlib import contextmanager
 
 
 @contextmanager
-def referee(binary, images, seed, diagnostics):
+def referee(binary, images, seed, diagnostics, renderer=None):
     images.mkdir()
+    original_renderer = str(binary.parent / "markdown2image")
     with diagnostics.open("w", encoding="utf-8") as errors:
         proc = subprocess.Popen([binary, binary.parent / "plugins", images], cwd=images,
-                                env={**os.environ, "KUANSONG_SEED": str(seed), "KUANSONG_RENDERER": str(binary.parent / "markdown2image")},
+                                env={**os.environ, "KUANSONG_SEED": str(seed),
+                                     "KUANSONG_RENDERER": str(renderer) if renderer else original_renderer,
+                                     "KUANSONG_ORIGINAL_RENDERER": original_renderer},
                                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errors,
                                 text=True, encoding="utf-8", start_new_session=True)
         frames = queue.Queue()

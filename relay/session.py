@@ -23,7 +23,7 @@ def append(stream, data):
     print(json.dumps(data, ensure_ascii=False, allow_nan=False), file=stream, flush=True)
 
 
-def run(binary, strategies, seed, folder, timeout):
+def run(binary, strategies, seed, folder, timeout, renderer=None):
     folder.mkdir(parents=True, exist_ok=False)
     start = time.monotonic()
     cpu_start = time.thread_time()
@@ -39,13 +39,14 @@ def run(binary, strategies, seed, folder, timeout):
                 handles[seat] = stack.enter_context(algorithm(path))
                 logs[seat] = stack.enter_context((folder / f"trace-{seat}.jsonl").open("x", encoding="utf-8"))
             events = stack.enter_context((folder / "events.jsonl").open("x", encoding="utf-8"))
-            receive, send = stack.enter_context(referee(binary, folder / "images", seed, folder / "referee.log"))
+            receive, send = stack.enter_context(referee(binary, folder / "images", seed, folder / "referee.log", renderer))
             ready = receive(timeout)
             commit = (ROOT / "lgtbot.commit").read_text().strip()
             if ready.get("type") != "ready" or ready["commit"] != commit:
                 raise ValueError("referee version mismatch")
             result.update(commit=commit, referee_sha256=fingerprint(binary),
                           plugin_sha256=fingerprint(binary.parent / "plugins/long_night/libgame.so"),
+                          public_sheet_renderer_sha256=fingerprint(renderer) if renderer else None,
                           core_sha256=fingerprint(binary.parent/"libbot_core.so"),
                           game_runner_sha256=fingerprint(binary.parent/"match_game_runner"),
                           options={"mode":"幻变","size":9,"capture":"上家","point_capture":True})
@@ -61,7 +62,7 @@ def run(binary, strategies, seed, folder, timeout):
                     raise TimeoutError("match deadline")
                 frame = receive(remaining)
                 if frame["type"] == "message":
-                    local_images(frame, folder / "images", binary.parent / "pool_reader")
+                    local_images(frame, folder / "images", binary.parent / "pool_reader", renderer is not None)
                 append(events, frame)
                 kind = frame["type"]
                 if kind == "message":

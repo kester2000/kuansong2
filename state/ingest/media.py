@@ -24,7 +24,7 @@ def describe_image(path, reader, opening):
     return part
 
 
-def local_images(frame, folder, reader):
+def local_images(frame, folder, reader, public_labels=False):
     opening = opening_sheet(frame["parts"])
     for i,part in enumerate(frame["parts"]):
         if "image" not in part:
@@ -32,6 +32,11 @@ def local_images(frame, folder, reader):
         path = Path(part["image"]).resolve()
         # Only generated artifacts inside this match may enter its archive.
         if path.is_relative_to(folder) and path.is_file():
-            frame["parts"][i] = describe_image(path,reader,opening)
+            labels = path.with_suffix(".labels.json")
+            if opening and frame["scope"] == "public" and public_labels and labels.is_file():
+                frame["parts"][i] = {"image":hashlib.sha256(path.read_bytes()).hexdigest(),
+                                     "blocks":json.loads(labels.read_text(encoding="utf-8")), "confidence":"high"}
+            else:
+                frame["parts"][i] = describe_image(path,reader,opening)
         else:
             frame["parts"][i] = {"image":"unavailable"}

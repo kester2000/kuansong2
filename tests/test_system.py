@@ -4,7 +4,7 @@ import os
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, patch
 
 from field.record import Journal
 from field.session import Session, normalize
@@ -54,6 +54,35 @@ class FieldTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.db.flag("paused"),"")
         summary = export(self.path,self.root/"summary.json")
         self.assertEqual(summary,{"events":3,"decisions":1,"acknowledged":1})
+
+    async def test_markdown_turn_uses_structured_mention(self):
+        turn = ("请 [0号：[@宽松](mqqapi://markdown/mention?at_type=1&at_tinyid=123)] "
+                "在公屏选择方向移动（等待时间 120 秒）")
+        await self.session.ingest(self.opening,self.driver)
+        await self.session.ingest(message(2,turn),self.driver)
+        await self.session.ingest(message(3,("9",),turn),self.driver)
+        self.driver.send_group.assert_not_awaited()
+
+        await self.session.ingest(message(4,("1",),turn),self.driver)
+        self.driver.send_group.assert_awaited_once_with("3","停止")
+        self.assertEqual(self.session.table.public.positions["self"],0)
+        self.assertEqual(self.db.db.execute("SELECT seq,receipt FROM actions").fetchall(),
+                         [(4,"receipt-1")])
+        view = json.loads(self.db.db.execute("SELECT view FROM actions WHERE seq=4").fetchone()[0])
+        self.assertEqual(view["observations"][-1]["parts"][:2],[{"text":"请 [0号："},{"mention":"self"}])
+
+    async def test_opening_sheet_reads_only_the_qq_markdown_image(self):
+        await self.session.ingest(self.opening,self.driver)
+        with patch("field.media.fetch_opening_png",return_value=b"png") as fetch, patch(
+                "field.media.describe_image",return_value={"image":"digest","blocks":["4","E1"],"confidence":"high"}):
+            text = "本局游戏人数为 2 人，逃生舱数量为 1 个。\n本局可能出现的区块\n"
+            await self.session.ingest(message(2,text+"![图](https://example.org/not-the-sheet)"),self.driver)
+            fetch.assert_not_called()
+            self.assertEqual(self.session.table.public.pool,[])
+            await self.session.ingest(message(3,text+"![图](https://qqbot.ugcimg.cn/opening.png)"),self.driver)
+            fetch.assert_called_once_with("https://qqbot.ugcimg.cn/opening.png")
+        self.assertEqual(self.session.table.public.pool,["4","E1"])
+        self.assertNotIn("ugcimg",self.session.table.history["self"][-1]["parts"][0]["text"])
 
     async def test_unknown_receipt_survives_restart(self):
         self.driver.send_group.side_effect = TimeoutError()

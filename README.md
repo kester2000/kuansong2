@@ -13,7 +13,7 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
 
-构建脚本校验 `lgtbot.commit`，应用 `patches/lgtbot-linux.patch` 并构建裁判、子进程、Qt 渲染器、区块识别器及三种座位策略。已有本机上游源码时可设置 `LGTBOT_LOCAL_SOURCE`，从本机读取依赖的固定提交。上游子模块配置使用 GitHub SSH URL，在线拉取时需可访问相应仓库。
+构建脚本校验 `lgtbot.commit`，应用 `patches/lgtbot-linux.patch` 并构建裁判、子进程、Qt 渲染器、区块识别器和座位策略。已有本机上游源码时可设置 `LGTBOT_LOCAL_SOURCE`，从本机读取依赖的固定提交。在线拉取子模块需要能够访问上游仓库。
 
 ## 本地对局与复盘
 
@@ -25,6 +25,14 @@ python3 -m bench.profile --width 1 2 4 8 16
 ```
 
 实验结果写入 `results/<批次>/<局号>-<尝试号>/`。其中 `result.json` 保存得分、排名、故障、种子、构建标识和耗时。`events.jsonl` 保存裁判消息与回执，`trace-座位.jsonl` 保存该座位的逐步视图、动作、候选和预期。单局报告可用 `python3 -m review.report 对局目录 --output 报告路径` 导出，包含候选动作、评分、预期、实际观察和转折点。已有轨迹可用 `python3 -m review.replay 轨迹路径 策略程序路径` 重放。修改协议后运行 `python3 tools/generate_contracts.py` 更新 Python 和 C++ 类型。
+
+多策略两两对战可用 `python3 -m bench.round_robin`。默认每组对手使用同样的 25 个种子，每个种子交换席位各跑一局。赛程从本地裁判公开开局图的原始编号提取区块池，保留原图和逐步轨迹。其余图片使用占位图，适用于只读文字和区块编号的参赛策略。
+
+```sh
+python3 -m bench.round_robin \
+  build/linux-players/long_night/{kuansong_11_23,kuansong_old,greedy_walk,random_walk,stop_baseline} \
+  --jobs 8 --output results/long-night-league
+```
 
 ## QQ 实战
 

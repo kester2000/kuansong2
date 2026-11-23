@@ -1,8 +1,17 @@
 cmake_minimum_required(VERSION 3.14)
 project(kuansong_players LANGUAGES CXX)
-foreach(strategy stop_baseline random_walk greedy_walk)
+foreach(strategy stop_baseline random_walk greedy_walk kuansong_11_23 kuansong_old)
 add_executable(${strategy} long_night/${strategy}.cpp)
 target_compile_features(${strategy} PRIVATE cxx_std_20)
 target_include_directories(${strategy} PRIVATE ../third_party)
 set_target_properties(${strategy} PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/long_night")
 endforeach()
+
+set(release_source long_night/kuansong_11_23_native)
+target_sources(kuansong_11_23 PRIVATE ${release_source}/champion.cpp ${release_source}/frozen.cpp)
+target_include_directories(kuansong_11_23 PRIVATE ${release_source} ${release_source}/core)
+target_compile_definitions(kuansong_11_23 PRIVATE ASTRA_TRACE_LAYERS
+    ASTRA_RELEASE_NAME="宽松 C++ · Astra 交权搜索与首轮探索")
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+target_compile_options(kuansong_11_23 PRIVATE -O2)
+endif()

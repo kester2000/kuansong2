@@ -2,13 +2,27 @@
 import re
 
 TURN = re.compile(r"请\s*(?:\[\d+号：)?@([^\s\]]+)\]?\s+在公屏选择方向移动")
+MARKDOWN_TURN = re.compile(
+    r"(\s*请\s*(?:\[\d+号：)?)\[@[^\]\r\n]+\]"
+    r"\(mqqapi://markdown/mention\?[^)\r\n]+\)(\]?\s+在公屏选择方向移动)"
+)
 WALLS = re.compile(r"[空墙]{4}")
 SEAT = re.compile(r"\[(\d+)号：@([^\s\]]+)\]")
 
 
+def canonical_turn_parts(parts):
+    if parts and "mention" in parts[0] and all("text" in part for part in parts[1:]):
+        body = "".join(part["text"] for part in parts[1:])
+        turn = MARKDOWN_TURN.match(body)
+        if turn:
+            # The leading OneBot mention identifies the player. The link label is a display name.
+            return [{"text":turn[1]}, parts[0], {"text":turn[2]+body[turn.end():]}]
+    return parts
+
+
 def text_of(parts):
     return "".join(p["text"] if "text" in p else "@"+p["mention"] if "mention" in p else ""
-                   for p in parts)
+                   for p in canonical_turn_parts(parts))
 
 
 def update_public(state, text, parts):

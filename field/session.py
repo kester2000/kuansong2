@@ -5,6 +5,7 @@ from contextlib import ExitStack
 
 from runtime.process.player import decide, player
 from state.table import Table
+from state.games.long_night.parser import canonical_turn_parts
 from field.media import enrich
 from field.controls import Controls
 from runtime.alert import alert
@@ -31,7 +32,7 @@ def normalize(raw, config):
         elif segment["type"] == "image":
             parts.append({"image":hashlib.sha256(str(data.get("file","")).encode()).hexdigest()})
     return {"type":"message","scope":"private" if private else "public",
-            "target":"self" if private else None,"parts":parts}
+            "target":"self" if private else None,"parts":parts if private else canonical_turn_parts(parts)}
 
 
 class Session:
