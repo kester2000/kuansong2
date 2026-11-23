@@ -1,0 +1,14 @@
+[Unit]
+Description=Kuansong field player
+After=network-online.target
+
+[Service]
+User=kuansong
+WorkingDirectory=/opt/kuansong
+ExecStart=/opt/kuansong/.venv/bin/python -m field.cli --config private/config/field.toml
+Restart=on-failure
+RestartSec=3
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

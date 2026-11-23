@@ -1,0 +1,6 @@
+/private/
+/build/
+/results/
+/recordings/
+__pycache__/
+/.venv/

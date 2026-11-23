@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "version",
+    "game",
+    "seat",
+    "can_act",
+    "event_id",
+    "observations"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "game": {
+      "const": "long_night"
+    },
+    "seat": {
+      "type": "string"
+    },
+    "can_act": {
+      "const": true
+    },
+    "event_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "event_id",
+          "scope",
+          "parts"
+        ],
+        "properties": {
+          "event_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "scope": {
+            "enum": [
+              "public",
+              "private"
+            ]
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "text"
+                  ],
+                  "properties": {
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "mention"
+                  ],
+                  "properties": {
+                    "mention": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "image"
+                  ],
+                  "properties": {
+                    "image": {
+                      "type": "string"
+                    },
+                    "blocks": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "confidence": {
+                      "enum": [
+                        "medium",
+                        "high"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "step": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "walls": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "pattern": "^[空墙]{4}$"
+    },
+    "round": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "block_pool": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "exits": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "pool_confidence": {
+      "enum": [
+        null,
+        "medium",
+        "high"
+      ]
+    },
+    "target_position": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false
+}

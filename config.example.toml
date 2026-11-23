@@ -1,0 +1,27 @@
+[field]
+account = "10001"
+group = "10002"
+# 多群待命时用 groups = ["10002","10004"] 替换 group，groups = [] 表示账号所在的全部群。
+referee = "10003"
+url = "ws://127.0.0.1:3001/"
+token = ""
+auto_join = false
+at_referee = false
+reader = "build/linux/pool_reader"
+image_root = ""
+player = "build/linux-players/long_night/greedy_walk"
+data = "private/data"
+webhook = ""
+
+[field.controls]
+prefixes = ["#宽松"]
+referee_prefix = "/"
+enabled = true
+confirm = true
+allow_group_members = true
+allow_from = []
+admin_ids = []
+rate_per_minute = 6
+reply_to = "group"
+quote = true
+at_sender = true

@@ -1,0 +1,63 @@
+{
+  "seats": [
+    "A",
+    "B"
+  ],
+  "events": [
+    {
+      "id": 1,
+      "scope": "private",
+      "target": "A",
+      "parts": [
+        {
+          "text": "A 的合成墙壁观察"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "scope": "public",
+      "parts": [
+        {
+          "text": "请 "
+        },
+        {
+          "mention": "A"
+        },
+        {
+          "text": " 在公屏选择方向移动（等待时间 120 秒）"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "scope": "public",
+      "parts": [
+        {
+          "text": "请 "
+        },
+        {
+          "mention": "B"
+        },
+        {
+          "text": " 在公屏选择方向移动（等待时间 120 秒）"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "scope": "public",
+      "parts": [
+        {
+          "text": "请 "
+        },
+        {
+          "mention": "A"
+        },
+        {
+          "text": " 在公屏选择方向移动（等待时间 120 秒）"
+        }
+      ]
+    }
+  ]
+}

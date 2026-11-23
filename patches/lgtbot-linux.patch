@@ -1,0 +1,274 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 526af81..fa35bb0 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -210,7 +210,9 @@ if (WITH_TOOLS)
+   add_subdirectory(tools)
+ endif()
+ 
+-if (WITH_GAMES)
++if (KUANSONG_LONG_NIGHT_ONLY)
++  add_subdirectory(games)
++elseif (WITH_GAMES)
+   add_subdirectory(third_party/necessary-and-unnecessary-tiles)
+   include_directories(${CMAKE_CURRENT_SOURCE_DIR}/third_party/necessary-and-unnecessary-tiles)
+   find_package(pybind11 QUIET)
+diff --git a/bot_core/CMakeLists.txt b/bot_core/CMakeLists.txt
+index 260fea1..148fbc3 100644
+--- a/bot_core/CMakeLists.txt
++++ b/bot_core/CMakeLists.txt
+@@ -306,3 +306,9 @@ if (WITH_TEST)
+   set_target_properties(test_chaos PROPERTIES ENABLE_EXPORTS ON)
+   add_test(NAME test_chaos COMMAND test_chaos)
+ endif()
++if (KUANSONG_LONG_NIGHT_ONLY)
++  execute_process(COMMAND git rev-parse HEAD WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}" OUTPUT_VARIABLE base_commit OUTPUT_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL ANY)
++  add_executable(kuansong_cli ../tools/kuansong_cli.cc)
++  target_link_libraries(kuansong_cli PRIVATE bot_core)
++  target_compile_definitions(kuansong_cli PRIVATE KUANSONG_BASE_COMMIT="${base_commit}")
++endif()
+diff --git a/bot_core/bot_core.h b/bot_core/bot_core.h
+index f9da191..14aa475 100644
+--- a/bot_core/bot_core.h
++++ b/bot_core/bot_core.h
+@@ -154,6 +154,7 @@ typedef struct
+     //   - `messages`: The messages sent by the user.
+     //   - `size`: The size of the buffer.
+     void (*handle_messages)(void* handler, const char* id, const int is_to_user, const LGTBot_Message* messages, const size_t size);
++    void (*game_score)(void*, const char* user, long long score, int last);
+ } LGTBot_Callback;
+ 
+ typedef struct
+diff --git a/bot_core/bot_ctx.h b/bot_core/bot_ctx.h
+index 99f0cd0..2e60723 100644
+--- a/bot_core/bot_ctx.h
++++ b/bot_core/bot_ctx.h
+@@ -32,6 +32,9 @@ class BotCtx
+     static std::variant<BotCtx*, const char*> Create(const LGTBot_Option& options);
+ 
+     ~BotCtx();
++    void ReportScore(const char* uid, long long score, bool last) const {
++        if (callbacks_.game_score) callbacks_.game_score(handler_, uid, score, last);
++    }
+ 
+     lgtbot::core::match::MatchManager& match_manager() { return match_manager_; }
+ 
+diff --git a/bot_core/image.h b/bot_core/image.h
+index c63cd21..74e1caa 100644
+--- a/bot_core/image.h
++++ b/bot_core/image.h
+@@ -33,7 +33,7 @@ inline bool enable_markdown_to_image = false;
+ inline bool enable_markdown_to_image = true;
+ #endif
+ 
+-inline const std::string k_markdown2image_path = (std::filesystem::current_path() / "markdown2image").string(); // TODO: config
++inline const std::string k_markdown2image_path = std::getenv("KUANSONG_RENDERER") ? std::getenv("KUANSONG_RENDERER") : (std::filesystem::current_path() / "markdown2image").string(); // TODO: config
+ 
+ #ifndef _WIN32
+ 
+diff --git a/bot_core/match/match_lobby.cc b/bot_core/match/match_lobby.cc
+index 3a70043..14cc054 100644
+--- a/bot_core/match/match_lobby.cc
++++ b/bot_core/match/match_lobby.cc
+@@ -1,3 +1,4 @@
++#include "utility/bench_seed.h"
+ // Copyright (c) 2018-present, Chang Liu <github.com/slontia>. All rights reserved.
+ //
+ // This source code is licensed under LGPLv2 (found in the LICENSE file).
+@@ -170,8 +171,7 @@ void MatchLobby::RebuildPlayerCache_() const
+         player_cache_.player_ids.emplace_back(cid);
+     }
+     if (ctx_.game_handle.Info().shuffled_player_id_) {
+-        std::random_device rd;
+-        std::mt19937 g(rd());
++        std::mt19937 g(lgtbot::BenchSeed());
+         std::shuffle(player_cache_.player_ids.begin(), player_cache_.player_ids.end(), g);
+     }
+     player_cache_.players_for_child.reserve(player_cache_.player_ids.size());
+diff --git a/bot_core/match/match_running.cc b/bot_core/match/match_running.cc
+index 793625d..a678c1c 100644
+--- a/bot_core/match/match_running.cc
++++ b/bot_core/match/match_running.cc
+@@ -495,6 +495,10 @@ void MatchRunning::ApplyChildGameOverFromScores(const lgtbot::ipc::GameOverResp&
+         }
+         sender << "感谢诸位参与！";
+ 
++        for (size_t i = 0; i < user_game_scores.size(); ++i) {
++            const auto& [uid, score] = user_game_scores[i];
++            ctx_.bot.ReportScore(uid.GetCStr(), score, i + 1 == user_game_scores.size());
++        }
+         assert(user_game_scores.size() == users_.size());
+         std::sort(user_game_scores.begin(), user_game_scores.end(),
+                 [](const auto& _1, const auto& _2) { return _1.second > _2.second; });
+diff --git a/bot_core/msg_sender.cc b/bot_core/msg_sender.cc
+index 6896a9a..f034931 100644
+--- a/bot_core/msg_sender.cc
++++ b/bot_core/msg_sender.cc
+@@ -4,6 +4,7 @@
+ 
+ #include "msg_sender.h"
+ 
++#include <atomic>
+ #include <filesystem>
+ #include <sstream>
+ 
+@@ -58,11 +59,13 @@ void AppendMarkdown(std::vector<OutMessage>& out, const std::string& image_path,
+         return;
+     }
+     std::stringstream ss;
+-    ss << std::this_thread::get_id();
++    static std::atomic<uint64_t> sequence{0};
++    ss << std::this_thread::get_id() << "_" << ++sequence;
+     OutMessage pending;
+     pending.text_ = (std::filesystem::path(image_path) / "gen" / ss.str() += ".png").string();
+     pending.type_ = LGTBot_MessageType::LGTBOT_MSG_IMAGE;
+-    MarkdownToImage(markdown.content_.c_str(), pending.text_.c_str(), markdown.width_);
++    if (MarkdownToImage(markdown.content_.c_str(), pending.text_.c_str(), markdown.width_) != 0 ||
++        !std::filesystem::is_regular_file(pending.text_)) return;
+     out.push_back(std::move(pending));
+ }
+ 
+diff --git a/games/CMakeLists.txt b/games/CMakeLists.txt
+index 3e6e91e..0392ca9 100644
+--- a/games/CMakeLists.txt
++++ b/games/CMakeLists.txt
+@@ -13,6 +13,9 @@ set(CMAKE_CXX_STANDARD 23)
+ 
+ file(GLOB GAME_DIRS ${CMAKE_CURRENT_SOURCE_DIR}/*)
+ 
++if(KUANSONG_LONG_NIGHT_ONLY)
++  set(GAME_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/long_night")
++endif()
+ include_directories(${CMAKE_CURRENT_SOURCE_DIR}/../)
+ 
+ if (WITH_GLOG)
+diff --git a/games/long_night/board.h b/games/long_night/board.h
+index 5579324..b51b4ae 100644
+--- a/games/long_night/board.h
++++ b/games/long_night/board.h
+@@ -1,3 +1,4 @@
++#include "utility/bench_seed.h"
+ 
+ struct GetBoardOptions {
+     bool with_player = true;
+@@ -10,7 +11,7 @@ class Board
+ {
+   public:
+     Board(string image_path, const Texture image_texture, const BlockMode mode, const vector<string>& custom_blocks)
+-        : image_path_(std::move(image_path)), image_texture_(image_texture), block_mode(mode), g(std::random_device{}()), unitMaps(mode, g, custom_blocks) {}
++        : image_path_(std::move(image_path)), image_texture_(image_texture), block_mode(mode), g(lgtbot::BenchSeed()), unitMaps(mode, g, custom_blocks) {}
+ 
+     // 随机引擎
+     std::mt19937 g;
+diff --git a/games/long_night/mygame.cc b/games/long_night/mygame.cc
+index 9990e6d..5719d5c 100644
+--- a/games/long_night/mygame.cc
++++ b/games/long_night/mygame.cc
+@@ -1,3 +1,4 @@
++#include "utility/bench_seed.h"
+ // Copyright (c) 2018-present, JiaQi Yu <github.com/tiedanGH>. All rights reserved.
+ //
+ // This source code is licensed under LGPLv2 (found in the LICENSE file).
+@@ -383,7 +384,7 @@ class MainStage : public MainGameStage<RoundStage>
+     
+     void FirstStageFsm(SubStageFsmSetter setter) override
+     {
+-        srand((unsigned int)time(NULL));
++        srand(lgtbot::BenchSeed());
+ 
+         // 调试：用于生成全部地图列表
+         // Global().SaveMarkdown(board.GetAllBlocksInfo(SpecialEvent::NONE, true, BlockMode::CRAZY), ((GRID_SIZE + WALL_SIZE) * 16 + 40) * 2);
+diff --git a/tools/kuansong_cli.cc b/tools/kuansong_cli.cc
+new file mode 100644
+index 0000000..d817267
+--- /dev/null
++++ b/tools/kuansong_cli.cc
+@@ -0,0 +1,72 @@
++#include "bot_core/bot_core.h"
++#include <nlohmann/json.hpp>
++#include <unistd.h>
++#include <cstdio>
++#include <iostream>
++#include <mutex>
++#include <string>
++
++using nlohmann::json;
++namespace {
++FILE* protocol;
++std::mutex output_lock;
++int sequence = 0;
++json scores = json::object();
++
++void emit(json event) {
++    std::lock_guard guard(output_lock);
++    event["version"] = 1;
++    event["id"] = ++sequence;
++    std::fprintf(protocol, "%s\n", event.dump().c_str());
++    std::fflush(protocol);
++}
++void messages(void*, const char* target, int priv, const LGTBot_Message* parts, size_t count) {
++    json body = json::array();
++    for (size_t i = 0; i < count; ++i) {
++        const char* kind = "text";
++        switch (parts[i].type_) {
++        case LGTBOT_MSG_TEXT: case LGTBOT_MSG_USER_NAME: break;
++        case LGTBOT_MSG_USER_MENTION: kind = "mention"; break;
++        case LGTBOT_MSG_IMAGE: kind = "image"; break;
++        }
++        body.push_back({{kind, parts[i].str_}});
++    }
++    emit({{"type","message"},{"scope",priv ? "private" : "public"},
++          {"target",priv ? json(target) : json(nullptr)},{"parts",body}});
++}
++void score(void*, const char* user, long long value, int last) {
++    scores[user] = value;
++    if (last) emit({{"type","settlement"},{"scores",scores}});
++}
++}
++
++int main(int argc, char** argv) {
++    if (argc != 3) return 2;
++    protocol = fdopen(dup(STDOUT_FILENO), "w");
++    if (!protocol || dup2(STDERR_FILENO, STDOUT_FILENO) < 0) return 2;
++    auto opt = LGTBot_InitOptions();
++    opt.game_path_ = argv[1];
++    opt.image_path_ = argv[2];
++    opt.callbacks_.get_user_name = [](void*, char* buf, size_t n, const char* u){ std::snprintf(buf,n,"%s",u); };
++    opt.callbacks_.get_user_name_in_group = [](void*, char* buf, size_t n, const char*, const char* u){ std::snprintf(buf,n,"%s",u); };
++    opt.callbacks_.download_user_avatar = [](void*, const char*, const char*){ return 0; };
++    opt.callbacks_.handle_messages = messages;
++    opt.callbacks_.game_score = score;
++    const char* err = nullptr;
++    auto bot = LGTBot_Create(&opt,&err);
++    if (!bot) { std::cerr << (err ? err : "initialization failed") << '\n'; return 1; }
++    emit({{"type","ready"},{"commit",KUANSONG_BASE_COMMIT}});
++    int status = 0;
++    try {
++        for (std::string line; std::getline(std::cin,line);) {
++            auto req = json::parse(line);
++            if (req.at("version") != 1) throw std::runtime_error("protocol version");
++            auto uid = req.at("seat").get<std::string>();
++            auto cmd = req.at("command").get<std::string>();
++            auto rc = LGTBot_HandlePublicRequest(bot,"bench",uid.c_str(),cmd.c_str());
++            emit({{"type","ack"},{"request",req.at("request")},{"code",static_cast<int>(rc)}});
++        }
++    } catch (const std::exception& e) { std::cerr << e.what() << '\n'; status = 2; }
++    LGTBot_Release(bot);
++    return status;
++}
+diff --git a/utility/bench_seed.h b/utility/bench_seed.h
+new file mode 100644
+index 0000000..ba9cf9c
+--- /dev/null
++++ b/utility/bench_seed.h
+@@ -0,0 +1,10 @@
++#pragma once
++#include <cstdlib>
++#include <random>
++
++namespace lgtbot {
++inline unsigned int BenchSeed() {
++    const char* seed = std::getenv("KUANSONG_SEED");
++    return seed ? static_cast<unsigned int>(std::stoul(seed)) : std::random_device{}();
++}
++}

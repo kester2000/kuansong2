@@ -1,0 +1,1 @@
+区块识别器取自宽松旧版 games/long-night/astra/core/pool-reader.cpp。颜色签名取自 games/long-night/vendor/long-night/block-signatures.json，由 LGTBot 的 tool_block_exporter 和 markdown2image 渲染 71 个区块后采样生成。规则及资源许可见 lgtbot/LICENSE。

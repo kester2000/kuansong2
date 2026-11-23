@@ -1,0 +1,45 @@
+# 宽松 2.0
+
+宽松使用两个入口参与漫漫长夜。本地实验启动固定版本的 LGTBot 裁判，每个 AI 座位运行一个独立 C++ 进程。实战入口连接 SnowLuma，按同一个局面契约向本账号的策略发出决策请求。完整规划、决策编号及变更记录见 [开发文档](docs/development.md)。
+
+## Linux 构建
+
+使用 Python 3.11 或以上版本、支持 C++23 的编译器（裁判游戏使用 C++23）、CMake、Ninja、Git、binutils、Protobuf 开发库和 protoc、gflags、SQLite、libpng、Qt WebEngine Widgets 开发库及 bubblewrap。Qt 离屏渲染须在运行账户下可用。实战驱动额外依赖 Python websockets。
+
+```sh
+git submodule update --init lgtbot
+bash tools/build-linux.sh
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
+
+构建脚本校验 `lgtbot.commit`，应用 `patches/lgtbot-linux.patch` 并构建裁判、子进程、Qt 渲染器、区块识别器及三种座位策略。已有本机上游源码时可设置 `LGTBOT_LOCAL_SOURCE`，从本机读取依赖的固定提交。上游子模块配置使用 GitHub SSH URL，在线拉取时需可访问相应仓库。
+
+## 本地对局与复盘
+
+```sh
+python3 -m bench.cli --player build/linux-players/long_night/greedy_walk --player build/linux-players/long_night/random_walk --seed 42 -n 4 --jobs 2 --rotate
+python3 -m tools.acceptance
+TEST_PLAYER=build/linux-players/long_night/stop_baseline .venv/bin/python -m unittest discover -s tests -v
+python3 -m bench.profile --width 1 2 4 8 16
+```
+
+实验结果写入 `results/<批次>/<局号>-<尝试号>/`。其中 `result.json` 保存得分、排名、故障、种子、构建标识和耗时。`events.jsonl` 保存裁判消息与回执，`trace-座位.jsonl` 保存该座位的逐步视图、动作、候选和预期。单局报告可用 `python3 -m review.report 对局目录 --output 报告路径` 导出，包含候选动作、评分、预期、实际观察和转折点。已有轨迹可用 `python3 -m review.replay 轨迹路径 策略程序路径` 重放。修改协议后运行 `python3 tools/generate_contracts.py` 更新 Python 和 C++ 类型。
+
+## QQ 实战
+
+群内发送 `#宽松 帮助` 查看指令。常用操作为 `#宽松 加入`、`#宽松 退出` 和 `#宽松 战绩`。管理员、指令别名、单机限制与回复设置见[开发文档](docs/development.md#10-群指令兼容)。
+
+实战使用 OneBot v11 WebSocket 协议连接 SnowLuma。配置可用 `group` 指定一个群，也可用 `groups` 指定多个群，空列表表示账号所在的全部群。多群待命共用一个账号的对局占用。
+
+新建 `private/config/`，将 `config.example.toml` 复制到 `private/config/field.toml`，填写本账号、目标群、裁判账号、WebSocket 地址和令牌。默认由账号自行入座；启用 `auto_join` 后，框架会对可信裁判的漫漫长夜报名公告发送一次加入指令。当前房间以源码默认房规为适配基线。SnowLuma 能返回图片内容时会归档原图。如其返回本地图片文件，将 `image_root` 指向驱动共享给宽松的图片目录。
+
+```sh
+.venv/bin/python -m field.cli --config private/config/field.toml
+```
+
+收发台账位于 `private/data/recordings/<账号>/matches.sqlite3`。重复事件按通道和消息 ID 去重。重启时以已保存的决策视图静默恢复策略，并用群聊和私聊历史对齐接收边界。缺少连续历史、发送回执不明或策略输出不一致时暂停该局并告警。局内原始证据和媒体保留在 `private/`。用 `python3 -m review.field 台账路径 --publish recordings --verify-player 策略路径` 校验并发布脱敏摘要。
+
+## 只读看板与常驻服务
+
+设置 `KUANSONG_REVIEW_PASSWORD`，然后运行 `python3 -m review.web.server`。看板默认监听 `127.0.0.1:8100`，登录名为 `review`。远程访问通过 HTTPS 反向代理或 SSH 转发。看板读取 `results/` 和脱敏的 `recordings/`。实战和看板的 systemd 单元位于 `deploy/`，默认安装路径为 `/opt/kuansong`，使用独立服务账户。真实配置、口令和部署记录放在 `private/`。

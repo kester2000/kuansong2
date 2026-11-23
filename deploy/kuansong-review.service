@@ -1,0 +1,16 @@
+[Unit]
+Description=Kuansong read-only review
+
+[Service]
+User=kuansong-review
+WorkingDirectory=/opt/kuansong
+EnvironmentFile=/opt/kuansong/private/config/review.env
+ExecStart=/opt/kuansong/.venv/bin/python -m review.web.server --bind 127.0.0.1 --port 8100
+Restart=on-failure
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+InaccessiblePaths=/opt/kuansong/private
+
+[Install]
+WantedBy=multi-user.target

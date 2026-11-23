@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.14)
+project(kuansong_players LANGUAGES CXX)
+foreach(strategy stop_baseline random_walk greedy_walk)
+add_executable(${strategy} long_night/${strategy}.cpp)
+target_compile_features(${strategy} PRIVATE cxx_std_20)
+target_include_directories(${strategy} PRIVATE ../third_party)
+set_target_properties(${strategy} PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/long_night")
+endforeach()

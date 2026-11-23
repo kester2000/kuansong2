@@ -1,0 +1,12 @@
+[Unit]
+Description=Kuansong isolated field strategy socket
+
+[Socket]
+ListenStream=/run/kuansong-player.sock
+SocketUser=kuansong
+SocketMode=0600
+Accept=yes
+MaxConnections=2
+
+[Install]
+WantedBy=sockets.target

@@ -1,0 +1,21 @@
+[Unit]
+Description=Isolated Kuansong field strategy
+
+[Service]
+DynamicUser=yes
+RootDirectory=/opt/kuansong/seat-root
+ExecStart=/strategy
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+PrivateNetwork=yes
+PrivateDevices=yes
+MountAPIVFS=no
+ProtectSystem=strict
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictNamespaces=yes
+RestrictAddressFamilies=AF_UNIX
+MemoryMax=192M
+TasksMax=8
+KillMode=control-group

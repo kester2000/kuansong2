@@ -1,0 +1,6 @@
+from typing import Protocol
+
+
+class Driver(Protocol):
+    async def receive(self): ...
+    async def send_group(self, group, text): ...
