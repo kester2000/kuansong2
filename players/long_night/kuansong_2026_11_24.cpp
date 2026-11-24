@@ -137,6 +137,10 @@ struct State {
     std::vector<SelfStep> own_steps;
     int conflicts=0;
     bool heartbeat=false;
+#ifdef KUANSONG_SOUND_BEARINGS
+    bool used_first_sound=false;
+    int last_audible=-1;
+#endif
     int last_voluntary_round=0;
     std::array<int,81> turn_visits{};
 
@@ -154,6 +158,9 @@ struct State {
     }
     void reset(){
         board={};position=40;last=-1;motions.clear();own_steps.clear();conflicts=0;turn_visits={};at_birth=false;
+#ifdef KUANSONG_SOUND_BEARINGS
+        last_audible=-1;
+#endif
         board[position].visits=1;
     }
     int neighbor(int stride) const {
@@ -285,7 +292,12 @@ State read(const json& v,Passage passage={},int last_own_step=-1) {
         if(t.find("在公屏选择方向")!=t.npos){
             last_round[m.actor]=m.round;
             ended_by_capture.erase(m.actor);
-            if(m.actor==state.self){state.last=-1;state.turn_visits={};++state.turn_visits[state.position];}
+            if(m.actor==state.self){
+                state.last=-1;state.turn_visits={};++state.turn_visits[state.position];
+#ifdef KUANSONG_SOUND_BEARINGS
+                state.last_audible=-1;
+#endif
+            }
         }
         int actor=m.actor;
         if(t.starts_with("@") && !m.mentions.empty() && seats.count(m.mentions.front()))actor=seats.at(m.mentions.front());
@@ -345,6 +357,10 @@ State read(const json& v,Passage passage={},int last_own_step=-1) {
                             state.last=d;
                         }
                         state.own_steps.push_back({state.position,terrain,hit,d,last_round[actor],step});
+#ifdef KUANSONG_SOUND_BEARINGS
+                        if(!hit && (terrain==grass || terrain==wet))state.used_first_sound=true;
+                        if(!hit && part.find("请其他玩家留意私信声响信息")!=part.npos)state.last_audible=state.position;
+#endif
                         if constexpr (mask_portal_exit) {
                             if(index==last_own_step && int(&m-messages.data())>last_reset_id) {
                                 state.target=state.neighbor(target_stride);
@@ -785,6 +801,56 @@ json tactical_action(const json& view,int direction,double score,const std::stri
             {"trace",{{"candidates",json::array({{{"action",action},{"score",score}}})},
              {"evidence",{view.at("event_id")}},{"rejected",json::array()},{"expected",reason}}}};
 }
+
+#ifdef KUANSONG_SOUND_BEARINGS
+double bearing_disclosure(const State& s,const Grid& hunter,int square) {
+    double cost=0.;
+    for(int listener=0;listener<81;++listener) {
+        const int signal=bearing(listener,square);
+        // A second bearing from the same stationary listener can narrow the
+        // relative alignment dramatically, especially on a row or column.
+        const bool repeated=s.last_audible>=0 && bearing(listener,s.last_audible)==signal;
+        const bool cardinal=signal%3==1 || signal/3==1;
+        const double specificity=signal==4?2.1:cardinal?1.35:.80;
+        cost+=hunter[listener]*specificity*(repeated?.18:1.);
+    }
+    return cost;
+}
+
+bool heart_masks(const State& s,int step) {
+    return s.heartbeat && step<=19 && step%3==1;
+}
+#endif
+
+#ifdef KUANSONG_SCORE_STAKES
+struct ScoreStakes {double catch_gain=.72,exit_gain=.70,caught_cost=.72;};
+
+ScoreStakes score_stakes(const State& s) {
+    if(!s.score_continuous || !s.out.empty() || s.self<0 || s.target<0 || s.hunter<0)return {};
+    auto coins=[&](int seat) {
+        auto it=s.scores.find(seat);
+        return it==s.scores.end()?0.:30.*it->second.coins;
+    };
+    auto utility=[&](int other,double self_bonus,double other_bonus){
+        double total=0.,own=s.score_estimate(s.self)+self_bonus;
+        for(int i=0;i<s.count;++i)total+=s.score_estimate(i)+(i==s.self?self_bonus:i==other?other_bonus:0.);
+        double dispersion=0.;
+        for(int i=0;i<s.count;++i) {
+            double raw=s.score_estimate(i)+(i==s.self?self_bonus:i==other?other_bonus:0.);
+            dispersion+=std::abs(s.count*raw-total);
+        }
+        // Future play can still change the score vector. Temper apparent
+        // saturation most strongly in early rounds with small score gaps.
+        const double remaining=s.count*(12.+30./(1.+.25*s.round));
+        return 2.*(s.count*own-total)/(dispersion+remaining);
+    };
+    const double base=utility(-1,0.,0.);
+    const double catch_value=100.+coins(s.target),caught_value=100.+coins(s.self);
+    return {utility(s.target,catch_value,-catch_value)-base,
+            utility(-1,150.+50.*std::min(2,s.escaped),0.)-base,
+            base-utility(s.hunter,-caught_value,caught_value)};
+}
+#endif
 
 #ifdef KUANSONG_EXPECTED_PAYOUT
 // LGTBot divides our deviation from the table average by the sum of all
@@ -1380,9 +1446,19 @@ struct Search {
     const Map& map;
     Grid end{},gain{},survive{},distant{},trap_endpoint{};
     std::array<bool,81> path{};
+#ifdef KUANSONG_SOUND_BEARINGS
+    Grid audible_cost{};
+    int next_step=1;
+#endif
 
     Search(const State& state,const Map& belief):s(state),map(belief){
         auto prey=locate(s,map,s.target),predator=locate(s,map,s.hunter);
+#ifdef KUANSONG_SOUND_BEARINGS
+        if(!s.own_steps.empty() && s.own_steps.back().round==s.round)next_step=s.own_steps.back().number+1;
+#endif
+#ifdef KUANSONG_SCORE_STAKES
+        const auto stakes=score_stakes(s);
+#endif
         auto coins=[&](int seat){
             auto found=s.scores.find(seat);
             return found==s.scores.end()?0:found->second.coins;
@@ -1397,6 +1473,15 @@ struct Search {
             end[p]=(s.round>1?153:8)*prey[p]-(s.round>1?52:4)*danger;
             gain[p]=fresh*(4.8+36*map[p].coin)+185*pod-2.2*map[p].loud
                     -std::min(12,s.turn_visits[p]*3)-.8;
+#ifdef KUANSONG_SOUND_BEARINGS
+            audible_cost[p]=map[p].loud*bearing_disclosure(s,predator,p);
+#endif
+#ifdef KUANSONG_SCORE_STAKES
+            if(s.round>1) {
+                end[p]+=76.*(stakes.catch_gain-.72)*prey[p]-58.*(stakes.caught_cost-.72)*danger;
+                gain[p]+=78.*(stakes.exit_gain-.70)*pod;
+            }
+#endif
 #ifdef KUANSONG_INFORMATION_PROBE
             if(fresh && s.round<=4) {
                 // Only a future decision still in this turn can exploit the clue.
@@ -1512,7 +1597,7 @@ struct Search {
             distant=next;
         }
     }
-    double walk(int p,int d,int depth,int previous=-1){
+    double walk(int p,int d,int depth,int previous=-1,double already_sounded=-1.){
         int q=move(p,d);
 #ifdef KUANSONG_MOMENTUM
         double pass=approach_pass(s,map,p,d,previous);
@@ -1520,11 +1605,17 @@ struct Search {
         double pass=map[p].pass[d];
 #endif
         if(pass<=.015)return -1000;
+        double earned=gain[q];
+#ifdef KUANSONG_SOUND_BEARINGS
+        if(already_sounded<0.)already_sounded=s.used_first_sound?1.:0.;
+        if(!heart_masks(s,next_step+6-depth))earned-=6.5*already_sounded*audible_cost[q];
+        already_sounded+=(1.-already_sounded)*map[q].loud;
+#endif
         double continuation=depth>1?end[q]:std::max(end[q],.5*distant[q]);
         path[q]=true;
         if(depth>1){
             for(int next=0;next<4;++next){
-                if(!path[move(q,next)])continuation=std::max(continuation,walk(q,next,depth-1,d));
+                if(!path[move(q,next)])continuation=std::max(continuation,walk(q,next,depth-1,d,already_sounded));
             }
         }
         path[q]=false;
@@ -1533,7 +1624,7 @@ struct Search {
 #else
         constexpr double discount=.86;
 #endif
-        return pass*(gain[q]+discount*(survive[q]*continuation+(1-survive[q])*std::min(0.,end[q])+trap_endpoint[q]))
+        return pass*(earned+discount*(survive[q]*continuation+(1-survive[q])*std::min(0.,end[q])+trap_endpoint[q]))
             +(1-pass)*(end[p]-5);
     }
 };
@@ -1645,6 +1736,50 @@ std::optional<nlohmann::json> settlement_choice(const nlohmann::json& view,const
         }
     }
     auto margin=state.settlement_margin();
+#ifdef KUANSONG_SOUND_BEARINGS
+    if(!margin && state.used_first_sound && state.round>1 && action.size()==3 &&
+       !heart_masks(state,view.value("step",0)+1) && reason.find("所有相容状态")==reason.npos &&
+       reason.find("同格")==reason.npos && reason.find("点杀")==reason.npos && reason.find("捕捉")==reason.npos) {
+        const int intended=int(std::find(names.begin(),names.end(),action)-names.begin());
+        if(intended<4) {
+            auto map=infer(state,view.value("block_pool",json::array()));
+            auto hunter=locate(state,map,state.hunter);
+            const int p=state.position,intended_cell=move(p,intended);
+            auto cost=[&](int d) {
+                const int q=move(p,d);
+                const double pass=approach_pass(state,map,p,d,state.last);
+                return pass*(map[q].loud*bearing_disclosure(state,hunter,q)
+                      -.30*(state.board[q].visits==0)-1.8*map[q].pod-.6*map[q].coin)
+                      +1.4*(1.-pass)+.15*std::min(2,state.turn_visits[q]);
+            };
+            if(map[intended_cell].loud>.46 && map[intended_cell].pod<.12 && hunter[intended_cell]<.20) {
+                int best=intended;
+                double lowest=cost(intended);
+                for(int d=0;d<4;++d) {
+                    if(approach_pass(state,map,p,d,state.last)<.68)continue;
+                    const double option=cost(d);
+                    if(option<lowest){best=d;lowest=option;}
+                }
+                if(best!=intended && cost(intended)-lowest>.40)return tactical_action(view,best,cost(intended)-lowest,
+                    "首声保护已用，比较不同走法可能向猎手泄露的新方位，兼顾沿途得分和通行率。");
+            }
+        }
+    }
+#endif
+#ifdef KUANSONG_SCORE_STAKES
+    if(!margin && state.round>1 && state.score_continuous && state.target>=0 &&
+       reason.find("所有相容状态")==reason.npos && !(action=="停止" && reason.find("同格")!=reason.npos)) {
+        const auto stakes=score_stakes(state);
+        auto capture=duel_capture_route(state,view,action);
+        auto escape=duel_exit_route(state,view,action);
+        auto worth=[](const std::optional<json>& route,double stake){
+            return route?stake*route->at("trace").at("candidates")[0].at("score").get<double>():0.;
+        };
+        const double hunt_value=worth(capture,stakes.catch_gain),pod_value=worth(escape,stakes.exit_gain);
+        if(capture && hunt_value>.32 && hunt_value>=pod_value)return capture;
+        if(escape && pod_value>.27)return escape;
+    }
+#endif
 #ifdef KUANSONG_EXPECTED_PAYOUT
     if(margin && reason.find("所有相容状态")==reason.npos && reason.find("点杀")==reason.npos) {
         const int planned=int(std::find(names.begin(),names.end(),action)-names.begin());
