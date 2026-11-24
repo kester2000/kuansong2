@@ -1,0 +1,236 @@
+{
+  "players": [
+    {
+      "name": "kuansong_old",
+      "path": "build/linux-players/long_night/kuansong_old",
+      "sha256": "aa4332df1cf926149d0945a748ea58c82e8db586db874e09cb5d277fdd7145df"
+    },
+    {
+      "name": "kuansong_11_23",
+      "path": "build/linux-players/long_night/kuansong_11_23",
+      "sha256": "03ccbce599f183e43f85003617f75b804779825580a95a64c814364881aa8c96"
+    },
+    {
+      "name": "arena_v1",
+      "path": "results/night-1124/arena_v1",
+      "sha256": "ba89369122ddb5e1dcc861b7039155e96a0f549d19b3680898a99b2154b03ec7"
+    },
+    {
+      "name": "arena_v2",
+      "path": "results/night-1124/arena_v2",
+      "sha256": "b10a3ab3ee3faaca0991e882d3d2a5a56a1b8975737689a0b3036bfe743be275"
+    },
+    {
+      "name": "arena_v3",
+      "path": "results/night-1124/arena_v3",
+      "sha256": "5560ac9a27725b8adcdbbcbf8015560fd320e859aa7ad1fa4c2a7d550f98041e"
+    },
+    {
+      "name": "kuansong_2026_11_24_v3",
+      "path": "results/2026-11-24/kuansong_2026_11_24_v3",
+      "sha256": "249365001535ddf29cd0e7a8d10555479cdccf8d2831c25c0b6fd14353bd3eb5"
+    },
+    {
+      "name": "kuansong_2026_11_24_v4",
+      "path": "results/2026-11-24/kuansong_2026_11_24_v4",
+      "sha256": "221ab7e8f439f468593dccbb6050e70501f03066d43958a7b9050ee2639e62d1"
+    },
+    {
+      "name": "kuansong_2026_11_24_v5",
+      "path": "results/2026-11-24/kuansong_2026_11_24_v5",
+      "sha256": "9176e2553cca902c718ce7fcd200c03e4536982238878b6ce2847e8a22a7bd05"
+    },
+    {
+      "name": "kuansong_2026_11_24_v6",
+      "path": "results/2026-11-24/kuansong_2026_11_24_v6",
+      "sha256": "f89d594939d7d5a6ab7092ae80aa9c5c87d11d035e4086a07e0b5de1d91f4707"
+    },
+    {
+      "name": "kuansong_2026_11_24_v7",
+      "path": "results/2026-11-24/kuansong_2026_11_24_v7",
+      "sha256": "a2b05ec07e18b0c050cbfe232503c14b83b703ea45513d7a8457272eff3885db"
+    },
+    {
+      "name": "kuansong_2026_11_24_v8",
+      "path": "results/2026-11-24/kuansong_2026_11_24_v8",
+      "sha256": "bf4264964561c2439deac56243ebc6c1edf31e6103c2b7501899051cac4aa088"
+    },
+    {
+      "name": "kuansong_2026_11_24_v9",
+      "path": "results/2026-11-24/kuansong_2026_11_24_v9",
+      "sha256": "03b560856b04d4a869f84cb4a422b2cfa103e6345320f739aaa6362de7edb065"
+    },
+    {
+      "name": "kuansong_2026_11_24_v10",
+      "path": "results/2026-11-24/kuansong_2026_11_24_v10",
+      "sha256": "eab949d10cd6c4f22c3fc74647ceea1f08834f69fca4c2b3145e1f239154d8bb"
+    },
+    {
+      "name": "kuansong_2026_11_24_v11",
+      "path": "results/2026-11-24/kuansong_2026_11_24_v11",
+      "sha256": "5bacfe58ee6d893e44f0d284731947a5d56d43596d7192eed0e62d9373f01928"
+    },
+    {
+      "name": "kuansong_2026_11_24_v12",
+      "path": "results/2026-11-24/kuansong_2026_11_24_v12",
+      "sha256": "ed72de99791f86d13a9cc36155a3661955aff887aa2bb12903aaab5a03d7eb4d"
+    },
+    {
+      "name": "kuansong_2026_11_24_v13",
+      "path": "results/evolution/binaries/kuansong_2026_11_24_v13",
+      "sha256": "4093ff3bc84b2fcf0b90b1fc606d1fffc5075222b8cd1bea84f96c5903af7adc"
+    },
+    {
+      "name": "kuansong_2026_11_24_v14",
+      "path": "results/evolution/binaries/kuansong_2026_11_24_v14",
+      "sha256": "9cd91d7e5b30b5276e66790f7e54f1329fc95a507023453c7d8e7ccdeaf095f7"
+    },
+    {
+      "name": "kuansong_2026_11_24_v15",
+      "path": "results/evolution/binaries/kuansong_2026_11_24_v15",
+      "sha256": "26953f227130d710f7e6e92ebe9f9bbfd8707025f19f505aaeb2dcd01d2e2372"
+    },
+    {
+      "name": "kuansong_2026_11_24_v16",
+      "path": "build/linux-players/long_night/kuansong_2026_11_24_v16",
+      "sha256": "d264262e96e56afea534548eb6a1c1e97f4dd1f890807d503d1215bee61b2bd1"
+    },
+    {
+      "name": "kuansong_2026_11_24_v17",
+      "path": "results/evolution/binaries/kuansong_2026_11_24_v17",
+      "sha256": "72e69667e4a0bcdc31e2fac65255a61d6fc2b80a3dc9133d866086151f84d718"
+    },
+    {
+      "name": "kuansong_2026_11_24_v18",
+      "path": "results/evolution/binaries/kuansong_2026_11_24_v18",
+      "sha256": "c864a26acfa9fc5ce6e76de322f5ce6afbe20c7fb76f8d85bd539ef4b4a49178"
+    },
+    {
+      "name": "kuansong_2026_11_24_v19",
+      "path": "results/evolution/binaries/kuansong_2026_11_24_v19",
+      "sha256": "3b629d55a870899fe5d1ff933ab5d17592bb63200f860c85f601173fcd2114f0"
+    },
+    {
+      "name": "kuansong_2026_11_24_v20",
+      "path": "results/evolution/binaries/kuansong_2026_11_24_v20",
+      "sha256": "7203ad526982061775f07d135db26a922da3c3f1c857abe73c6cee4460e5e93a"
+    },
+    {
+      "name": "kuansong_2026_11_24_v21",
+      "path": "results/evolution/binaries/kuansong_2026_11_24_v21",
+      "sha256": "2bb8da216e4eb1f86a0a44fb0da1aed4a7d09bf73e5b9c52c0c62c5c66ad48c3"
+    },
+    {
+      "name": "kuansong_2026_11_24_v22",
+      "path": "results/evolution/binaries/kuansong_2026_11_24_v22",
+      "sha256": "ae3911c3c63822c21cbf85d2d563cba0ecf6bff37ff9e93510d5e716a19326cb"
+    },
+    {
+      "name": "kuansong_2026_11_24_v23",
+      "path": "results/evolution/binaries/kuansong_2026_11_24_v23",
+      "sha256": "ce200ff5b1c6aa4dba10dc5d50b15d2a101af347812ca62e696b2fb91469bac1"
+    },
+    {
+      "name": "kuansong_2026_11_24_v24",
+      "path": "results/evolution/binaries/kuansong_2026_11_24_v24",
+      "sha256": "2f5ad1235f04773dab5cfb9b8e0c06b2eb53c607bc2108309a756e62af2bb697"
+    },
+    {
+      "name": "kuansong_2026_11_24_v25",
+      "path": "results/evolution/binaries/kuansong_2026_11_24_v25",
+      "sha256": "4078fe33706374452c6b0d434ab219f0c505cd9c13e335b4ef34922c1825840c"
+    },
+    {
+      "name": "kuansong_2026_11_24_v26",
+      "path": "results/evolution/binaries/kuansong_2026_11_24_v26",
+      "sha256": "6586e6b22a7f7be7a95b3e64a7a3717c0d7116aa86b8e5912f0a15b0a7bf68b6"
+    },
+    {
+      "name": "kuansong_2026_11_24_v27",
+      "path": "results/evolution/binaries/kuansong_2026_11_24_v27",
+      "sha256": "9547c7327b7b421a2ba5493d8d09d4050336baa54b37d2a6b1411c7601d8307d"
+    },
+    {
+      "name": "kuansong_2026_11_24_v28",
+      "path": "results/evolution/binaries/kuansong_2026_11_24_v28",
+      "sha256": "fbe8c44cde5a696eeae58def6317bd4f4b3c26681c780b1e47ba1fc29c30ddc1"
+    },
+    {
+      "name": "kuansong_2026_11_24_v29",
+      "path": "results/evolution/binaries/kuansong_2026_11_24_v29",
+      "sha256": "c3ba1f967d94a863f247b985a65aa120fcb5e05afcb27121c19f09a68904e856"
+    },
+    {
+      "name": "kuansong_2026_11_24_v30",
+      "path": "results/evolution/binaries/kuansong_2026_11_24_v30",
+      "sha256": "e3fe6955a2be16405dc688dab5c00a4e0d2cccd786da35f0f28976e5ee1ccd22"
+    },
+    {
+      "name": "kuansong_2026_11_24_v31",
+      "path": "results/evolution/binaries/kuansong_2026_11_24_v31",
+      "sha256": "2f7b72d1cb463a6de8e31f7c68a1da8043399363f5da3def35f6508bcd7a6cbc"
+    },
+    {
+      "name": "kuansong_2026_11_24_v32",
+      "path": "results/evolution/binaries/kuansong_2026_11_24_v32",
+      "sha256": "bc16df37c0e0744eb19d53f04531a062eca74347562bf330368bcf279d960fbe"
+    }
+  ],
+  "seeds": [
+    11240000,
+    11240001,
+    11240002,
+    11240003,
+    11240004,
+    11240005,
+    11240006,
+    11240007,
+    11240008,
+    11240009,
+    11240010,
+    11240011,
+    11240012,
+    11240013,
+    11240014,
+    11240015,
+    11240016,
+    11240017,
+    11240018,
+    11240019,
+    11240020,
+    11240021,
+    11240022,
+    11240023,
+    11240024,
+    11240025,
+    11240026,
+    11240027,
+    11240028,
+    11240029,
+    11240030,
+    11240031,
+    11240032,
+    11240033,
+    11240034,
+    11240035,
+    11240036,
+    11240037,
+    11240038,
+    11240039,
+    11240040,
+    11240041,
+    11240042,
+    11240043,
+    11240044,
+    11240045,
+    11240046,
+    11240047,
+    11240048,
+    11240049
+  ],
+  "games": {
+    "2": 59500,
+    "3": 1963500,
+    "4": 62832000
+  }
+}

@@ -23,7 +23,7 @@ def append(stream, data):
     print(json.dumps(data, ensure_ascii=False, allow_nan=False), file=stream, flush=True)
 
 
-def run(binary, strategies, seed, folder, timeout, renderer=None):
+def run(binary, strategies, seed, folder, timeout, renderer=None, *, record_trace=True):
     folder.mkdir(parents=True, exist_ok=False)
     start = time.monotonic()
     cpu_start = time.thread_time()
@@ -37,8 +37,9 @@ def run(binary, strategies, seed, folder, timeout, renderer=None):
             for seat, path in zip(seats, strategies):
                 result["strategies"][seat] = {"name": path.name, "sha256": fingerprint(path)}
                 handles[seat] = stack.enter_context(algorithm(path))
-                logs[seat] = stack.enter_context((folder / f"trace-{seat}.jsonl").open("x", encoding="utf-8"))
-            events = stack.enter_context((folder / "events.jsonl").open("x", encoding="utf-8"))
+                if record_trace:
+                    logs[seat] = stack.enter_context((folder / f"trace-{seat}.jsonl").open("x", encoding="utf-8"))
+            events = stack.enter_context((folder / "events.jsonl").open("x", encoding="utf-8")) if record_trace else None
             receive, send = stack.enter_context(referee(binary, folder / "images", seed, folder / "referee.log", renderer))
             ready = receive(timeout)
             commit = (ROOT / "lgtbot.commit").read_text().strip()
@@ -63,7 +64,8 @@ def run(binary, strategies, seed, folder, timeout, renderer=None):
                 frame = receive(remaining)
                 if frame["type"] == "message":
                     local_images(frame, folder / "images", binary.parent / "pool_reader", renderer is not None)
-                append(events, frame)
+                if events:
+                    append(events, frame)
                 kind = frame["type"]
                 if kind == "message":
                     t = time.monotonic()
@@ -91,18 +93,21 @@ def run(binary, strategies, seed, folder, timeout, renderer=None):
                 if view is None or view["seat"] in result["faults"]:
                     continue
                 seat = view["seat"]
-                append(logs[seat], {"phase":"start","view":view})
+                if record_trace:
+                    append(logs[seat], {"phase":"start","view":view})
                 t = time.monotonic()
                 try:
                     response = handles[seat].act(view)
                 except (ValueError, KeyError, TimeoutError, OSError) as error:
                     result["faults"][seat] = str(error)
                     alert(f"实验座位 {seat} 故障 {type(error).__name__}")
-                    append(logs[seat], {"phase":"fault","error":str(error)})
+                    if record_trace:
+                        append(logs[seat], {"phase":"fault","error":str(error)})
                     continue
                 finally:
                     result["profile"]["strategy"] += time.monotonic() - t
-                append(logs[seat], {"phase":"finish","response":response})
+                if record_trace:
+                    append(logs[seat], {"phase":"finish","response":response})
                 result["decisions"] += 1
                 request += 1
                 send(request, seat, response["action"])
