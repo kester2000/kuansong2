@@ -21,8 +21,10 @@ def main():
     limit.add_argument("--until", type=datetime.fromisoformat)
     limit.add_argument("--seeds", type=int)
     parser.add_argument("--jobs", type=int, default=6)
+    parser.add_argument("--replay-every", type=int, default=1,
+                        help="save one in N replays plus every abnormal game; always retain all scores")
     args = parser.parse_args()
-    if (args.until and not args.until.tzinfo) or args.jobs < 1 or (args.seeds is not None and args.seeds < 1):
+    if (args.until and not args.until.tzinfo) or min(args.jobs, args.replay_every) < 1 or (args.seeds is not None and args.seeds < 1):
         parser.error("require a zoned deadline and positive worker count")
     root = args.output.resolve()
     root.mkdir(parents=True, exist_ok=True)
@@ -38,10 +40,12 @@ def main():
             scratch = Path(temp) / name / folder.name
             result = run(referee, order, seed, scratch, 300, renderer)
             folder.mkdir(parents=True, exist_ok=True)
-            with tarfile.open(folder / "replay.tgz", "w:gz", compresslevel=1) as archive:
-                for item in scratch.iterdir():
-                    if item.name != "result.json":
-                        archive.add(item, arcname=item.name)
+            retain = random.Random(f"{name}/{seed}/{offset}").randrange(args.replay_every) == 0
+            if retain or result["faults"] or result["status"] != "settled":
+                with tarfile.open(folder / "replay.tgz", "w:gz", compresslevel=1) as archive:
+                    for item in scratch.iterdir():
+                        if item.name != "result.json":
+                            archive.add(item, arcname=item.name)
             shutil.copyfile(scratch / "result.json", folder / "result.tmp")
             (folder / "result.tmp").replace(record)
             shutil.rmtree(scratch)

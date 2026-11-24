@@ -67,7 +67,8 @@ def main():
     schedule.write_text(json.dumps(plan, indent=2))
     arena = folder / "arena"
     subprocess.run([sys.executable, "-u", "-m", "bench.campaign", "--schedule", str(schedule),
-                    "--output", str(arena), "--seeds", str(args.seeds), "--jobs", str(args.jobs)], check=True)
+                    "--output", str(arena), "--seeds", str(args.seeds), "--jobs", str(args.jobs),
+                    "--replay-every", "32" if args.round >= 3 else "1"], check=True)
     report = compare(arena, plan, args.players)
     expected = {2: 56, 3: 168, 4: 280}
     if report["seeds"] != args.seeds or report["games"] != {n: k*args.seeds for n,k in expected.items()}:
