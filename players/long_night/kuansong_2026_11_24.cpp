@@ -24,6 +24,16 @@ constexpr bool capture_window = KUANSONG_TRAITS & 1;
 constexpr bool escape_routes = KUANSONG_TRAITS & 2;
 constexpr bool table_margin = KUANSONG_TRAITS & 4;
 constexpr bool frontier_value = KUANSONG_TRAITS & 8;
+constexpr bool coin_stakes = KUANSONG_TRAITS & 16;
+constexpr bool trap_capture = KUANSONG_TRAITS & 32;
+constexpr bool pursuit_paths = KUANSONG_TRAITS & 64;
+constexpr bool duel_intercept = KUANSONG_TRAITS & 128;
+#ifdef KUANSONG_PARAMETERS
+struct Policy {
+    double capture, caution, pod, exploration, discount, intercept;
+};
+constexpr Policy policy{KUANSONG_PARAMETERS};
+#endif
 using nlohmann::json;
 using kuansong_old::Block;
 using kuansong_old::Cell;
@@ -519,11 +529,15 @@ Grid locate(const State& s,const Map& map,int actor) {
 struct Search {
     const State& s;
     const Map& map;
-    Grid end{},gain{},survive{},distant{};
+    Grid end{},gain{},survive{},distant{},trap_endpoint{};
     std::array<bool,81> path{};
 
     Search(const State& state,const Map& belief):s(state),map(belief){
         auto prey=locate(s,map,s.target),predator=locate(s,map,s.hunter);
+        auto coins=[&](int seat){
+            auto found=s.scores.find(seat);
+            return found==s.scores.end()?0:found->second.coins;
+        };
         double fraction=s.exits>0?double(std::max(0,s.exits-s.escaped))/s.exits:0;
         for(int p=0;p<81;++p){
             bool fresh=s.board[p].visits==0;
@@ -554,7 +568,48 @@ struct Search {
                 }
                 gain[p]+=fresh*information*2.4;
             }
+            if constexpr (coin_stakes) {
+                // A successful capture transfers the prey's whole coin balance.
+                if(s.round>1)end[p]+=30.*(coins(s.target)*prey[p]-coins(s.self)*danger);
+            }
+            if constexpr (pursuit_paths) {
+                // A hunter can reach the endpoint via two passable edges in one turn.
+                double approaching=0.;
+                for(int d=0;d<4;++d){
+                    int q=move(p,d);
+                    for(int next=0;next<4;++next)if(next!=(d^1)){
+                        approaching+=map[p].pass[d]*map[q].pass[next]*predator[move(q,next)];
+                    }
+                }
+                if(s.round>1)end[p]-=26.*std::min(1.,approaching);
+            }
+#ifdef KUANSONG_PARAMETERS
+            double phase=std::min(1.,s.round/12.);
+            end[p]+=phase*(policy.capture*prey[p]-policy.caution*danger);
+            gain[p]+=policy.pod*pod+policy.exploration*fresh;
+            if constexpr (KUANSONG_TRAITS & 256) {
+                // A loud square can reveal us to a nearby hunter.
+                gain[p]-=(6.+policy.caution*.1)*map[p].loud*std::min(1.,4*danger);
+            }
+            if constexpr (KUANSONG_TRAITS & 512) {
+                // The value of racing to an exit grows as seats compete for the last pods.
+                int active=s.count-static_cast<int>(s.out.size());
+                gain[p]+=24.*pod*std::max(0,active-std::max(0,s.exits-s.escaped));
+            }
+            if constexpr (KUANSONG_TRAITS & 1024) {
+                double open=std::accumulate(map[p].pass.begin(),map[p].pass.end(),0.);
+                end[p]-=32.*danger*std::max(0.,2.5-open);
+            }
+            if constexpr (KUANSONG_TRAITS & 2048) {
+                gain[p]+=fresh*map[p].coin*24.*(1.-phase);
+                end[p]+=40.*phase*prey[p]*prey[p];
+            }
+#endif
             survive[p]=(1-pod)*(1-.55*map[p].terrain[trap]);
+            if constexpr (trap_capture) {
+                // A triggered trap ends the turn on this square; an escape ends the game for us.
+                trap_endpoint[p]=(1-pod)*.55*map[p].terrain[trap]*std::max(0.,end[p]);
+            }
             distant[p]=std::max(0.,end[p])+fresh*(155*pod+26*map[p].coin);
         }
         for(int depth=0;depth<8;++depth){
@@ -578,7 +633,12 @@ struct Search {
             }
         }
         path[q]=false;
-        return pass*(gain[q]+.86*(survive[q]*continuation+(1-survive[q])*std::min(0.,end[q])))
+#ifdef KUANSONG_PARAMETERS
+        constexpr double discount=policy.discount;
+#else
+        constexpr double discount=.86;
+#endif
+        return pass*(gain[q]+discount*(survive[q]*continuation+(1-survive[q])*std::min(0.,end[q])+trap_endpoint[q]))
             +(1-pass)*(end[p]-5);
     }
 };
@@ -640,6 +700,22 @@ nlohmann::json arena_decision(const nlohmann::json& view){return decide(view);}
 std::optional<nlohmann::json> settlement_choice(const nlohmann::json& view,const std::string& action,
                                                 const std::string& reason){
     auto state=read(view);
+    if constexpr (duel_intercept) {
+        if(state.round>1 && action!="停止" && state.target>=0 && view.value("step",0)>0){
+            double evidence;
+            auto map=infer(state,view.value("block_pool",json::array()),&evidence);
+            double mass=locate(state,map,state.target)[state.position];
+#ifdef KUANSONG_PARAMETERS
+            constexpr double threshold=policy.intercept;
+#else
+            constexpr double threshold=.87;
+#endif
+            if(mass>threshold)return json{{"version",1},{"event_id",view.at("event_id")},{"action","停止"},
+                {"trace",{{"candidates",json::array({{{"action","停止"},{"score",mass}}})},
+                {"evidence",{view.at("event_id")}},{"rejected",json::array()},
+                {"expected","行动与声响记录共同指向猎物当前同格，停止以捕捉。"}}}};
+        }
+    }
     auto margin=state.settlement_margin();
     if(!margin || view.value("step",0)>=22)return {};
     if(*margin>=(table_margin?1.5:3.5) && action!="停止"){
