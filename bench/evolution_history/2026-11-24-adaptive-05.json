@@ -1,0 +1,257 @@
+{
+  "metric": "lgtbot_zero_sum",
+  "complete": true,
+  "lanes": {
+    "2": {
+      "rows": [
+        {
+          "name": "kuansong_2026_11_24_v37",
+          "by_size": {
+            "2": 197.91666666666666
+          },
+          "appearances": {
+            "2": 1056
+          }
+        },
+        {
+          "name": "kuansong_2026_11_24_v42",
+          "by_size": {
+            "2": 192.2348484848485
+          },
+          "appearances": {
+            "2": 1056
+          }
+        },
+        {
+          "name": "kuansong_2026_11_24_v41",
+          "by_size": {
+            "2": 171.40151515151516
+          },
+          "appearances": {
+            "2": 1056
+          }
+        },
+        {
+          "name": "kuansong_2026_11_24_v38",
+          "by_size": {
+            "2": -104.16666666666667
+          },
+          "appearances": {
+            "2": 1056
+          }
+        },
+        {
+          "name": "kuansong_2026_11_24_v33",
+          "by_size": {
+            "2": -107.00757575757575
+          },
+          "appearances": {
+            "2": 1056
+          }
+        },
+        {
+          "name": "kuansong_2026_11_24_v35",
+          "by_size": {
+            "2": -114.58333333333333
+          },
+          "appearances": {
+            "2": 1056
+          }
+        },
+        {
+          "name": "kuansong_2026_11_24_v34",
+          "by_size": {
+            "2": -116.47727272727273
+          },
+          "appearances": {
+            "2": 1056
+          }
+        },
+        {
+          "name": "kuansong_2026_11_24_v9",
+          "by_size": {
+            "2": -119.31818181818181
+          },
+          "appearances": {
+            "2": 1056
+          }
+        }
+      ],
+      "games": 4224,
+      "winner": {
+        "name": "kuansong_2026_11_24_v37",
+        "path": "build/linux-players/long_night/kuansong_2026_11_24_v37",
+        "sha256": "0cdfc285c8f94102420e7ca09c5b104e41520a7e184b6888768b2128d2b98dcc"
+      }
+    },
+    "3": {
+      "rows": [
+        {
+          "name": "kuansong_2026_11_24_v32",
+          "by_size": {
+            "3": 137.4848484848485
+          },
+          "appearances": {
+            "3": 132
+          }
+        },
+        {
+          "name": "kuansong_2026_11_24_v42",
+          "by_size": {
+            "3": 89.27272727272727
+          },
+          "appearances": {
+            "3": 132
+          }
+        },
+        {
+          "name": "kuansong_2026_11_24_v41",
+          "by_size": {
+            "3": 22.272727272727273
+          },
+          "appearances": {
+            "3": 132
+          }
+        },
+        {
+          "name": "kuansong_2026_11_24_v18",
+          "by_size": {
+            "3": 9.522727272727273
+          },
+          "appearances": {
+            "3": 132
+          }
+        },
+        {
+          "name": "kuansong_2026_11_24_v40",
+          "by_size": {
+            "3": -24.25
+          },
+          "appearances": {
+            "3": 132
+          }
+        },
+        {
+          "name": "kuansong_2026_11_24_v35",
+          "by_size": {
+            "3": -40.696969696969695
+          },
+          "appearances": {
+            "3": 132
+          }
+        },
+        {
+          "name": "kuansong_2026_11_24_v33",
+          "by_size": {
+            "3": -50.416666666666664
+          },
+          "appearances": {
+            "3": 132
+          }
+        },
+        {
+          "name": "kuansong_2026_11_24_v37",
+          "by_size": {
+            "3": -142.8409090909091
+          },
+          "appearances": {
+            "3": 132
+          }
+        }
+      ],
+      "games": 352,
+      "winner": {
+        "name": "kuansong_2026_11_24_v32",
+        "path": "results/evolution/binaries/kuansong_2026_11_24_v32",
+        "sha256": "bc16df37c0e0744eb19d53f04531a062eca74347562bf330368bcf279d960fbe"
+      }
+    },
+    "4": {
+      "rows": [
+        {
+          "name": "kuansong_2026_11_24_v41",
+          "by_size": {
+            "4": 229.59848484848484
+          },
+          "appearances": {
+            "4": 132
+          }
+        },
+        {
+          "name": "kuansong_2026_11_24_v32",
+          "by_size": {
+            "4": 208.53787878787878
+          },
+          "appearances": {
+            "4": 132
+          }
+        },
+        {
+          "name": "kuansong_2026_11_24_v42",
+          "by_size": {
+            "4": 126.27272727272727
+          },
+          "appearances": {
+            "4": 132
+          }
+        },
+        {
+          "name": "kuansong_2026_11_24_v40",
+          "by_size": {
+            "4": 102.32575757575758
+          },
+          "appearances": {
+            "4": 132
+          }
+        },
+        {
+          "name": "kuansong_2026_11_24_v37",
+          "by_size": {
+            "4": 75.84848484848484
+          },
+          "appearances": {
+            "4": 132
+          }
+        },
+        {
+          "name": "kuansong_2026_11_24_v33",
+          "by_size": {
+            "4": 17.310606060606062
+          },
+          "appearances": {
+            "4": 132
+          }
+        },
+        {
+          "name": "kuansong_2026_11_24_v18",
+          "by_size": {
+            "4": -86.1969696969697
+          },
+          "appearances": {
+            "4": 132
+          }
+        },
+        {
+          "name": "kuansong_old",
+          "by_size": {
+            "4": -673.1969696969697
+          },
+          "appearances": {
+            "4": 132
+          }
+        }
+      ],
+      "games": 264,
+      "winner": {
+        "name": "kuansong_2026_11_24_v41",
+        "path": "build/linux-players/long_night/kuansong_2026_11_24_v41",
+        "sha256": "f236e3f095aa274932a8f437aff61033d77e532d361ae13ae27adf31d3cebc50"
+      }
+    }
+  },
+  "winner": {
+    "name": "kuansong_20261124_lanes_round-05",
+    "path": "results/adaptive-20261124/round-05/kuansong_20261124_lanes_round-05",
+    "sha256": "a84780c6f49be1488c424b5e0f1eacc0181b284740fce3780d15371bc9dc3d59"
+  }
+}

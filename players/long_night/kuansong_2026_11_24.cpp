@@ -38,6 +38,8 @@ constexpr bool selective_wall_stop = KUANSONG_TRAITS & 262144;
 constexpr bool mask_portal_exit = KUANSONG_TRAITS & 524288;
 constexpr bool tactical_handover = KUANSONG_TRAITS & 1048576;
 constexpr bool pursue_exit = KUANSONG_TRAITS & 2097152;
+constexpr bool capture_on_handover = KUANSONG_TRAITS & 4194304;
+constexpr bool avoid_audible_step = KUANSONG_TRAITS & 8388608;
 #ifdef KUANSONG_PARAMETERS
 struct Policy {
     double capture, caution, pod, exploration, discount, intercept;
@@ -180,7 +182,7 @@ State read(const json& v,Passage passage={},int last_own_step=-1) {
             previous=part.value("text","");
         }
         if(m.public_message){
-            if constexpr (mask_portal_exit) {
+            if constexpr (mask_portal_exit || avoid_audible_step) {
                 if(m.text.find("巨大的心跳声响彻了整个迷宫")!=m.text.npos)state.heartbeat=true;
             }
             round=number(m.text,"主阶段 >> 第 ",round);
@@ -188,7 +190,7 @@ State read(const json& v,Passage passage={},int last_own_step=-1) {
             if(m.text.find("在公屏选择方向")!=m.text.npos && !m.mentions.empty()&&seats.count(m.mentions.front()))
                 active=seats.at(m.mentions.front());
         }else{
-            if constexpr (mask_portal_exit) {
+            if constexpr (mask_portal_exit || avoid_audible_step) {
                 if(m.text.starts_with("[第 ") && m.text.find("声响被巨大的心跳声掩盖")!=m.text.npos)
                     masked_steps[{round,number(m.text,"[第 ")}]=ground(m.text);
             }
@@ -274,7 +276,7 @@ State read(const json& v,Passage passage={},int last_own_step=-1) {
                 if(d<4){
                     bool hit=part.find("尝试向 ")!=part.npos;
                     auto terrain=ground(part);
-                    if constexpr (mask_portal_exit) {
+                    if constexpr (mask_portal_exit || avoid_audible_step) {
                         if(actor==state.self && terrain==unknown) {
                             auto masked=masked_steps.find({last_round[actor],step});
                             // A heartbeat without a private terrain receipt can
@@ -939,6 +941,81 @@ std::optional<json> duel_exit_route(const State& s,const json& view,const std::s
     return tactical_action(view,best,chances[best],"对局已经进入追逐阶段，按四步内到达逃生舱的概率选择路线。");
 }
 
+// Compare short attempts at a point-capture, including the square on which
+// a collision or a trap will actually end the move.
+std::optional<json> duel_capture_route(const State& s,const json& view,const std::string& action) {
+    if(s.count!=2 || s.round<2 || s.target<0 || s.motions.empty())return {};
+    int depth=std::min(3,12-view.value("step",0));
+    if(depth<1)return {};
+    auto map=infer(s,view.value("block_pool",json::array()));
+    auto prey=locate(s,map,s.target);
+    if(*std::max_element(prey.begin(),prey.end())<.49)return {};
+    std::bitset<81> seen;
+    seen.set(s.position);
+    auto branch=[&](auto&& recurse,int p,int d,int horizon)->double {
+        int q=move(p,d);
+        if(seen[q])return 0.;
+        double pass=map[p].pass[d],later=prey[q];
+        if(horizon>1) {
+            seen.set(q);
+            for(int next=0;next<4;++next)later=std::max(later,.96*recurse(recurse,q,next,horizon-1));
+            seen.reset(q);
+        }
+        double trap_stop=.55*map[q].terrain[trap];
+        double transit=(1-trap_stop)*(1-map[q].portal);
+        return (1-pass)*prey[p]+pass*(transit*later+(1-transit)*prey[q]);
+    };
+    std::array<double,5> chances;
+    int original=4;
+    for(int d=0;d<4;++d) {
+        chances[d]=branch(branch,s.position,d,depth);
+        if(action.starts_with(names[d]))original=d;
+    }
+    chances[4]=prey[s.position];
+    int best=int(std::max_element(chances.begin(),chances.end())-chances.begin());
+    if(chances[best]<.56 || chances[best]-chances[original]<.10)return {};
+    return tactical_action(view,best,chances[best],"根据对手位置概率比较三步内的点杀路线，并计入途中撞墙或陷阱的实际收步格。");
+}
+
+// When second seat cannot end the duel now it will hand control directly to
+// the hunter. Avoid disclosing a bearing if a similarly open quiet move exists.
+std::optional<json> quiet_duel_step(const State& s,const json& view,const std::string& action) {
+    if(s.count!=2 || s.self!=1 || s.round<2 || action.size()!=3)return {};
+    int original=0;
+    while(original<4 && names[original]!=action)++original;
+    if(original==4)return {};
+    int step=1;
+    if(!s.own_steps.empty() && s.own_steps.back().round==s.round)step=s.own_steps.back().number+1;
+    if(s.heartbeat && step<=19 && step%3==1)return {};
+    bool sounded=std::any_of(s.own_steps.begin(),s.own_steps.end(),[](const SelfStep& x){
+        return !x.hit && (x.terrain==wet || x.terrain==grass);
+    });
+    if(!sounded)return {};
+    auto map=infer(s,view.value("block_pool",json::array()));
+    auto prey=locate(s,map,s.hunter);
+    int intended=move(s.position,original);
+    if(map[intended].loud<.55 || map[intended].pod>.12 || prey[intended]>.20)return {};
+    auto value=[&](int d) {
+        int q=move(s.position,d);
+        double near=prey[q];
+        for(int n=0;n<4;++n)near+=.55*map[q].pass[n]*prey[move(q,n)];
+        double pass=map[s.position].pass[d];
+        return pass*(.16*(s.board[q].visits==0)+1.2*map[q].pod+.4*map[q].coin+
+                     .32*prey[q]-map[q].loud*(.35+1.5*near)-.7*near)-
+                     .4*(1-pass)-.12*std::min(2,s.turn_visits[q]);
+    };
+    int best=original;
+    double score=value(original);
+    for(int d=0;d<4;++d) {
+        int q=move(s.position,d);
+        if(map[q].loud>.55*map[intended].loud || map[s.position].pass[d]<std::max(.68,map[s.position].pass[original]-.14))continue;
+        double candidate=value(d);
+        if(candidate>score){score=candidate;best=d;}
+    }
+    if(best==original || score-value(original)<.18)return {};
+    return tactical_action(view,best,score,"首声保护已用且下一步没有心跳掩护，改走同样通畅的安静格以减少交权后的定位风险。");
+}
+
 // The opponent has already stopped. In a duel we can end the match on the
 // first step that puts us ahead. Evaluate paths against that score target.
 std::optional<json> last_seat_race(const State& s,const json& view,double margin,const std::string& action) {
@@ -1013,6 +1090,14 @@ struct Search {
                     gain[p]+=(30.+50.*std::min(s.escaped,2))*pod;
                     if(s.round>1)end[p]+=32.*prey[p]*prey[p];
                 }
+            }
+            if constexpr (capture_on_handover) {
+                if(s.count==3){gain[p]+=20.*pod-1.2*fresh;if(s.round>1)end[p]+=85.*prey[p]*prey[p];}
+                else if(s.count>=4 && s.round>1)end[p]+=30.*coins(s.target)*prey[p]-18.*coins(s.self)*danger;
+            }
+            if constexpr (avoid_audible_step) {
+                if(s.count==3 && s.round>1)gain[p]-=5.*map[p].loud*std::min(1.,4.*danger);
+                else if(s.count>=4 && s.round>1)end[p]+=24.*coins(s.target)*prey[p]-15.*coins(s.self)*danger;
             }
             if constexpr (capture_window) {
                 // Stopping converts tracked prey mass into an immediate capture.
@@ -1192,10 +1277,18 @@ std::optional<nlohmann::json> settlement_choice(const nlohmann::json& view,const
         }
     }
     auto margin=state.settlement_margin();
+    if constexpr (capture_on_handover) {
+        if((!margin || *margin<1.5) && reason.find("所有相容状态")==reason.npos)
+            if(auto capture=duel_capture_route(state,view,action))return capture;
+    }
     if constexpr (pursue_exit) {
         if(!margin && reason.find("所有相容状态")==reason.npos &&
            !(action=="停止" && (reason.find("同格")!=reason.npos || reason.find("点杀")!=reason.npos)))
             if(auto route=duel_exit_route(state,view,action))return route;
+    }
+    if constexpr (avoid_audible_step) {
+        if(!margin && reason.find("所有相容状态")==reason.npos && reason.find("点杀")==reason.npos)
+            if(auto quiet=quiet_duel_step(state,view,action))return quiet;
     }
     if constexpr (score_by_overlap) {
         if(margin && state.count==2 && reason.find("所有相容状态")==reason.npos) {
