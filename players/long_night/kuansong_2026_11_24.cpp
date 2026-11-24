@@ -28,6 +28,8 @@ constexpr bool coin_stakes = KUANSONG_TRAITS & 16;
 constexpr bool trap_capture = KUANSONG_TRAITS & 32;
 constexpr bool pursuit_paths = KUANSONG_TRAITS & 64;
 constexpr bool duel_intercept = KUANSONG_TRAITS & 128;
+constexpr bool guard_duel_settlement = KUANSONG_TRAITS & 4096;
+constexpr bool follow_short_intercept = KUANSONG_TRAITS & 8192;
 #ifdef KUANSONG_PARAMETERS
 struct Policy {
     double capture, caution, pod, exploration, discount, intercept;
@@ -122,20 +124,21 @@ struct State {
         }
         return -1;
     }
+    double score_estimate(int seat) const {
+        auto it=scores.find(seat);
+        return it==scores.end()?0.:it->second.estimate();
+    }
     std::optional<double> settlement_margin() const {
         if(!score_continuous || !out.empty() || count<2 || self!=count-1 ||
            int(voluntary.size())!=count-1 || voluntary.contains(self))return {};
-        auto estimate=[&](int seat){
-            auto it=scores.find(seat);return it==scores.end()?0.:it->second.estimate();
-        };
         double opponent=0;
-        for(int seat=0;seat<count;++seat)if(seat!=self)opponent=std::max(opponent,estimate(seat));
+        for(int seat=0;seat<count;++seat)if(seat!=self)opponent=std::max(opponent,score_estimate(seat));
         if constexpr (table_margin) {
             double total=0.;
-            for(int seat=0;seat<count;++seat)if(seat!=self)total+=estimate(seat);
-            return estimate(self)-total/(count-1);
+            for(int seat=0;seat<count;++seat)if(seat!=self)total+=score_estimate(seat);
+            return score_estimate(self)-total/(count-1);
         }
-        return estimate(self)-opponent;
+        return score_estimate(self)-opponent;
     }
 };
 State read(const json& v,Passage passage={}) {
@@ -526,6 +529,66 @@ Grid locate(const State& s,const Map& map,int actor) {
     return mass;
 }
 
+json tactical_action(const json& view,int direction,double score,const std::string& reason) {
+    const auto& action=names[direction];
+    return {{"version",1},{"event_id",view.at("event_id")},{"action",action},
+            {"trace",{{"candidates",json::array({{{"action",action},{"score",score}}})},
+             {"evidence",{view.at("event_id")}},{"rejected",json::array()},{"expected",reason}}}};
+}
+
+// An involuntary wall stop still checks capture on this square. The first
+// seat can use a known wall to deny its opponent the option to settle.
+std::optional<json> wall_stop(const State& s,const json& view) {
+    if(s.count!=2 || s.self<0 || !s.out.empty() || !s.score_continuous)return {};
+    double lead=s.score_estimate(s.self)-s.score_estimate(1-s.self);
+    if(s.self==0) {
+        if(lead>=(s.round==1?14.:10.))return {};
+    }else if(!s.voluntary.contains(0) || lead>=0. || (lead>=-6. && view.value("step",0)<5)) {
+        return {};
+    }
+    const auto& here=s.board[s.position];
+    for(int d=0;d<4;++d) {
+        if(d==s.last || here.edge[d]==1)continue;
+        if(here.wall_report[d]==0 || (here.wall_report[d]<0 && here.edge[d]==0)) {
+            return tactical_action(view,d,lead,"当前分差不足以放心结算，朝已知墙壁收步，在原格检查捕捉并保留下一回合。");
+        }
+    }
+    return {};
+}
+
+// Opponents remain stationary throughout our turn. Compare immediate capture
+// with reaching that same opponent in one or two steps along passable edges.
+std::optional<json> short_intercept(const State& s,const json& view,const std::string& action) {
+    if(s.target<0 || s.round<=1)return {};
+    bool heard=false;
+    for(auto it=s.motions.rbegin();it!=s.motions.rend();++it) {
+        if(it->actor!=s.target)continue;
+        if(it->reset)break;
+        if(it->sound>=0){heard=true;break;}
+    }
+    if(!heard)return {};
+    auto map=infer(s,view.value("block_pool",json::array()));
+    auto prey=locate(s,map,s.target);
+    int first=4;
+    double best=prey[s.position];
+    auto consider=[&](int direction,int cell,double reach) {
+        double chance=prey[cell]*reach;
+        if(chance>best){best=chance;first=direction;}
+    };
+    for(int d=0;d<4;++d) {
+        int q=move(s.position,d);
+        double reach=map[s.position].pass[d];
+        consider(d,q,reach);
+        if(view.value("step",0)>=11)continue;
+        reach*=.94*(1-map[q].portal)*(1-.55*map[q].terrain[trap])*(1-map[q].pod);
+        for(int next=0;next<4;++next)if(next!=(d^1))
+            consider(d,move(q,next),reach*map[q].pass[next]);
+    }
+    if(best<(first==4?.84:.72) || action==names[first])return {};
+    return tactical_action(view,first,best,first==4?"声响和已走路线将猎物定位在当前格，收步检查捕捉。":
+                           "声响和已走路线将猎物定位在两步以内，沿预计可通行的边接近，再按新回执决定。");
+}
+
 struct Search {
     const State& s;
     const Map& map;
@@ -717,6 +780,14 @@ std::optional<nlohmann::json> settlement_choice(const nlohmann::json& view,const
         }
     }
     auto margin=state.settlement_margin();
+    if constexpr (guard_duel_settlement) {
+        if(action=="停止" && reason.find("所有相容状态")==reason.npos)
+            if(auto stop=wall_stop(state,view))return stop;
+    }
+    if constexpr (follow_short_intercept) {
+        if(reason.find("所有相容状态")==reason.npos && (!margin || *margin<1.5))
+            if(auto intercept=short_intercept(state,view,action))return intercept;
+    }
     if(!margin || view.value("step",0)>=22)return {};
     if(*margin>=(table_margin?1.5:3.5) && action!="停止"){
         return json{{"version",1},{"event_id",view.at("event_id")},{"action","停止"},
