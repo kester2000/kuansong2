@@ -11,6 +11,7 @@ import sqlite3
 import struct
 import tempfile
 import time
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -33,7 +34,7 @@ def atomic_json(path, data):
     temp.replace(path)
 
 
-def league(manifest, output, jobs):
+def league(manifest, output, jobs, shard=0, shards=1):
     entries, seeds = manifest["players"], manifest["seeds"]
     count = len(entries)
     if len(set(seeds)) != 50 or len(seeds) != 50 or len({e["sha256"] for e in entries}) != count:
@@ -59,6 +60,8 @@ def league(manifest, output, jobs):
             raise ValueError(f"changed league input: {key}")
     with db:
         pin("manifest", manifest)
+        pin("shard", [shard, shards])
+    seeds = seeds[shard::shards]
     names = [p["name"] for p in entries]
     sizes = (2,3,4)
     expected = {n: math.perm(count,n)*len(seeds) for n in sizes}
@@ -87,8 +90,6 @@ def league(manifest, output, jobs):
         atomic_json(output/"progress.json",report)
         if games == expected:
             atomic_json(output/"final.json",report)
-        elif min(games.values()) >= count*len(seeds) and not (output/"first-stage.json").exists():
-            atomic_json(output/"first-stage.json",report)
         return report
 
     with tempfile.TemporaryDirectory(prefix="historical-league-") as tmp, ThreadPoolExecutor(jobs) as pool:
@@ -171,10 +172,76 @@ def league(manifest, output, jobs):
             time.sleep(60)
 
 
+def aggregate(manifest, output, directories):
+    sizes = (2,3,4)
+    names = [p["name"] for p in manifest["players"]]
+    totals = {name: Counter() for name in names}
+    samples = {name: Counter() for name in names}
+    games = Counter()
+    pending = 0
+    for path in directories:
+        progress = path/"progress.json"
+        if not progress.exists():
+            continue
+        part = json.loads(progress.read_text(encoding="utf-8"))
+        for size,number in part["games"].items():
+            games[int(size)] += number
+        pending += part["pending"]
+        for row in part["rows"]:
+            for size, appearances in row["appearances"].items():
+                n = int(size)
+                samples[row["name"]][n] += appearances
+                totals[row["name"]][n] += round(row["by_size"][size]*appearances)
+    planned = {n: len(manifest["seeds"])*math.perm(len(names),n) for n in sizes}
+    rows = []
+    for name in names:
+        ns = samples[name]
+        by_size = {n: totals[name][n]/ns[n] for n in sizes if ns[n]}
+        rows.append(dict(name=name,by_size=by_size,appearances=dict(ns),
+                         mean=sum(by_size.values())/3 if len(by_size)==3 else None))
+    rows.sort(key=lambda r: (r["mean"] is None,-(r["mean"] or 0),r["name"]))
+    complete = games == planned and pending == 0
+    report = dict(metric="lgtbot_zero_sum", games={n:games[n] for n in sizes}, expected=planned,
+                  complete=complete,rows=rows,pending=pending)
+    if complete and any(samples[name][n] != planned[n]*n//len(names) for name in names for n in sizes):
+        raise ValueError("unbalanced final appearances")
+    atomic_json(output/"progress.json",report)
+    if complete:
+        atomic_json(output/"final.json",report)
+    return complete
+
+
+def sharded_league(manifest, output, jobs, shards):
+    if not 1 <= shards <= min(jobs,len(manifest["seeds"])):
+        raise ValueError("invalid shard count")
+    output.mkdir(parents=True, exist_ok=True)
+    guard = (output/"coordinator.lock").open("a+b")
+    fcntl.flock(guard, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    directories = [output/f"shard-{i:02}" for i in range(shards)]
+    with ThreadPoolExecutor(shards) as workers:
+        running = [workers.submit(league,manifest,path,jobs//shards+(i<jobs%shards),i,shards)
+                   for i,path in enumerate(directories)]
+        while True:
+            aggregate(manifest,output,directories)
+            for f in running:
+                if f.done():
+                    f.result()
+            if all(f.done() for f in running):
+                if not aggregate(manifest,output,directories):
+                    raise RuntimeError("workers finished without a complete final report")
+                return
+            time.sleep(30)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest",type=Path,required=True)
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--jobs",type=int,default=15)
+    parser.add_argument("--shards",type=int,default=1)
     args = parser.parse_args()
-    league(json.loads(args.manifest.read_text(encoding="utf-8")),args.output,args.jobs)
+    manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+    if args.shards == 1:
+        league(manifest,args.output,args.jobs)
+    else:
+        sharded_league(manifest,args.output,args.jobs,args.shards)

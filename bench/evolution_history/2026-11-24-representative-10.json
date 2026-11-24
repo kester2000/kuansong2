@@ -1,0 +1,111 @@
+{
+  "players": [
+    {
+      "name": "kuansong_old",
+      "path": "build/linux-players/long_night/kuansong_old",
+      "sha256": "aa4332df1cf926149d0945a748ea58c82e8db586db874e09cb5d277fdd7145df"
+    },
+    {
+      "name": "kuansong_11_23",
+      "path": "build/linux-players/long_night/kuansong_11_23",
+      "sha256": "03ccbce599f183e43f85003617f75b804779825580a95a64c814364881aa8c96"
+    },
+    {
+      "name": "kuansong_2026_11_24_v5",
+      "path": "results/2026-11-24/kuansong_2026_11_24_v5",
+      "sha256": "9176e2553cca902c718ce7fcd200c03e4536982238878b6ce2847e8a22a7bd05"
+    },
+    {
+      "name": "kuansong_2026_11_24_v10",
+      "path": "results/2026-11-24/kuansong_2026_11_24_v10",
+      "sha256": "eab949d10cd6c4f22c3fc74647ceea1f08834f69fca4c2b3145e1f239154d8bb"
+    },
+    {
+      "name": "kuansong_2026_11_24_v12",
+      "path": "results/2026-11-24/kuansong_2026_11_24_v12",
+      "sha256": "ed72de99791f86d13a9cc36155a3661955aff887aa2bb12903aaab5a03d7eb4d"
+    },
+    {
+      "name": "kuansong_2026_11_24_v14",
+      "path": "results/evolution/binaries/kuansong_2026_11_24_v14",
+      "sha256": "9cd91d7e5b30b5276e66790f7e54f1329fc95a507023453c7d8e7ccdeaf095f7"
+    },
+    {
+      "name": "kuansong_2026_11_24_v15",
+      "path": "results/evolution/binaries/kuansong_2026_11_24_v15",
+      "sha256": "26953f227130d710f7e6e92ebe9f9bbfd8707025f19f505aaeb2dcd01d2e2372"
+    },
+    {
+      "name": "kuansong_2026_11_24_v18",
+      "path": "results/evolution/binaries/kuansong_2026_11_24_v18",
+      "sha256": "c864a26acfa9fc5ce6e76de322f5ce6afbe20c7fb76f8d85bd539ef4b4a49178"
+    },
+    {
+      "name": "kuansong_2026_11_24_v23",
+      "path": "results/evolution/binaries/kuansong_2026_11_24_v23",
+      "sha256": "ce200ff5b1c6aa4dba10dc5d50b15d2a101af347812ca62e696b2fb91469bac1"
+    },
+    {
+      "name": "kuansong_2026_11_24_v32",
+      "path": "results/evolution/binaries/kuansong_2026_11_24_v32",
+      "sha256": "bc16df37c0e0744eb19d53f04531a062eca74347562bf330368bcf279d960fbe"
+    }
+  ],
+  "seeds": [
+    11245000,
+    11245001,
+    11245002,
+    11245003,
+    11245004,
+    11245005,
+    11245006,
+    11245007,
+    11245008,
+    11245009,
+    11245010,
+    11245011,
+    11245012,
+    11245013,
+    11245014,
+    11245015,
+    11245016,
+    11245017,
+    11245018,
+    11245019,
+    11245020,
+    11245021,
+    11245022,
+    11245023,
+    11245024,
+    11245025,
+    11245026,
+    11245027,
+    11245028,
+    11245029,
+    11245030,
+    11245031,
+    11245032,
+    11245033,
+    11245034,
+    11245035,
+    11245036,
+    11245037,
+    11245038,
+    11245039,
+    11245040,
+    11245041,
+    11245042,
+    11245043,
+    11245044,
+    11245045,
+    11245046,
+    11245047,
+    11245048,
+    11245049
+  ],
+  "games": {
+    "2": 4500,
+    "3": 36000,
+    "4": 252000
+  }
+}
