@@ -41,6 +41,11 @@ constexpr bool pursue_exit = KUANSONG_TRAITS & 2097152;
 constexpr bool capture_on_handover = KUANSONG_TRAITS & 4194304;
 constexpr bool avoid_audible_step = KUANSONG_TRAITS & 8388608;
 constexpr bool compare_frontiers = KUANSONG_TRAITS & 33554432;
+#ifdef KUANSONG_EXPECTED_PAYOUT
+constexpr bool expected_payout=true;
+#else
+constexpr bool expected_payout=false;
+#endif
 #ifdef KUANSONG_SPAWN_TRACKING
 constexpr bool spawn_tracking=true;
 #else
@@ -99,6 +104,9 @@ struct Seen {
     int last_entry_round=0;
 #endif
     std::array<int,4> edge{-1,-1,-1,-1}; // 0 closed, 1 open
+#ifdef KUANSONG_MOMENTUM
+    std::array<int,4> walking{-1,-1,-1,-1},sprinting{-1,-1,-1,-1};
+#endif
     std::array<int,4> wall_report{-1,-1,-1,-1};
 };
 struct Motion {
@@ -133,7 +141,15 @@ struct State {
     std::array<int,81> turn_visits{};
 
     void set_edge(int p,int d,int value){
+#ifdef KUANSONG_MOMENTUM
+        const int q=move(p,d);
+        auto& near=last==d?board[p].sprinting:board[p].walking;
+        auto& far=last==d?board[q].sprinting:board[q].walking;
+        if(near[d]>=0 && near[d]!=value)++conflicts;
+        near[d]=far[d^1]=value;
+#else
         if(board[p].edge[d]>=0 && board[p].edge[d]!=value)++conflicts;
+#endif
         board[p].edge[d]=board[move(p,d)].edge[d^1]=value;
     }
     void reset(){
@@ -297,7 +313,7 @@ State read(const json& v,Passage passage={},int last_own_step=-1) {
                     if(!hit){
                         auto& score=state.scores[actor];
                         score.position=move(score.position,d);
-                        if constexpr (score_by_overlap) {
+                        if constexpr (score_by_overlap || expected_payout) {
                             ++successful_steps;
                             if(!score.explored[score.position])
                                 score.first_entry[score.position]=m.round*65536+successful_steps;
@@ -378,6 +394,9 @@ State read(const json& v,Passage passage={},int last_own_step=-1) {
 struct Marginal {
     double pod=0,coin=0,loud=0;
     std::array<double,4> pass{};
+#ifdef KUANSONG_MOMENTUM
+    std::array<double,4> hedge{};
+#endif
     std::array<double,5> terrain{};
     // Portal endpoints lie in the same 3x3 template. Index by relative displacement.
     std::array<double,25> warp{};
@@ -481,6 +500,9 @@ Map infer_layout(const State& s,const json& ids,double* likelihood) {
                         bool internal=r>=0&&r<3&&col>=0&&col<3;
                         int wall=c.walls[d];
                         if(internal)wall=std::max(wall,b->cells[r*3+col].walls[d^1]);
+#ifdef KUANSONG_MOMENTUM
+                        if(internal && wall==2 && (seen.walking[d]==1 || seen.sprinting[d]==0))w*=.04;
+#endif
                         if((wall==1&&seen.edge[d]==1) || (internal&&wall==0&&seen.edge[d]==0))w*=.095;
                         if((wall==1&&seen.wall_report[d]==1)||(internal&&wall<=2&&wall!=1&&seen.wall_report[d]==0))w*=.035;
                     }
@@ -521,6 +543,9 @@ Map infer_layout(const State& s,const json& ids,double* likelihood) {
                         bool internal=r>=0&&r<3&&col>=0&&col<3;
                         if(internal)k=std::max(k,blocks[j]->cells[r*3+col].walls[d^1]);
                         m.pass[d]+=w*(k==1?.01:k==3?.27:k==2?.48:internal?.99:.81);
+#ifdef KUANSONG_MOMENTUM
+                        if(k==2)m.hedge[d]+=w;
+#endif
                     }
                 }
             }
@@ -539,6 +564,9 @@ Map infer_layout(const State& s,const json& ids,double* likelihood) {
             m.portal+=w*v.portal;
             for(int k=0;k<25;++k)m.warp[k]+=w*v.warp[k];
             for(int d=0;d<4;++d)m.pass[d]+=w*v.pass[d];
+#ifdef KUANSONG_MOMENTUM
+            for(int d=0;d<4;++d)m.hedge[d]+=w*v.hedge[d];
+#endif
             for(int i=0;i<5;++i)m.terrain[i]+=w*v.terrain[i];
         }
     }
@@ -570,6 +598,22 @@ Map infer_layout(const State& s,const json& ids,double* likelihood) {
 #endif
     return map;
 }
+#ifdef KUANSONG_MOMENTUM
+double approach_pass(const State& s,const Map& map,int p,int d,int previous) {
+    const auto& seen=s.board[p];
+    const bool dash=previous==d;
+    const int observation=dash?seen.sprinting[d]:seen.walking[d];
+    if(observation>=0)return observation?.98:.015;
+    if(seen.wall_report[d]==0 || seen.sprinting[d]==0)return .012;
+    if(seen.walking[d]==1)return .98;
+    const int q=move(p,d);
+    double hedge=std::max(map[p].hedge[d],map[q].hedge[d^1]);
+    if(seen.walking[d]==0 && seen.wall_report[d]==1)hedge=std::max(hedge,.78);
+    if(dash && seen.walking[d]==0)return .02+.94*hedge;
+    if(!dash && seen.sprinting[d]==1)return .98-.95*hedge;
+    return std::clamp(map[p].pass[d]+(dash?.50:-.47)*hedge,.012,.99);
+}
+#endif
 #ifdef KUANSONG_SPAWN_TRACKING
 Grid spawn_prior(const State& s,const Map& map,int actor) {
     Grid short_path{};
@@ -741,6 +785,65 @@ json tactical_action(const json& view,int direction,double score,const std::stri
             {"trace",{{"candidates",json::array({{{"action",action},{"score",score}}})},
              {"evidence",{view.at("event_id")}},{"rejected",json::array()},{"expected",reason}}}};
 }
+
+#ifdef KUANSONG_EXPECTED_PAYOUT
+// LGTBot divides our deviation from the table average by the sum of all
+// absolute deviations. At four seats, another raw point can be worth zero
+// if we are already the sole seat above the mean.
+std::optional<json> payout_choice(const State& s,const Map& map,const json& view,int incumbent) {
+    if(s.count<2 || s.count>4 || !s.settlement_margin() || view.value("step",0)>=12)return {};
+    std::array<double,4> scores{},probability{};
+    double density=0.;
+    for(const auto& tile:map)density+=tile.coin/81.;
+    for(int seat=0;seat<s.count;++seat) {
+        scores[seat]=s.score_estimate(seat);
+        auto it=s.scores.find(seat);
+        if(it==s.scores.end())continue;
+        const int newly_visited=int(std::count_if(it->second.first_entry.begin(),it->second.first_entry.end(),
+            [&](int when){return when && when/65536==s.round;}));
+        probability[seat]=1.-std::pow(1.-density,newly_visited);
+    }
+    auto utility=[&](double extra) {
+        double expectation=0.;
+        for(int mask=0;mask<(1<<s.count);++mask) {
+            auto outcome=scores;
+            double chance=1.,total=0.;
+            for(int seat=0;seat<s.count;++seat) {
+                const bool coin=(mask&(1<<seat))!=0;
+                chance*=coin?probability[seat]:1.-probability[seat];
+                outcome[seat]+=30.*coin+(seat==s.self?extra:0.);
+                total+=outcome[seat];
+            }
+            double deviations=0.;
+            for(int seat=0;seat<s.count;++seat)deviations+=std::abs(s.count*outcome[seat]-total);
+            if(deviations>1e-9)expectation+=chance*2.*(s.count*outcome[s.self]-total)/deviations;
+        }
+        return expectation;
+    };
+    const auto prey=locate(s,map,s.target);
+    if(s.round>1 && prey[s.position]>.30)return {};
+    const double bank=utility(0.),fresh_value=utility(1.8),gold_value=utility(31.8);
+    const double exit_value=utility(150.);
+    const double deferred=.62*bank-.035;
+    std::array<double,5> values{};
+    values[4]=bank;
+    auto own=s.scores.find(s.self);
+    for(int d=0;d<4;++d) {
+        const int q=move(s.position,d);
+        const bool fresh=own==s.scores.end() || !own->second.explored[q];
+        const double pass=map[s.position].pass[d],pod=s.board[q].visits?0.:map[q].pod;
+        const double gain=fresh?fresh_value+map[q].coin*(gold_value-fresh_value):bank;
+        const double forced=std::min(1.,map[q].stop_probability()+map[q].portal);
+        values[d]=(1.-pass)*deferred+pass*(pod*exit_value+(1.-pod)*(forced*deferred+(1.-forced)*gain));
+    }
+    const int best=int(std::max_element(values.begin(),values.end())-values.begin());
+    if(bank>.58 && values[best]<bank+.035 && incumbent!=4)
+        return tactical_action(view,4,bank,"按所有座位的原始分差换算零和收益，预期再走一步几乎不能提高结算收益。");
+    if(best<4 && values[best]>bank+.085 && (incumbent<0 || incumbent>4 || values[best]>values[incumbent]+.04))
+        return tactical_action(view,best,values[best],"比较四个方向与主动结算的零和收益，计入新格得分以及撞墙后延至下一回合的可能。");
+    return {};
+}
+#endif
 
 // An involuntary wall stop still checks capture on this square. The first
 // seat can use a known wall to deny its opponent the option to settle.
@@ -1409,15 +1512,19 @@ struct Search {
             distant=next;
         }
     }
-    double walk(int p,int d,int depth){
+    double walk(int p,int d,int depth,int previous=-1){
         int q=move(p,d);
+#ifdef KUANSONG_MOMENTUM
+        double pass=approach_pass(s,map,p,d,previous);
+#else
         double pass=map[p].pass[d];
+#endif
         if(pass<=.015)return -1000;
         double continuation=depth>1?end[q]:std::max(end[q],.5*distant[q]);
         path[q]=true;
         if(depth>1){
             for(int next=0;next<4;++next){
-                if(!path[move(q,next)])continuation=std::max(continuation,walk(q,next,depth-1));
+                if(!path[move(q,next)])continuation=std::max(continuation,walk(q,next,depth-1,d));
             }
         }
         path[q]=false;
@@ -1462,12 +1569,15 @@ json decide(const json& v,bool avoid_early_settlement=false){
     auto here=s.position;
     search.path[here]=true;
     std::array<double,5> scores{};
-    for(int d=0;d<4;++d)scores[d]=search.walk(here,d,6);
+    for(int d=0;d<4;++d)scores[d]=search.walk(here,d,6,s.last);
     scores[4]=search.end[here]-1.5;
     // A wall also ends the turn and can yield a fresh wall report.
     if(*std::max_element(scores.begin(),scores.begin()+4)<=-999)scores[4]+=2;
     if(avoid_early_settlement && search.end[here]<55.)scores[4]-=2000.;
     int selected=v.value("step",0)>=28?4:int(std::max_element(scores.begin(),scores.end())-scores.begin());
+#ifdef KUANSONG_EXPECTED_PAYOUT
+    if(!avoid_early_settlement)if(auto choice=payout_choice(s,map,v,selected))return *choice;
+#endif
     if constexpr (table_margin) {
         if(s.count>2 && !avoid_early_settlement) {
             if(auto lead=s.settlement_margin();lead && *lead>=4.)selected=4;
@@ -1535,6 +1645,34 @@ std::optional<nlohmann::json> settlement_choice(const nlohmann::json& view,const
         }
     }
     auto margin=state.settlement_margin();
+#ifdef KUANSONG_EXPECTED_PAYOUT
+    if(margin && reason.find("所有相容状态")==reason.npos && reason.find("点杀")==reason.npos) {
+        const int planned=int(std::find(names.begin(),names.end(),action)-names.begin());
+        auto map=infer(state,view.value("block_pool",json::array()));
+        if(auto choice=payout_choice(state,map,view,planned))return choice;
+    }
+#endif
+#ifdef KUANSONG_MOMENTUM
+    if(!margin && state.last>=0 && action.size()==3 && reason.find("所有相容状态")==reason.npos &&
+       reason.find("点杀")==reason.npos && reason.find("捕捉")==reason.npos) {
+        const int planned=int(std::find(names.begin(),names.end(),action)-names.begin());
+        if(planned<4 && planned!=state.last) {
+            auto map=infer(state,view.value("block_pool",json::array()));
+            const int p=state.position,straight=state.last,q=move(p,straight);
+            const double walk=approach_pass(state,map,p,straight,-1),dash=approach_pass(state,map,p,straight,straight);
+            if(dash-walk>.29 && dash>.72 && !state.turn_visits[q]) {
+                auto hunter=locate(state,map,state.hunter);
+                auto reward=[&](int d) {
+                    const int dest=move(p,d);
+                    return approach_pass(state,map,p,d,state.last)*(.7+.7*(state.board[dest].visits==0)
+                        +5.*map[dest].pod+2.*map[dest].coin-.3*map[dest].loud-.9*hunter[dest]);
+                };
+                if(reward(straight)>reward(planned)+.17)return tactical_action(view,straight,dash,
+                    "当前已有同向助跑，利用直行穿越疑似树篱，通路与下一格收益优于转弯。");
+            }
+        }
+    }
+#endif
 #ifdef KUANSONG_INFORMATION_PROBE
     if(!margin && state.round<=4 && view.value("step",0)<6 && action.size()==3 &&
        reason.find("所有相容状态")==reason.npos && reason.find("点杀")==reason.npos && reason.find("捕捉")==reason.npos) {
