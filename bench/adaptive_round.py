@@ -40,7 +40,20 @@ def prepare(previous, historical, candidates, output, number, units):
     for manifest in sorted(output.parent.glob("round-*/manifest.json")):
         if (manifest.parent / "report.json").exists():
             archive.update({row["name"]: row for row in read(manifest)["players"]})
-    names += rng.sample(sorted(archive.keys() - set(names)), 2)
+    history = {}
+    reports = [Path("results/representative-8-20261124/final.json")]
+    reports.extend(p.parent / "report.json" for p in sorted(output.parent.glob("round-*/manifest.json")))
+    if previous not in reports:
+        reports.append(previous)
+    for path in reports:
+        if path.exists():
+            rows = sorted(read(path)["rows"], key=lambda row: (-score(row), row["name"]))
+            for position, row in enumerate(rows):
+                history[row["name"]] = position >= (len(rows)+1)//2
+    lower_half = sorted(name for name in archive.keys() - set(names) if history.get(name))
+    if len(lower_half) < 2:
+        raise ValueError("need at least two eligible historical lower-half strategies")
+    names += rng.sample(lower_half, 2)
     entrants = [archive[name] for name in names]
     entrants += [dict(name=p.name, path=p.as_posix(), sha256=hashlib.sha256(p.read_bytes()).hexdigest())
                  for p in candidates]
