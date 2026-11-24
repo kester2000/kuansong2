@@ -11,6 +11,7 @@ import sqlite3
 import struct
 import tempfile
 import time
+import traceback
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -135,7 +136,20 @@ def league(manifest, output, jobs, shard=0, shards=1):
             mapping = db.execute("SELECT mapping FROM seating WHERE n=? AND seed=?",(n,seed)).fetchone()
             if mapping is None:
                 trial = play(list(range(n)),seed)
-                mapping = tuple(trial["seat_positions"][str(i+1)] for i in range(n))
+                positions = trial["seat_positions"]
+                if len(positions) < n-1:
+                    reference = Path("build/linux-players/long_night/greedy_walk").resolve(strict=True)
+                    with tempfile.TemporaryDirectory(dir=scratch) as folder:
+                        calibration = run(referee,[reference]*n,seed,Path(folder)/"game",360,
+                                          renderer,record_trace=False)
+                    positions = calibration["seat_positions"]
+                if len(positions) == n-1:
+                    unmentioned, = {str(i+1) for i in range(n)} - positions.keys()
+                    position, = set(range(n)) - set(positions.values())
+                    positions[unmentioned] = position
+                if len(positions) != n:
+                    raise RuntimeError(f"could not calibrate every seat for seed {seed}")
+                mapping = tuple(positions[str(i+1)] for i in range(n))
                 if sorted(mapping) != list(range(n)):
                     raise ValueError("invalid opening seat assignment")
                 with db:
@@ -148,7 +162,9 @@ def league(manifest, output, jobs, shard=0, shards=1):
                 desired = [(i+shift)%count for i in base]
                 order = [desired[pos] for pos in mapping]
                 r = play(order,seed)
-                if tuple(r["seat_positions"][str(i+1)] for i in range(n)) != mapping:
+                # An early settlement may omit a player's later introduction.
+                # The calibration fixes the seat assignment for this seed.
+                if any(mapping[int(host)-1] != pos for host,pos in r["seat_positions"].items()):
                     raise ValueError("actual seating differs from seed calibration")
                 raw = [0]*n
                 for host,pos in enumerate(mapping,1):
@@ -242,7 +258,11 @@ def sharded_league(manifest, output, jobs, shards):
             aggregate(manifest,output,directories)
             for f in running:
                 if f.done():
-                    f.result()
+                    try:
+                        f.result()
+                    except Exception:
+                        traceback.print_exc()
+                        raise
             if all(f.done() for f in running):
                 if not aggregate(manifest,output,directories):
                     raise RuntimeError("workers finished without a complete final report")

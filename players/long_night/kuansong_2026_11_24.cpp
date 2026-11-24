@@ -34,6 +34,8 @@ constexpr bool score_by_overlap = KUANSONG_TRAITS & 16384;
 constexpr bool protected_scout = KUANSONG_TRAITS & 32768;
 constexpr bool seek_wall_handover = KUANSONG_TRAITS & 65536;
 constexpr bool race_to_settle = KUANSONG_TRAITS & 131072;
+constexpr bool selective_wall_stop = KUANSONG_TRAITS & 262144;
+constexpr bool mask_portal_exit = KUANSONG_TRAITS & 524288;
 #ifdef KUANSONG_PARAMETERS
 struct Policy {
     double capture, caution, pod, exploration, discount, intercept;
@@ -93,7 +95,7 @@ struct Motion {
     bool reset;
     bool excluded=false;
 };
-struct SelfStep {int position;Ground terrain;bool hit;};
+struct SelfStep {int position;Ground terrain;bool hit;int direction,round,number;};
 struct Passage {int start=-1,offset=12;};
 struct PublicScore {
     int position=40,coins=0;
@@ -112,6 +114,8 @@ struct State {
     std::vector<Motion> motions;
     std::vector<SelfStep> own_steps;
     int conflicts=0;
+    bool heartbeat=false;
+    int last_voluntary_round=0;
     std::array<int,81> turn_visits{};
 
     void set_edge(int p,int d,int value){
@@ -146,11 +150,12 @@ struct State {
         return score_estimate(self)-opponent;
     }
 };
-State read(const json& v,Passage passage={}) {
+State read(const json& v,Passage passage={},int last_own_step=-1) {
     State state;
     std::map<std::string,int> seats;
     std::vector<Message> messages;
     std::map<std::tuple<int,int,int>,int> sounds;
+    std::map<std::pair<int,int>,Ground> masked_steps;
     int active=-1,round=1;
     int successful_steps=0;
     for(const auto& obs:v.at("observations")){
@@ -173,11 +178,18 @@ State read(const json& v,Passage passage={}) {
             previous=part.value("text","");
         }
         if(m.public_message){
+            if constexpr (mask_portal_exit) {
+                if(m.text.find("巨大的心跳声响彻了整个迷宫")!=m.text.npos)state.heartbeat=true;
+            }
             round=number(m.text,"主阶段 >> 第 ",round);
             state.count=number(m.text,"本局游戏人数为 ",state.count);
             if(m.text.find("在公屏选择方向")!=m.text.npos && !m.mentions.empty()&&seats.count(m.mentions.front()))
                 active=seats.at(m.mentions.front());
         }else{
+            if constexpr (mask_portal_exit) {
+                if(m.text.starts_with("[第 ") && m.text.find("声响被巨大的心跳声掩盖")!=m.text.npos)
+                    masked_steps[{round,number(m.text,"[第 ")}]=ground(m.text);
+            }
             int emitter=number(m.text,"["),step=number(m.text,"号(第");
             int dir=sound_receipts::direction(m.text);
             if(emitter>=0 && step>0 && dir>=0)sounds[{round,emitter,step}]=dir;
@@ -225,6 +237,10 @@ State read(const json& v,Passage passage={}) {
             continue;
         }
         if(t.find("捕捉目标变更为下家")!=t.npos)target_stride=1;
+        if constexpr (mask_portal_exit) {
+            if(t.find("玩家本回合的完整行动轨迹")!=t.npos && t.find("(停止)")!=t.npos &&
+               number(t,"[")==state.self)state.last_voluntary_round=m.round;
+        }
         if(t.find("玩家本回合的完整行动轨迹")!=t.npos && m.round==state.round && t.find("(停止)")!=t.npos){
             int id=number(t,"[");
             if(id>=0)state.voluntary.insert(id);
@@ -256,6 +272,14 @@ State read(const json& v,Passage passage={}) {
                 if(d<4){
                     bool hit=part.find("尝试向 ")!=part.npos;
                     auto terrain=ground(part);
+                    if constexpr (mask_portal_exit) {
+                        if(actor==state.self && terrain==unknown) {
+                            auto masked=masked_steps.find({last_round[actor],step});
+                            // A heartbeat without a private terrain receipt can
+                            // also cover an ordinary silent step or portal transit.
+                            if(masked!=masked_steps.end())terrain=masked->second;
+                        }
+                    }
                     if(!hit){
                         auto& score=state.scores[actor];
                         score.position=move(score.position,d);
@@ -282,7 +306,14 @@ State read(const json& v,Passage passage={}) {
                             if(terrain!=unknown)tile.terrain=terrain;
                             state.last=d;
                         }
-                        state.own_steps.push_back({state.position,terrain,hit});
+                        state.own_steps.push_back({state.position,terrain,hit,d,last_round[actor],step});
+                        if constexpr (mask_portal_exit) {
+                            if(index==last_own_step && int(&m-messages.data())>last_reset_id) {
+                                state.target=state.neighbor(target_stride);
+                                state.hunter=state.neighbor(-target_stride);
+                                return state;
+                            }
+                        }
                     }else{
                         auto it=sounds.find({last_round[actor],actor,step});
                         state.motions.push_back({actor,state.position,d,hit,terrain,it==sounds.end()?-1:it->second,false});
@@ -565,6 +596,141 @@ std::optional<json> wall_stop(const State& s,const json& view) {
         }
     }
     return {};
+}
+
+std::optional<json> selective_handover(const State& s,const json& view,const std::string& action,
+                                       const std::string& reason) {
+    if(s.count!=2 || s.self<0 || !s.out.empty() || reason.find("所有相容状态")!=reason.npos)return {};
+    const auto& here=s.board[s.position];
+    int wall=-1;
+    bool planned_collision=false;
+    for(int d=0;d<4;++d) {
+        bool known=here.edge[d]!=1 && (here.wall_report[d]==0 ||
+                   (here.wall_report[d]<0 && here.edge[d]==0 && d!=s.last));
+        if(!known)continue;
+        if(wall<0 || here.edge[d]==0)wall=d; // An earlier public collision already revealed this edge.
+        if(action.starts_with(names[d]))planned_collision=true;
+    }
+    if(wall<0 || (!planned_collision && action!="停止"))return {};
+    // A voluntary incumbent stop only needs reconsideration when v33 would
+    // actually replace it with a wall. Keep unrelated stop choices intact.
+    if(!planned_collision && !wall_stop(s,view))return {};
+    double lead=s.score_estimate(s.self)-s.score_estimate(1-s.self);
+    bool contest=s.score_continuous && (s.self==0?lead<(s.round==1?8.:5.):
+                                        s.voluntary.contains(0) && lead<1.);
+    if(!contest) {
+        if(!s.score_continuous && (s.self==0 || s.voluntary.contains(0)))return {};
+        return tactical_action(view,4,lead,"当前无须借撞墙阻止结算，主动在原地收步并检查捕捉。");
+    }
+    bool attack=s.round>1 && (reason.find("同格")!=reason.npos || reason.find("点杀")!=reason.npos ||
+                              reason.find("捕捉")!=reason.npos);
+    bool under_pressure=s.self==0?lead<=1.8:lead<0.;
+    if(!attack && (view.value("step",0)<4 || s.self==1)) {
+        auto map=infer(s,view.value("block_pool",json::array()));
+        auto hunter=locate(s,map,s.hunter);
+        bool must_continue=s.self==1 && lead<0;
+        double best=must_continue?-2.:1.;
+        int choice=-1;
+        for(int d=0;d<4;++d) {
+            int q=move(s.position,d);
+            double pass=map[s.position].pass[d];
+            bool fresh=s.board[q].visits==0;
+            if(pass<(must_continue?.62:.74) || (!fresh && !must_continue))continue;
+            double score=pass*fresh*(2.+24*map[q].coin+55*map[q].pod)-
+                         3.8*map[q].loud-18*hunter[q]-(1-pass)*2.;
+            if(score>best){best=score;choice=d;}
+        }
+        if(choice>=0)return tactical_action(view,choice,best,"选择暴露风险较低的通路，保留争取探索分的机会。");
+    }
+    // A private wall report is more valuable to the opponent when we reveal
+    // it by collision. Reserve that disclosure for a real deficit or a tie.
+    if(!under_pressure || (s.self==0 && lead>0. && here.edge[wall]!=0))
+        return tactical_action(view,4,lead,"当前分差容许主动收步，保留对方尚未确认的墙壁信息。");
+    return tactical_action(view,wall,lead,"分差小且没有合适的新格，利用已知墙在原地收步，保留下一回合。");
+}
+
+// Entry sets subspace=2. One subsequent move stays at the entry, and the
+// second lands at the paired gate. A voluntary stop leaves the counter intact.
+std::optional<json> portal_timing(const State& s,const json& view,const std::string& action) {
+    if(!s.heartbeat || s.own_steps.empty() || s.self<0)return {};
+    int last=int(s.own_steps.size())-1,entry=last,phase=0;
+    const auto& tail=s.own_steps[last];
+    if(tail.hit)return {};
+    if(tail.terrain==wet && tail.round==s.round && view.value("step",0)>0) {
+        phase=0; // Choose exactly one direction, even if the frozen solver proposed a batch.
+    }else {
+        if(last==0 || (tail.terrain!=quiet && tail.terrain!=unknown))return {};
+        --entry;
+        const auto& previous=s.own_steps[entry];
+        if(previous.hit || previous.terrain!=wet || previous.round!=tail.round ||
+           previous.number+1!=tail.number)return {};
+        if(tail.round==s.round && view.value("step",0)>0)phase=1;
+        else if(tail.round+1==s.round && view.value("step",0)==0 && s.last_voluntary_round==tail.round)phase=2;
+        else return {};
+    }
+    const auto& splash=s.own_steps[entry];
+    // The landing produces another wet receipt but cannot immediately re-enter
+    // the exit gate. This applies both at the splash and on its following step.
+    if(entry>=2) {
+        const auto& prior=s.own_steps[entry-2];
+        const auto& transit=s.own_steps[entry-1];
+        bool consecutive=splash.round==transit.round && splash.number==transit.number+1;
+        bool resumed=splash.round==transit.round+1 && splash.number==1;
+        if(!prior.hit && prior.terrain==wet && !transit.hit &&
+           (transit.terrain==quiet || transit.terrain==unknown) && prior.round==transit.round &&
+           transit.number==prior.number+1 && (consecutive || resumed))return {};
+    }
+    int exit_step=splash.number+2;
+    if(phase!=2 && exit_step<=19 && exit_step%3==1)return {};
+    if(phase!=2) {
+        bool other_turn_pending=false;
+        for(int i=0;i<s.count;++i)if(i!=s.self && !s.out.contains(i) && !s.voluntary.contains(i))
+            other_turn_pending=true;
+        if(!other_turn_pending)return {}; // The proposed stop would settle the match.
+    }
+    // Fit the map at the splash. The apparent following movement would put
+    // ordinary water and a live portal in different coordinates.
+    State at_entry=phase==0?s:read(view,{},entry);
+    auto map=infer(at_entry,view.value("block_pool",json::array()));
+    const auto& tile=map[at_entry.position];
+    double portal=std::clamp(tile.portal/std::max(.005,tile.terrain[wet]),0.,.98);
+    if(portal<.12)return {};
+    int ordinary=at_entry.position;
+    if(phase>0) {
+        ordinary=move(ordinary,tail.direction);
+        double quiet_step=std::max(.025,tile.pass[tail.direction]*map[ordinary].terrain[quiet]);
+        portal/=portal+(1-portal)*quiet_step;
+        if(phase==2 && view.contains("walls") && view["walls"].is_string()) {
+            auto walls=view["walls"].get<std::string>();
+            if(walls.find("墙")!=walls.npos)return {}; // Every reported edge is open in transit.
+            if(walls=="空空空空") {
+                double open=1.;
+                for(double pass:map[ordinary].pass)open*=.35+.65*pass;
+                portal/=portal+(1-portal)*open;
+            }
+        }
+    }
+    if(portal<(phase==0?.48:phase==1?.64:.55))return {};
+    if(phase==1) {
+        auto hunter=locate(at_entry,map,at_entry.hunter);
+        double danger=hunter[at_entry.position];
+        for(int d=0;d<4;++d)danger+=.35*tile.pass[d]*hunter[move(at_entry.position,d)];
+        if(s.round>1 && danger>.24)return {};
+        return tactical_action(view,4,portal,"湿地后的无声一步符合亚空间中转，暂时停止，让下回合第一步的心跳掩盖出口水声。");
+    }
+    int direction=-1;
+    double best=-1e9;
+    for(int d=0;d<4;++d) {
+        int q=move(ordinary,d);
+        // All directions advance a real portal. Prefer a useful, passable
+        // direction on the ordinary-water branch of the same observation.
+        double score=map[ordinary].pass[d]*(1.25+.5*(at_entry.board[q].visits==0)+
+                     .7*map[q].pod+.45*map[q].coin-.3*map[q].loud)+.12*action.starts_with(names[d]);
+        if(score>best){best=score;direction=d;}
+    }
+    return tactical_action(view,direction,portal,phase==0?
+        "湿地回执与地图支持传送门，先单走一步核验中转；若只是水洼，该方向也可通行。":
+        "上回合在疑似亚空间中转后停止，利用本回合第一步的心跳掩盖可能的出口声响。");
 }
 
 // Opponents remain stationary throughout our turn. Compare immediate capture
@@ -909,6 +1075,10 @@ json decide(const json& v,bool avoid_early_settlement=false){
             if(auto lead=s.settlement_margin();lead && *lead>=4.)selected=4;
         }
     }
+    if constexpr (mask_portal_exit) {
+        if(!avoid_early_settlement)
+            if(auto timed=portal_timing(s,v,names[selected]))return *timed;
+    }
     json candidates=json::array();
     for(int d=0;d<5;++d)candidates.push_back({{"action",names[d]},{"score",scores[d]}});
     const auto target=s.target<0?std::string("未知"):std::to_string(s.target)+"号";
@@ -924,6 +1094,10 @@ nlohmann::json arena_decision(const nlohmann::json& view){return decide(view);}
 std::optional<nlohmann::json> settlement_choice(const nlohmann::json& view,const std::string& action,
                                                 const std::string& reason){
     auto state=read(view);
+    if constexpr (mask_portal_exit) {
+        if(reason.find("所有相容状态")==reason.npos)
+            if(auto timed=portal_timing(state,view,action))return timed;
+    }
     if constexpr (duel_intercept) {
         if(state.round>1 && action!="停止" && state.target>=0 && view.value("step",0)>0){
             double evidence;
@@ -960,13 +1134,18 @@ std::optional<nlohmann::json> settlement_choice(const nlohmann::json& view,const
             if(auto extension=opening_extension(state,view))return extension;
     }
     if constexpr (guard_duel_settlement) {
+        if constexpr (selective_wall_stop) {
+            if(auto selected=selective_handover(state,view,action,reason))return selected;
+        }
         if constexpr (race_to_settle) {
             if(margin && reason.find("所有相容状态")==reason.npos && reason.find("同格")==reason.npos &&
                !(action=="停止" && (reason.find("点杀")!=reason.npos || reason.find("捕捉")!=reason.npos)))
                 if(auto race=last_seat_race(state,view,*margin,action))return race;
         }
         if(action=="停止" && reason.find("所有相容状态")==reason.npos) {
-            if(auto stop=wall_stop(state,view))return stop;
+            if constexpr (!selective_wall_stop) {
+                if(auto stop=wall_stop(state,view))return stop;
+            }
             if constexpr (seek_wall_handover) {
                 if(state.round==1 || (reason.find("点杀")==reason.npos && reason.find("捕捉")==reason.npos &&
                    reason.find("同格")==reason.npos))
