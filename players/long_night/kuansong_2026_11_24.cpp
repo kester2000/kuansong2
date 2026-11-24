@@ -438,7 +438,7 @@ struct Assignments {
         return partition;
     }
 };
-Map infer(const State& s,const json& ids,double* likelihood=nullptr) {
+Map infer_layout(const State& s,const json& ids,double* likelihood) {
     std::vector<const Block*> blocks;
     std::set<std::string> pool(ids.begin(),ids.end());
     for(const auto& block:kuansong_old::catalog)
@@ -673,6 +673,67 @@ Grid locate(const State& s,const Map& map,int actor) {
     for(int p=0;p<81;++p)mass[p]+=entered[p]+inside[p];
     return mass;
 }
+
+Map infer(const State& s,const json& ids,double* likelihood=nullptr) {
+    auto map=infer_layout(s,ids,likelihood);
+#ifdef KUANSONG_VISITED_RESOURCES
+    if(!s.at_birth || !s.score_continuous || s.escaped || s.self<0)return map;
+    Grid unseen;
+    unseen.fill(1.);
+    for(const auto& [seat,score]:s.scores) {
+        if(seat==s.self || s.out.contains(seat) || score.explored.none())continue;
+        // The public trajectory is a translation only while ordinary moves
+        // describe all displacements. Drop ambiguous relocation/portal trails.
+        Ground previous=unknown,older=unknown;
+        bool continuous=true;
+        for(const auto& m:s.motions)if(m.actor==seat && !m.excluded) {
+            if(m.reset){continuous=false;break;}
+            if(m.hit)continue;
+            if(older==wet && (previous==quiet || previous==unknown) && (m.terrain==wet || m.terrain==unknown)) {
+                continuous=false;break;
+            }
+            older=previous;previous=m.terrain;
+        }
+        if(!continuous)continue;
+        auto location=locate(s,map,seat);
+        Grid visited{};
+        for(int q=0;q<81;++q)if(score.explored[q]) {
+            const int dy=q/9-score.position/9,dx=q%9-score.position%9;
+            for(int end=0;end<81;++end) {
+                const int p=9*wrap(end/9+dy)+wrap(end%9+dx);
+                visited[p]+=location[end];
+            }
+        }
+        for(int p=0;p<81;++p)unseen[p]*=std::clamp(1.-visited[p],0.,1.);
+    }
+    double initial_pods=0.,remaining_pods=0.;
+    for(int p=0;p<81;++p) {
+        // A rival may already own a coin. An active exit would have ended
+        // their movement, so surviving trails also rule out prospective pods.
+        const double retained=.05+.95*unseen[p];
+        map[p].coin*=retained;
+        initial_pods+=map[p].pod;
+        map[p].pod*=retained;
+        remaining_pods+=map[p].pod;
+    }
+    if(remaining_pods>0.)for(auto& tile:map)tile.pod=std::min(1.,tile.pod*initial_pods/remaining_pods);
+#endif
+    return map;
+}
+
+#ifdef KUANSONG_INFORMATION_PROBE
+// A visible step splits compatible layouts by its actual receipt. Wall
+// contact spends the turn; a traversable unknown square yields information
+// about terrain while preserving the option to act on it immediately.
+double probe_information(const Marginal& cell,double pass) {
+    const double exit=std::min(cell.terrain[quiet],cell.pod);
+    const std::array<double,6> outcomes{1.-pass,pass*(cell.terrain[quiet]-exit),
+        pass*cell.terrain[grass],pass*cell.terrain[wet],pass*cell.terrain[trap],pass*exit};
+    double bits=0.;
+    for(double p:outcomes)if(p>0.)bits-=p*std::log2(p);
+    return pass*bits;
+}
+#endif
 
 json tactical_action(const json& view,int direction,double score,const std::string& reason) {
     const auto& action=names[direction];
@@ -1233,6 +1294,13 @@ struct Search {
             end[p]=(s.round>1?153:8)*prey[p]-(s.round>1?52:4)*danger;
             gain[p]=fresh*(4.8+36*map[p].coin)+185*pod-2.2*map[p].loud
                     -std::min(12,s.turn_visits[p]*3)-.8;
+#ifdef KUANSONG_INFORMATION_PROBE
+            if(fresh && s.round<=4) {
+                // Only a future decision still in this turn can exploit the clue.
+                const double continuation=(1.-pod)*(1.-map[p].stop_probability());
+                gain[p]+=3.2*continuation*probe_information(map[p],1.)/(1.+2.*danger);
+            }
+#endif
 #ifdef KUANSONG_REPLY_REACH
             if(s.round>1) {
                 const double reach=reply_reach(map,predator,p);
@@ -1467,6 +1535,35 @@ std::optional<nlohmann::json> settlement_choice(const nlohmann::json& view,const
         }
     }
     auto margin=state.settlement_margin();
+#ifdef KUANSONG_INFORMATION_PROBE
+    if(!margin && state.round<=4 && view.value("step",0)<6 && action.size()==3 &&
+       reason.find("所有相容状态")==reason.npos && reason.find("点杀")==reason.npos && reason.find("捕捉")==reason.npos) {
+        const int original=int(std::find(names.begin(),names.end(),action)-names.begin());
+        if(original<4) {
+            auto map=infer(state,view.value("block_pool",json::array()));
+            auto prey=locate(state,map,state.target);
+            const int intended=move(state.position,original);
+            if(prey[intended]<.18 && map[intended].pod<.13) {
+                auto estimate=[&](int d) {
+                    const int q=move(state.position,d);
+                    const double pass=map[state.position].pass[d];
+                    const double information=state.board[q].visits?0.:probe_information(map[q],pass);
+                    return information*(1.-map[q].stop_probability())+.45*pass*(state.board[q].visits==0)
+                          +pass*(3.*map[q].pod+1.5*map[q].coin)-1.75*(1.-pass)-.35*map[q].loud;
+                };
+                int best=original;
+                double score=estimate(original);
+                for(int d=0;d<4;++d) {
+                    if(map[state.position].pass[d]<.7 || state.board[move(state.position,d)].visits)continue;
+                    const double other=estimate(d);
+                    if(other>score){best=d;score=other;}
+                }
+                if(best!=original && score>estimate(original)+.45)return tactical_action(view,best,score,
+                    "前段选择可通行且回执区分度更高的新格，根据下一条墙壁或地形线索继续规划。");
+            }
+        }
+    }
+#endif
 #ifdef KUANSONG_REPLY_REACH
     if(!margin && state.count==2 && state.round>1 && state.hunter>=0 && action=="停止" &&
        reason.find("所有相容状态")==reason.npos && reason.find("同格")==reason.npos && reason.find("点杀")==reason.npos) {
