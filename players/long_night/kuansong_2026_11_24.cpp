@@ -30,6 +30,8 @@ constexpr bool pursuit_paths = KUANSONG_TRAITS & 64;
 constexpr bool duel_intercept = KUANSONG_TRAITS & 128;
 constexpr bool guard_duel_settlement = KUANSONG_TRAITS & 4096;
 constexpr bool follow_short_intercept = KUANSONG_TRAITS & 8192;
+constexpr bool score_by_overlap = KUANSONG_TRAITS & 16384;
+constexpr bool protected_scout = KUANSONG_TRAITS & 32768;
 #ifdef KUANSONG_PARAMETERS
 struct Policy {
     double capture, caution, pod, exploration, discount, intercept;
@@ -94,6 +96,7 @@ struct Passage {int start=-1,offset=12;};
 struct PublicScore {
     int position=40,coins=0;
     std::bitset<81> explored;
+    std::array<int,81> first_entry{};
     double estimate() const {return 1.8*explored.count()+30*coins;}
 };
 struct State {
@@ -147,6 +150,7 @@ State read(const json& v,Passage passage={}) {
     std::vector<Message> messages;
     std::map<std::tuple<int,int,int>,int> sounds;
     int active=-1,round=1;
+    int successful_steps=0;
     for(const auto& obs:v.at("observations")){
         Message m{{},{},obs.at("scope")=="public",round,active};
         std::string previous;
@@ -253,6 +257,11 @@ State read(const json& v,Passage passage={}) {
                     if(!hit){
                         auto& score=state.scores[actor];
                         score.position=move(score.position,d);
+                        if constexpr (score_by_overlap) {
+                            ++successful_steps;
+                            if(!score.explored[score.position])
+                                score.first_entry[score.position]=m.round*65536+successful_steps;
+                        }
                         score.explored.set(score.position);
                     }
                     if(actor==state.self){
@@ -589,6 +598,91 @@ std::optional<json> short_intercept(const State& s,const json& view,const std::s
                            "声响和已走路线将猎物定位在两步以内，沿预计可通行的边接近，再按新回执决定。");
 }
 
+// First visits are public in each seat's own coordinate system. Enumerate
+// their possible relative translations to score ties in explored-cell count.
+std::optional<double> settlement_equity(const State& s,const json& pool) {
+    if(!s.at_birth || s.count!=2 || s.self<0 || !s.score_continuous)return {};
+    const PublicScore empty{};
+    auto get=[&](int seat)->const PublicScore& {
+        auto it=s.scores.find(seat);
+        return it==s.scores.end()?empty:it->second;
+    };
+    const auto& own=get(s.self);
+    const auto& other=get(1-s.self);
+    auto shifted=[](int p,int offset) {
+        return 9*wrap(p/9+offset/9)+wrap(p%9+offset%9);
+    };
+    std::array<int,81> mismatch{};
+    for(int offset=0;offset<81;++offset) {
+        int p=shifted(40,offset);
+        for(const auto& m:s.motions)if(m.actor==1-s.self) {
+            if(m.excluded){mismatch[offset]+=(p==m.from);continue;}
+            if(!m.hit)p=move(p,m.direction);
+            if(m.sound>=0 && bearing(m.from,p)!=m.sound)++mismatch[offset];
+        }
+    }
+    int least=*std::min_element(mismatch.begin(),mismatch.end());
+    if(least>1)return {};
+    std::set<std::string> ids(pool.begin(),pool.end());
+    int cells=0,coins=0;
+    for(const auto& block:kuansong_old::catalog)if(ids.empty() || ids.contains(block.id))
+        for(const auto& tile:block.cells){++cells;coins+=tile.attach=="COIN";}
+    double chance=double(coins)/std::max(1,cells),total=0,equity=0;
+    for(int offset=0;offset<81;++offset) {
+        double weight=std::pow(.08,mismatch[offset]-least);
+        int gap=30*(own.coins-other.coins);
+        int own_fresh=0,other_fresh=0;
+        for(int q=0;q<81;++q) {
+            int a=own.first_entry[shifted(q,offset)],b=other.first_entry[q];
+            if(a){gap+=1+(!b || a<b);own_fresh+=(a/65536==s.round && (!b || a<b));}
+            if(b){gap-=1+(!a || b<a);other_fresh+=(b/65536==s.round && (!a || b<a));}
+        }
+        // Same-round coins are silent. Approximate the chance each player has
+        // found at least one before the public end-of-round announcement.
+        double no_own=std::pow(1-chance,own_fresh),no_other=std::pow(1-chance,other_fresh);
+        auto sign=[](int n){return (n>0)-(n<0);};
+        double up=(1-no_own)*no_other,down=no_own*(1-no_other);
+        equity+=weight*((1-up-down)*sign(gap)+up*sign(gap+30)+down*sign(gap-30));
+        total+=weight;
+    }
+    return equity/total;
+}
+
+// On the protected opening, take a short extension when the frozen player
+// would hand over early and a fresh, quiet destination can build a lead.
+std::optional<json> opening_extension(const State& s,const json& view) {
+    int steps=view.value("step",0);
+    if(s.round!=1 || s.count!=2 || s.self<0 || !s.at_birth || steps>=4)return {};
+    if(s.score_estimate(s.self)-s.score_estimate(1-s.self)>=7.)return {};
+    auto map=infer(s,view.value("block_pool",json::array()));
+    auto opponent=locate(s,map,s.target);
+    bool sounded=std::any_of(s.own_steps.begin(),s.own_steps.end(),[](const SelfStep& step){
+        return !step.hit && (step.terrain==grass || step.terrain==wet);
+    });
+    auto reward=[&](int p) {
+        const auto& cell=map[p];
+        double nearby=opponent[p];
+        for(int d=0;d<4;++d)nearby+=.5*cell.pass[d]*opponent[move(p,d)];
+        return (s.board[p].visits==0)*(2.+30*cell.coin+100*cell.pod)
+            -(sounded?6.:1.)*cell.loud*(.7+2*nearby)-2.*s.turn_visits[p];
+    };
+    double best=1.1+.55*steps;
+    int direction=-1;
+    for(int d=0;d<4;++d) {
+        int q=move(s.position,d);
+        double pass=map[s.position].pass[d],future=0;
+        if(pass<.55)continue;
+        for(int next=0;next<4;++next)if(next!=(d^1)) {
+            int r=move(q,next);
+            future=std::max(future,map[q].pass[next]*reward(r)-1.5);
+        }
+        double value=pass*(reward(q)+.4*(1-map[q].portal)*future)-(1-pass)*3.;
+        if(value>best){best=value;direction=d;}
+    }
+    if(direction<0)return {};
+    return tactical_action(view,direction,best,"首轮捕捉保护仍有效，额外探索的预期收益高于发声和撞墙代价。");
+}
+
 struct Search {
     const State& s;
     const Map& map;
@@ -780,6 +874,24 @@ std::optional<nlohmann::json> settlement_choice(const nlohmann::json& view,const
         }
     }
     auto margin=state.settlement_margin();
+    if constexpr (score_by_overlap) {
+        if(margin && state.count==2 && reason.find("所有相容状态")==reason.npos) {
+            if(auto equity=settlement_equity(state,view.value("block_pool",json::array()))) {
+                if(*equity>.25 && action!="停止")
+                    return tactical_action(view,4,*equity,"对齐双方首次探索顺序并计入未公示金币后，立即结算更有利。");
+                if(*equity<.08 && action=="停止" && reason.find("同格")==reason.npos &&
+                   reason.find("点杀")==reason.npos && reason.find("捕捉")==reason.npos) {
+                    if(auto stop=wall_stop(state,view))return stop;
+                    return decide(view,true);
+                }
+                return {};
+            }
+        }
+    }
+    if constexpr (protected_scout) {
+        if(action=="停止" && (!margin || *margin<1.5))
+            if(auto extension=opening_extension(state,view))return extension;
+    }
     if constexpr (guard_duel_settlement) {
         if(action=="停止" && reason.find("所有相容状态")==reason.npos)
             if(auto stop=wall_stop(state,view))return stop;
