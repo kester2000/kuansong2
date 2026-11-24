@@ -34,11 +34,23 @@ def atomic_json(path, data):
     temp.replace(path)
 
 
+def planned_games(manifest, seeds):
+    count = len(manifest["players"])
+    limits = manifest.get("batches_per_seed")
+    return {n: sum(seed in eligible_seeds(manifest,n) for seed in seeds)
+            * (count * limits[str(n)] if limits else math.perm(count,n))
+            for n in (2,3,4)}
+
+
+def eligible_seeds(manifest, size):
+    return manifest["seeds"][:manifest.get("seed_counts", {}).get(str(size), len(manifest["seeds"]))]
+
+
 def league(manifest, output, jobs, shard=0, shards=1):
     entries, seeds = manifest["players"], manifest["seeds"]
     count = len(entries)
-    if len(set(seeds)) != 50 or len(seeds) != 50 or len({e["sha256"] for e in entries}) != count:
-        raise ValueError("require unique entrants and 50 distinct seeds")
+    if not seeds or len(set(seeds)) != len(seeds) or len({e["sha256"] for e in entries}) != count:
+        raise ValueError("require unique entrants and distinct seeds")
     output.mkdir(parents=True, exist_ok=True)
     lock = (output/"league.lock").open("a+b")
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -64,8 +76,12 @@ def league(manifest, output, jobs, shard=0, shards=1):
     seeds = seeds[shard::shards]
     names = [p["name"] for p in entries]
     sizes = (2,3,4)
-    expected = {n: math.perm(count,n)*len(seeds) for n in sizes}
+    expected = planned_games(manifest,seeds)
     bases = {n: seat_batches(count,n) for n in sizes}
+    limits = {n: manifest.get("batches_per_seed", {}).get(str(n),len(bases[n])) for n in sizes}
+    eligible = {n: set(eligible_seeds(manifest,n)) for n in sizes}
+    if any(not 1 <= limits[n] <= len(bases[n]) for n in sizes):
+        raise ValueError("batch limit would repeat an ordered table on a seed")
     referee = Path("build/linux/kuansong_cli").resolve(strict=True)
     renderer = Path("bench/public_sheet_renderer.py").resolve(strict=True)
     files = [referee, referee.parent/"plugins/long_night/libgame.so", renderer,
@@ -126,7 +142,8 @@ def league(manifest, output, jobs, shard=0, shards=1):
                     db.execute("INSERT INTO seating VALUES(?,?,?)",(n,seed,json.dumps(mapping)))
             else:
                 mapping = tuple(json.loads(mapping[0]))
-            base = (0, *bases[n][idx])
+            seed_offset = manifest["seeds"].index(seed)*limits[n] if "batches_per_seed" in manifest else 0
+            base = (0, *bases[n][(idx+seed_offset)%len(bases[n])])
             def single(shift):
                 desired = [(i+shift)%count for i in base]
                 order = [desired[pos] for pos in mapping]
@@ -151,10 +168,10 @@ def league(manifest, output, jobs, shard=0, shards=1):
                       [(n,i,p,n) for i,p in enumerate(totals)])
                 db.execute("DELETE FROM pending WHERE n=? AND seed=? AND base=?",(n,seed,idx))
         while True:
-            for idx in range(max(map(len,bases.values()))):
+            for idx in range(max(limits.values())):
                 for seed in seeds:
                     for n in sizes:
-                        if idx>=len(bases[n]) or db.execute(
+                        if idx>=limits[n] or seed not in eligible[n] or db.execute(
                             "SELECT 1 FROM batches WHERE n=? AND seed=? AND base=?",(n,seed,idx)).fetchone():
                             continue
                         try:
@@ -192,7 +209,7 @@ def aggregate(manifest, output, directories):
                 n = int(size)
                 samples[row["name"]][n] += appearances
                 totals[row["name"]][n] += round(row["by_size"][size]*appearances)
-    planned = {n: len(manifest["seeds"])*math.perm(len(names),n) for n in sizes}
+    planned = planned_games(manifest,manifest["seeds"])
     rows = []
     for name in names:
         ns = samples[name]
