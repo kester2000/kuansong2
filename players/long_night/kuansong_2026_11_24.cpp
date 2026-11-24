@@ -36,6 +36,8 @@ constexpr bool seek_wall_handover = KUANSONG_TRAITS & 65536;
 constexpr bool race_to_settle = KUANSONG_TRAITS & 131072;
 constexpr bool selective_wall_stop = KUANSONG_TRAITS & 262144;
 constexpr bool mask_portal_exit = KUANSONG_TRAITS & 524288;
+constexpr bool tactical_handover = KUANSONG_TRAITS & 1048576;
+constexpr bool pursue_exit = KUANSONG_TRAITS & 2097152;
 #ifdef KUANSONG_PARAMETERS
 struct Policy {
     double capture, caution, pod, exploration, discount, intercept;
@@ -859,6 +861,21 @@ std::optional<json> approach_wall(const State& s,const json& view) {
     if(lead>=(s.round==1?14.:10.))return {};
     auto map=infer(s,view.value("block_pool",json::array()));
     auto enemy=locate(s,map,s.target);
+    Grid endpoint{};
+    if constexpr (tactical_handover) {
+        if(s.round>1 && enemy[s.position]>.86)
+            return tactical_action(view,4,enemy[s.position],"猎物与当前格高度重合，在原地结束行动尝试捕捉。");
+        for(int p=0;p<81;++p) {
+            double approach=0.;
+            for(int d=0;d<4;++d) {
+                int q=move(p,d);
+                approach+=map[p].pass[d]*enemy[q];
+                for(int n=0;n<4;++n)if(n!=(d^1))
+                    approach+=.28*map[p].pass[d]*map[q].pass[n]*enemy[move(q,n)];
+            }
+            endpoint[p]=1.+(s.round>1?1.6:.1)*enemy[p]-.82*std::min(1.,approach);
+        }
+    }
     auto option=[&](auto&& recurse,int p,int d,int depth)->double {
         int q=move(p,d);
         double pass=map[p].pass[d],pod=s.board[q].visits==0?map[q].pod:0.;
@@ -867,6 +884,12 @@ std::optional<json> approach_wall(const State& s,const json& view) {
         if(depth>1)for(int next=0;next<4;++next)
             onward=std::max(onward,recurse(recurse,q,next,depth-1));
         double cost=.035+.08*map[q].loud+.065*std::min(2,s.turn_visits[q])+.28*enemy[q];
+        if constexpr (tactical_handover) {
+            double forced_trap=(1-pod)*.55*map[q].terrain[trap];
+            if(s.round>1)onward=std::max(onward,2.*enemy[q]);
+            return (1-pass)*endpoint[p]+pass*(2.35*pod+forced_trap*endpoint[q]+
+                   (1-forced)*.88*onward-cost+.045*(s.board[q].visits==0));
+        }
         return (1-pass)+pass*(forced+(1-forced)*.88*onward-cost+.08*pod);
     };
     int best=0;
@@ -877,7 +900,43 @@ std::optional<json> approach_wall(const State& s,const json& view) {
         if(values[d]>values[best])best=d;
     }
     if(s.round>1 && values[best]<.56)return {};
+    if constexpr (tactical_handover)
+        return tactical_action(view,best,values[best],"比较每条收步路线的捕捉机会、逃生机会与对手下一回合可达范围。");
     return tactical_action(view,best,values[best],"先手的分差容易被末席反超，沿短路线寻找可强制结束回合的墙或地形。");
+}
+
+// Once a duel continues beyond the opening, an inferred exit can beat an
+// otherwise safe handover. Replan after every receipt on a short simple path.
+std::optional<json> duel_exit_route(const State& s,const json& view,const std::string& action) {
+    if(s.count!=2 || s.round<2 || s.own_steps.size()<4 || s.exits<=s.escaped)return {};
+    int depth=std::min(4,12-view.value("step",0));
+    if(depth<=0)return {};
+    auto map=infer(s,view.value("block_pool",json::array()));
+    double peak=0.;
+    for(int p=0;p<81;++p)if(s.board[p].visits==0)peak=std::max(peak,map[p].pod);
+    if(peak<.18)return {};
+    auto prey=locate(s,map,s.target);
+    if(prey[s.position]>.50)return {};
+    std::bitset<81> path;
+    path.set(s.position);
+    auto option=[&](auto&& recurse,int p,int d,int horizon)->double {
+        int q=move(p,d);
+        double pass=map[p].pass[d];
+        if(path[q] || pass<.09)return 0.;
+        double pod=s.board[q].visits==0?map[q].pod:0.,onward=0.;
+        if(horizon>1) {
+            path.set(q);
+            for(int n=0;n<4;++n)onward=std::max(onward,recurse(recurse,q,n,horizon-1));
+            path.reset(q);
+        }
+        double survive=(1-.55*map[q].terrain[trap])*(1-map[q].portal);
+        return pass*(pod+(1-pod)*.95*survive*onward);
+    };
+    std::array<double,4> chances;
+    for(int d=0;d<4;++d)chances[d]=option(option,s.position,d,depth);
+    int best=int(std::max_element(chances.begin(),chances.end())-chances.begin());
+    if(chances[best]<.34 || action==names[best])return {};
+    return tactical_action(view,best,chances[best],"对局已经进入追逐阶段，按四步内到达逃生舱的概率选择路线。");
 }
 
 // The opponent has already stopped. In a duel we can end the match on the
@@ -929,6 +988,7 @@ struct Search {
             return found==s.scores.end()?0:found->second.coins;
         };
         double fraction=s.exits>0?double(std::max(0,s.exits-s.escaped))/s.exits:0;
+        bool hunter_next=s.hunter>=0 && s.hunter==s.neighbor(1);
         for(int p=0;p<81;++p){
             bool fresh=s.board[p].visits==0;
             double pod=fresh*map[p].pod*fraction;
@@ -937,6 +997,23 @@ struct Search {
             end[p]=(s.round>1?153:8)*prey[p]-(s.round>1?52:4)*danger;
             gain[p]=fresh*(4.8+36*map[p].coin)+185*pod-2.2*map[p].loud
                     -std::min(12,s.turn_visits[p]*3)-.8;
+            if constexpr (tactical_handover) {
+                if(s.count==3 && s.round>1) {
+                    // The third seat can move before the hunter in a reversed ring.
+                    end[p]-=(hunter_next?42.:18.)*danger*(1-prey[p]);
+                    end[p]+=55.*prey[p]*prey[p];
+                }else if(s.count>=4 && s.round>1) {
+                    end[p]+=30.*coins(s.target)*prey[p]-18.*coins(s.self)*danger;
+                }
+            }
+            if constexpr (pursue_exit) {
+                if(s.count==3)gain[p]+=55.*pod;
+                else if(s.count>=4) {
+                    // Later exits are worth more raw points under the referee's reward schedule.
+                    gain[p]+=(30.+50.*std::min(s.escaped,2))*pod;
+                    if(s.round>1)end[p]+=32.*prey[p]*prey[p];
+                }
+            }
             if constexpr (capture_window) {
                 // Stopping converts tracked prey mass into an immediate capture.
                 if(s.round>1)end[p]+=140*prey[p]*prey[p];
@@ -1115,6 +1192,11 @@ std::optional<nlohmann::json> settlement_choice(const nlohmann::json& view,const
         }
     }
     auto margin=state.settlement_margin();
+    if constexpr (pursue_exit) {
+        if(!margin && reason.find("所有相容状态")==reason.npos &&
+           !(action=="停止" && (reason.find("同格")!=reason.npos || reason.find("点杀")!=reason.npos)))
+            if(auto route=duel_exit_route(state,view,action))return route;
+    }
     if constexpr (score_by_overlap) {
         if(margin && state.count==2 && reason.find("所有相容状态")==reason.npos) {
             if(auto equity=settlement_equity(state,view.value("block_pool",json::array()))) {
@@ -1143,10 +1225,13 @@ std::optional<nlohmann::json> settlement_choice(const nlohmann::json& view,const
                 if(auto race=last_seat_race(state,view,*margin,action))return race;
         }
         if(action=="停止" && reason.find("所有相容状态")==reason.npos) {
+            if constexpr (tactical_handover) {
+                if(auto route=approach_wall(state,view))return route;
+            }
             if constexpr (!selective_wall_stop) {
                 if(auto stop=wall_stop(state,view))return stop;
             }
-            if constexpr (seek_wall_handover) {
+            if constexpr (seek_wall_handover && !tactical_handover) {
                 if(state.round==1 || (reason.find("点杀")==reason.npos && reason.find("捕捉")==reason.npos &&
                    reason.find("同格")==reason.npos))
                     if(auto route=approach_wall(state,view))return route;

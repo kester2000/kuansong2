@@ -82,21 +82,25 @@ def finalize(output):
     write(output / "report.json", report)
 
 
-def finalize_partial(output, manifest):
+def balanced_sample(output, manifest, units=None):
     from bench.historical_league import seat_batches
     from bench.zero_sum import zero_sum_scores
 
-    available = {n: [] for n in WEIGHTS}
+    sizes = [str(n) for n in manifest.get("table_sizes",(2,3,4))]
+    per_size = {"2":48,"3":4,"4":3}
+    available = {n: [] for n in sizes}
     for shard in sorted(output.glob("shard-*/league.sqlite3")):
         with sqlite3.connect(shard) as db:
             for n, seed, idx, raw in db.execute("SELECT n,seed,base,raw FROM batches"):
                 available[str(n)].append((seed, idx, raw))
-    units = min(len(available[n]) // per_unit for n, per_unit in zip(WEIGHTS, (48,4,3)))
+    capacity = min(len(available[n]) // per_size[n] for n in sizes)
+    units = capacity if units is None else min(units,capacity)
     if units == 0:
-        raise RuntimeError("no complete proportional sample before deadline")
+        return [], {}
     rows = [dict(name=p["name"],by_size={},appearances={}) for p in manifest["players"]]
     counts = {}
-    for key, per_unit in zip(WEIGHTS, (48,4,3)):
+    for key in sizes:
+        per_unit = per_size[key]
         n = int(key)
         bases = seat_batches(8,n)
         limit = manifest["batches_per_seed"][key]
@@ -112,6 +116,13 @@ def finalize_partial(output, manifest):
             appearances = n*units*per_unit
             row["by_size"][key] = sums[i]/appearances
             row["appearances"][key] = appearances
+    return rows,counts
+
+
+def finalize_partial(output, manifest):
+    rows,counts = balanced_sample(output,manifest)
+    if not rows:
+        raise RuntimeError("no complete proportional sample before deadline")
     for row in rows:
         row["mean"] = score(row)
     rows.sort(key=lambda row: (-row["mean"],row["name"]))

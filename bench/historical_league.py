@@ -40,7 +40,7 @@ def planned_games(manifest, seeds):
     limits = manifest.get("batches_per_seed")
     return {n: sum(seed in eligible_seeds(manifest,n) for seed in seeds)
             * (count * limits[str(n)] if limits else math.perm(count,n))
-            for n in (2,3,4)}
+            for n in manifest.get("table_sizes",(2,3,4))}
 
 
 def eligible_seeds(manifest, size):
@@ -76,7 +76,7 @@ def league(manifest, output, jobs, shard=0, shards=1):
         pin("shard", [shard, shards])
     seeds = seeds[shard::shards]
     names = [p["name"] for p in entries]
-    sizes = (2,3,4)
+    sizes = tuple(manifest.get("table_sizes",(2,3,4)))
     expected = planned_games(manifest,seeds)
     bases = {n: seat_batches(count,n) for n in sizes}
     limits = {n: manifest.get("batches_per_seed", {}).get(str(n),len(bases[n])) for n in sizes}
@@ -99,7 +99,7 @@ def league(manifest, output, jobs, shard=0, shards=1):
             games[n] += played
         games = {n: total//n for n,total in games.items()}
         for row in rows:
-            row["mean"] = sum(row["by_size"].values())/3 if len(row["by_size"])==3 else None
+            row["mean"] = sum(row["by_size"].values())/len(sizes) if len(row["by_size"])==len(sizes) else None
         rows.sort(key=lambda r: (r["mean"] is None,-(r["mean"] or 0),r["name"]))
         report = dict(metric="lgtbot_zero_sum",games=games,expected=expected,
                       complete=games==expected,rows=rows,
@@ -206,7 +206,7 @@ def league(manifest, output, jobs, shard=0, shards=1):
 
 
 def aggregate(manifest, output, directories):
-    sizes = (2,3,4)
+    sizes = tuple(manifest.get("table_sizes",(2,3,4)))
     names = [p["name"] for p in manifest["players"]]
     totals = {name: Counter() for name in names}
     samples = {name: Counter() for name in names}
@@ -231,7 +231,7 @@ def aggregate(manifest, output, directories):
         ns = samples[name]
         by_size = {n: totals[name][n]/ns[n] for n in sizes if ns[n]}
         rows.append(dict(name=name,by_size=by_size,appearances=dict(ns),
-                         mean=sum(by_size.values())/3 if len(by_size)==3 else None))
+                         mean=sum(by_size.values())/len(sizes) if len(by_size)==len(sizes) else None))
     rows.sort(key=lambda r: (r["mean"] is None,-(r["mean"] or 0),r["name"]))
     complete = games == planned and pending == 0
     report = dict(metric="lgtbot_zero_sum", games={n:games[n] for n in sizes}, expected=planned,
