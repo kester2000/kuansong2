@@ -99,6 +99,7 @@ def balanced_sample(output, manifest, units=None):
         return [], {}
     rows = [dict(name=p["name"],by_size={},appearances={}) for p in manifest["players"]]
     counts = {}
+    seed_indices = {seed: index for index, seed in enumerate(manifest["seeds"])}
     for key in sizes:
         per_unit = per_size[key]
         n = int(key)
@@ -106,7 +107,7 @@ def balanced_sample(output, manifest, units=None):
         limit = manifest["batches_per_seed"][key]
         sums = [0]*8
         for seed,idx,raw in sorted(available[key])[:units*per_unit]:
-            offset = manifest["seeds"].index(seed)*limit
+            offset = seed_indices[seed]*limit
             base = (0,*bases[(idx+offset)%len(bases)])
             for shift, game in enumerate(struct.iter_unpack(f"<{n}i",raw)):
                 for pos,points in zero_sum_scores(dict(enumerate(game))).items():
