@@ -17,7 +17,7 @@ json respond(json input);
 #ifdef KUANSONG_ARENA
 json arena_decision(const json& view);
 std::optional<json> settlement_choice(const json& view,const std::string& action,const std::string& reason,
-                                      double sample_equity);
+                                      double sample_equity,int settlement_step);
 #endif
 
 namespace {
@@ -209,6 +209,9 @@ json decide(const json& view, std::optional<Checkpoint>& checkpoint) {
 #ifdef KUANSONG_SAMPLED_SETTLEMENT
     input["estimate_settlement"] = seat == 1;
 #endif
+#ifdef KUANSONG_SETTLEMENT_STEP
+    input["compare_settlement_step"] = step <= 12;
+#endif
     json result = respond(std::move(input));
     auto action = result.at("action").get<std::string>();
     if (action != "停止" && action.size() > std::size_t(13 - step) * 3) {
@@ -216,7 +219,8 @@ json decide(const json& view, std::optional<Checkpoint>& checkpoint) {
     }
 #ifdef KUANSONG_ARENA
     if (step<=12) {
-        if (auto terminal=settlement_choice(view,action,result.value("reason",""),result.value("settlement_equity",-1.))) {
+        if (auto terminal=settlement_choice(view,action,result.value("reason",""),
+                    result.value("settlement_equity",-1.),result.value("settlement_step",-1))) {
             checkpoint.reset();
             return std::move(*terminal);
         }

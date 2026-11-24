@@ -1093,6 +1093,26 @@ std::optional<json> last_seat_race(const State& s,const json& view,double margin
     return tactical_action(view,best,values[best],"先手已经主动停止，沿成功率最高的路线补足所需的新探索格，再择时结算。");
 }
 
+// Probability mass close enough for a short reply. When two paths connect
+// the same starting square to the endpoint, count the stronger path once.
+#ifdef KUANSONG_REPLY_REACH
+double reply_reach(const Map& map,const Grid& hunter,int endpoint) {
+    Grid routes{};
+    routes[endpoint]=1.;
+    for(int d=0;d<4;++d) {
+        const int q=move(endpoint,d);
+        const double pass=map[q].pass[d^1];
+        routes[q]=std::max(routes[q],.83*pass);
+        for(int n=0;n<4;++n)if(n!=(d^1)) {
+            const int r=move(q,n);
+            const double through=1.-std::min(1.,map[q].portal+.55*map[q].terrain[trap]+map[q].pod);
+            routes[r]=std::max(routes[r],.59*pass*through*map[r].pass[n^1]);
+        }
+    }
+    return std::inner_product(routes.begin(),routes.end(),hunter.begin(),0.);
+}
+#endif
+
 struct Search {
     const State& s;
     const Map& map;
@@ -1115,6 +1135,15 @@ struct Search {
             end[p]=(s.round>1?153:8)*prey[p]-(s.round>1?52:4)*danger;
             gain[p]=fresh*(4.8+36*map[p].coin)+185*pod-2.2*map[p].loud
                     -std::min(12,s.turn_visits[p]*3)-.8;
+#ifdef KUANSONG_REPLY_REACH
+            if(s.round>1) {
+                const double reach=reply_reach(map,predator,p);
+                // Successful capture in a multi-seat match relocates us.
+                const double handover=reach*(1.-prey[p])*(hunter_next?1.:.65);
+                end[p]-=(62.+18.*coins(s.self))*handover;
+                gain[p]-=6.*map[p].loud*handover;
+            }
+#endif
             if constexpr (tactical_handover) {
                 if(s.count==3 && s.round>1) {
                     // The third seat can move before the hunter in a reversed ring.
@@ -1278,6 +1307,24 @@ json decide(const json& v,bool avoid_early_settlement=false){
             if(auto lead=s.settlement_margin();lead && *lead>=4.)selected=4;
         }
     }
+#ifdef KUANSONG_SETTLEMENT_STEP
+    if(s.count>2 && !avoid_early_settlement && v.value("step",0)<12) {
+        if(auto lead=s.settlement_margin();lead && *lead>=-1.8 && *lead<2.) {
+            // A fresh square can separate us from the table mean at settlement.
+            const auto prey=locate(s,map,s.target);
+            if(search.end[here]<55.) {
+                double best=.72;
+                for(int d=0;d<4;++d) {
+                    const int q=move(here,d);
+                    if(s.board[q].visits)continue;
+                    const double reach=map[here].pass[d]*(1.-map[q].portal)*(1.-.55*map[q].terrain[trap]);
+                    const double value=reach*(1.+.4*map[q].coin+.8*prey[q]);
+                    if(value>best){selected=d;best=value;}
+                }
+            }
+        }
+    }
+#endif
     if constexpr (compare_frontiers) {
         if(!avoid_early_settlement)
             if(auto route=alternate_frontier(s,map,v,selected))return *route;
@@ -1299,7 +1346,7 @@ json decide(const json& v,bool avoid_early_settlement=false){
 #ifdef KUANSONG_ARENA
 nlohmann::json arena_decision(const nlohmann::json& view){return decide(view);}
 std::optional<nlohmann::json> settlement_choice(const nlohmann::json& view,const std::string& action,
-                                                const std::string& reason,double sample_equity){
+                                                const std::string& reason,double sample_equity,int settlement_step){
     auto state=read(view);
     if constexpr (mask_portal_exit) {
         if(reason.find("所有相容状态")==reason.npos)
@@ -1322,6 +1369,28 @@ std::optional<nlohmann::json> settlement_choice(const nlohmann::json& view,const
         }
     }
     auto margin=state.settlement_margin();
+#ifdef KUANSONG_REPLY_REACH
+    if(!margin && state.count==2 && state.round>1 && state.hunter>=0 && action=="停止" &&
+       reason.find("所有相容状态")==reason.npos && reason.find("同格")==reason.npos && reason.find("点杀")==reason.npos) {
+        auto map=infer(state,view.value("block_pool",json::array()));
+        auto hunter=locate(state,map,state.hunter);
+        const double current=reply_reach(map,hunter,state.position);
+        if(current>.31 && hunter[state.position]<.16) {
+            int chosen=-1;
+            double best=current-.12;
+            for(int d=0;d<4;++d) {
+                const int q=move(state.position,d);
+                const double pass=map[state.position].pass[d];
+                if(pass<.66 || state.turn_visits[q]>1)continue;
+                const double danger=pass*(reply_reach(map,hunter,q)-hunter[q]+.10*map[q].loud)
+                                    +(1.-pass)*current;
+                if(danger<best){best=danger;chosen=d;}
+            }
+            if(chosen>=0)return tactical_action(view,chosen,current-best,
+                "按已知通路检查对方两步可达范围，先走到较难被追上的格子，再决定交权。");
+        }
+    }
+#endif
     if constexpr (compare_frontiers) {
         if(!margin && action.size()==3 && reason.find("所有相容状态")==reason.npos &&
            reason.find("点杀")==reason.npos && reason.find("捕捉")==reason.npos) {
@@ -1334,6 +1403,10 @@ std::optional<nlohmann::json> settlement_choice(const nlohmann::json& view,const
     }
 #ifdef KUANSONG_SAMPLED_SETTLEMENT
     if(margin && sample_equity>=0. && reason.find("所有相容状态")==reason.npos) {
+#ifdef KUANSONG_SETTLEMENT_STEP
+        if(settlement_step>=0)return tactical_action(view,settlement_step,sample_equity,
+            "先手已停止，按相容地图比较立即结算和再走一格后结算，下一步有望提高胜率。");
+#endif
         if(sample_equity>=.78)
             return tactical_action(view,4,sample_equity,"先手已主动停止。按相容地图逐格重算双方探索分和静默金币，立即结算占优。");
         if(sample_equity<=.32 && action=="停止" && reason.find("点杀")==reason.npos &&

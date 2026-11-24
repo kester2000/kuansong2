@@ -7,7 +7,37 @@ json frozenDecision(const json& input);
 
 // The referee awards one point for a new square and another for its first
 // visitor. Portal transit can pick up a coin without earning exploration.
-static double sampledSettlement(const Ensemble& ensemble) {
+static double stopEquity(int gap,bool capture,int round) {
+    if(capture)return round==1?.5:1.;
+    return gap>0?1.:gap<0?0.:.5;
+}
+
+static double nextSettlement(const Ensemble& ensemble,const Sample& sample,int gap,int direction) {
+    const auto& record=ensemble.rec;
+    const auto& world=ensemble.states[sample.state];
+    const auto& pool=ensemble.pool;
+    int p=world.pos[0],q=step(p,direction);
+    if(world.phase[0]) {
+        if(world.phase[0]==2)return stopEquity(gap,p==world.pos[1],record.round);
+        q=place(slot(p),pool.tile(sample.layout.id[slot(p)],p).portal);
+    }else {
+        int wall=pool.wallType(world,sample.layout.id[slot(p)],sample.layout.id[slot(q)],p,direction);
+        if(!Pool::pass(wall,record.dash==direction)) {
+            // A collision hands over without settling, but still checks capture.
+            return p==world.pos[1]?stopEquity(gap,true,record.round):.35;
+        }
+    }
+    const auto& tile=pool.tile(sample.layout.id[slot(q)],q);
+    if(tile.ground==4)return 1.;
+    if(tile.item>=3 && tile.item<=5)return .35; // Moving a box can fail.
+    const int z=slot(q),bit=1<<loc(q);
+    if(!world.phase[0] && !(world.scored[0][z]&bit))gap+=1+!(world.scored[1][z]&bit);
+    if(tile.item==1 && !((world.seen[0][z]|world.seen[1][z])&bit))gap+=30;
+    if(q!=world.pos[1] && tile.ground==5 && (world.parity[z]&bit))return .35;
+    return stopEquity(gap,q==world.pos[1],record.round);
+}
+
+static double sampledSettlement(const Ensemble& ensemble,int* next=nullptr) {
     const auto& record=ensemble.rec;
     if(record.pid!=1 || !record.fromStart || record.recovery || ensemble.valid<12)return -1.;
     auto end=find_if(record.events.rbegin(),record.events.rend(),[](const Event& e){
@@ -15,6 +45,7 @@ static double sampledSettlement(const Ensemble& ensemble) {
     });
     if(end==record.events.rend() || end->kind!=ENDTURN || end->actor!=1 || end->arg!=1)return -1.;
     double wins=0.,weight=0.,squared=0.;
+    array<double,4> nextWins{};
     for(const auto& sample:ensemble.samples) {
         const auto& world=ensemble.states[sample.state];
         int gap=world.firstCells[0]-world.firstCells[1];
@@ -27,12 +58,18 @@ static double sampledSettlement(const Ensemble& ensemble) {
         }
         const bool capture=world.pos[0]==world.pos[1];
         // First-round capture relocates both players and cancels all-stop.
-        const double equity=capture?(record.round==1?.5:1.):gap>0?1.:gap<0?0.:.5;
+        const double equity=stopEquity(gap,capture,record.round);
         wins+=sample.weight*equity;
+        if(next)for(int d=0;d<4;++d)nextWins[d]+=sample.weight*nextSettlement(ensemble,sample,gap,d);
         weight+=sample.weight;
         squared+=sample.weight*sample.weight;
     }
-    return weight*weight>=8.*squared && weight>0.?wins/weight:-1.;
+    if(weight<=0. || weight*weight<8.*squared)return -1.;
+    if(next && wins/weight<.82) {
+        const int best=int(max_element(nextWins.begin(),nextWins.end())-nextWins.begin());
+        if(nextWins[best]>.59*weight && nextWins[best]>wins+.12*weight)*next=best;
+    }
+    return wins/weight;
 }
 
 json interval(const json& input,int begin,int end,const json& memory,int round,int turn){
@@ -151,7 +188,11 @@ json respond(json input) {
         result["action"]=route.first;
     }
     result["analysis"]=move(analysis);
-    if(input.value("estimate_settlement",false))result["settlement_equity"]=sampledSettlement(ensemble);
+    if(input.value("estimate_settlement",false)) {
+        int next=-1;
+        result["settlement_equity"]=sampledSettlement(ensemble,input.value("compare_settlement_step",false)?&next:nullptr);
+        if(next>=0)result["settlement_step"]=next;
+    }
     result["memory_schema"]="astra-seat-v1";
     result.erase("calculation");
     result.erase("knowledge");
