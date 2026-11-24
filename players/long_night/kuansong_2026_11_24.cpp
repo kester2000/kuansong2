@@ -41,6 +41,11 @@ constexpr bool pursue_exit = KUANSONG_TRAITS & 2097152;
 constexpr bool capture_on_handover = KUANSONG_TRAITS & 4194304;
 constexpr bool avoid_audible_step = KUANSONG_TRAITS & 8388608;
 constexpr bool compare_frontiers = KUANSONG_TRAITS & 33554432;
+#ifdef KUANSONG_SPAWN_TRACKING
+constexpr bool spawn_tracking=true;
+#else
+constexpr bool spawn_tracking=false;
+#endif
 #ifdef KUANSONG_PARAMETERS
 struct Policy {
     double capture, caution, pod, exploration, discount, intercept;
@@ -89,6 +94,10 @@ Ground ground(const Cell& cell) {
 struct Seen {
     int visits=0;
     Ground terrain=unknown;
+#ifdef KUANSONG_TRAP_PHASE
+    bool confirmed_trap=false;
+    int last_entry_round=0;
+#endif
     std::array<int,4> edge{-1,-1,-1,-1}; // 0 closed, 1 open
     std::array<int,4> wall_report{-1,-1,-1,-1};
 };
@@ -307,7 +316,15 @@ State read(const json& v,Passage passage={},int last_own_step=-1) {
                             }else state.position=move(state.position,d);
                             auto& tile=state.board[state.position];
                             tile.visits++;state.turn_visits[state.position]++;
-                            if(terrain!=unknown && tile.terrain!=unknown && tile.terrain!=terrain)++state.conflicts;
+                            bool changed=terrain!=unknown && tile.terrain!=unknown && tile.terrain!=terrain;
+#ifdef KUANSONG_TRAP_PHASE
+                            // The same trap alternates between a rustle and a forced stop.
+                            if((tile.terrain==grass && terrain==trap) || (tile.terrain==trap && terrain==grass))changed=false;
+                            tile.confirmed_trap|=terrain==trap;
+                            tile.last_entry_round=last_round[actor];
+                            if(tile.confirmed_trap && terrain==unknown)tile.terrain=grass;
+#endif
+                            if(changed)++state.conflicts;
                             if(terrain!=unknown)tile.terrain=terrain;
                             state.last=d;
                         }
@@ -365,6 +382,13 @@ struct Marginal {
     // Portal endpoints lie in the same 3x3 template. Index by relative displacement.
     std::array<double,25> warp{};
     double portal=0;
+    double stop_probability() const {
+#ifdef KUANSONG_TRAP_PHASE
+        return terrain[trap];
+#else
+        return .55*terrain[trap];
+#endif
+    }
 };
 using Map=std::array<Marginal,81>;
 struct Alignment {Map cells{}; double log_weight=0;};
@@ -443,6 +467,13 @@ Map infer(const State& s,const json& ids,double* likelihood=nullptr) {
                     const auto& c=b->cells[i];
                     if(s.at_birth && indices[i]==40 && (exit||c.attach=="COIN"||c.terrain=="HEAT"||c.terrain=="HEART"))w*=.001;
                     if(seen.visits && c.terrain=="EXIT" && s.escaped==0)w*=.012;
+#ifdef KUANSONG_TRAP_PHASE
+                    if(seen.confirmed_trap) {
+                        if(ground(c)!=trap)w*=.012;
+                    }else if(seen.terrain==grass && ground(c)==trap) {
+                        w*=.78;
+                    }else
+#endif
                     if(seen.terrain!=unknown && seen.terrain!=ground(c))w*=.045;
                     for(int d=0;d<4;++d){
                         if(seen.edge[d]<0 && seen.wall_report[d]<0)continue;
@@ -519,14 +550,76 @@ Map infer(const State& s,const json& ids,double* likelihood=nullptr) {
         if(observed==1)pass=.98;
         if(observed==0)pass=hint==1?.08:.01;
     }
+#ifdef KUANSONG_TRAP_PHASE
+    // Odd entries rustle. Even entries force a stop. Other players may have
+    // crossed an old footprint in the intervening turns.
+    for(int p=0;p<81;++p) {
+        auto& m=map[p];
+        const auto& seen=s.board[p];
+        const double prior=m.terrain[trap];
+        const double physical=seen.confirmed_trap?std::max(.97,prior):prior;
+        if(physical>prior)for(double& terrain:m.terrain)terrain*=(1.-physical)/(1.-prior);
+        const bool current=seen.last_entry_round==s.round;
+        double primed=s.round==1?.12:.39;
+        if(seen.terrain==grass)primed=current?.98:.72;
+        if(seen.terrain==trap)primed=current?.02:.26;
+        m.terrain[trap]=physical*primed;
+        m.terrain[grass]+=physical*(1.-primed);
+        m.loud=std::clamp(m.terrain[grass]+m.terrain[wet],0.,1.);
+    }
+#endif
     return map;
 }
+#ifdef KUANSONG_SPAWN_TRACKING
+Grid spawn_prior(const State& s,const Map& map,int actor) {
+    Grid short_path{};
+    short_path[40]=1.;
+    for(int depth=0;depth<4;++depth) {
+        Grid next=short_path;
+        for(int p=0;p<81;++p)for(int d=0;d<4;++d) {
+            const int q=move(p,d);
+            next[q]=std::max(next[q],short_path[p]*map[p].pass[d]);
+        }
+        short_path=next;
+    }
+    const bool adjacent=s.self>=0 && ((actor+1)%s.count==s.self || (s.self+1)%s.count==actor);
+    Grid mass{};
+    for(int p=0;p<81;++p) {
+        double no_exit=1.,one_exit=0.;
+        for(double pass:map[p].pass) {
+            one_exit=one_exit*(1.-pass)+no_exit*pass;
+            no_exit*=1.-pass;
+        }
+        // Preferred spawns have at least two open edges; adjacent seats
+        // start at least five path steps apart when the layout permits it.
+        const double distance=adjacent?1.-.94*short_path[p]:1.;
+        mass[p]=(p==40?.001:1.)*distance*(.05+std::max(0.,1.-no_exit-one_exit))*(1.-.95*map[p].pod);
+    }
+    const double total=std::accumulate(mass.begin(),mass.end(),0.);
+    for(double& w:mass)w/=total;
+    return mass;
+}
+#endif
 Grid locate(const State& s,const Map& map,int actor) {
     Grid mass,entered{},inside{};mass.fill(1./81);
     if(actor<0){mass.fill(0);return mass;}
+#ifdef KUANSONG_SPAWN_TRACKING
+    if(s.at_birth && s.count>1)mass=spawn_prior(s,map,actor);
+#endif
     for(const auto& m:s.motions){
         if(m.actor!=actor)continue;
-        if(m.reset){mass.fill(1./81);entered={};inside={};continue;}
+        if(m.reset){
+            mass.fill(1./81);entered={};inside={};
+#ifdef KUANSONG_SPAWN_TRACKING
+            // Random relocation normally excludes the 3x3 area around each
+            // living player, including our observed position at that instant.
+            for(int r=-1;r<=1;++r)for(int c=-1;c<=1;++c)
+                mass[9*wrap(m.from/9+r)+wrap(m.from%9+c)]=.02/81;
+            const double total=std::accumulate(mass.begin(),mass.end(),0.);
+            for(double& w:mass)w/=total;
+#endif
+            continue;
+        }
         if(m.excluded){
             double remaining=1-.995*(mass[m.from]+entered[m.from]+inside[m.from]);
             for(auto* part:{&mass,&entered,&inside}){
@@ -543,6 +636,11 @@ Grid locate(const State& s,const Map& map,int actor) {
             if(!m.hit && m.terrain!=unknown){
                 double compatible=map[q].terrain[m.terrain];
                 if(s.board[q].terrain!=unknown)compatible=s.board[q].terrain==m.terrain;
+#ifdef KUANSONG_TRAP_PHASE
+                if(s.board[q].confirmed_trap && (m.terrain==grass || m.terrain==trap))
+                    compatible=.5; // Historical opponent entries can have either parity.
+                else if(s.board[q].terrain==grass && m.terrain==trap)compatible=map[q].terrain[trap];
+#endif
                 likelihood*=.13+.87*compatible;
             }
             double weight=(mass[p]*.994+.006/81)*likelihood;
@@ -762,7 +860,7 @@ std::optional<json> short_intercept(const State& s,const json& view,const std::s
         double reach=map[s.position].pass[d];
         consider(d,q,reach);
         if(view.value("step",0)>=11)continue;
-        reach*=.94*(1-map[q].portal)*(1-.55*map[q].terrain[trap])*(1-map[q].pod);
+        reach*=.94*(1-map[q].portal)*(1-map[q].stop_probability())*(1-map[q].pod);
         for(int next=0;next<4;++next)if(next!=(d^1))
             consider(d,move(q,next),reach*map[q].pass[next]);
     }
@@ -882,13 +980,13 @@ std::optional<json> approach_wall(const State& s,const json& view) {
     auto option=[&](auto&& recurse,int p,int d,int depth)->double {
         int q=move(p,d);
         double pass=map[p].pass[d],pod=s.board[q].visits==0?map[q].pod:0.;
-        double forced=pod+(1-pod)*.55*map[q].terrain[trap];
+        double forced=pod+(1-pod)*map[q].stop_probability();
         double onward=0.;
         if(depth>1)for(int next=0;next<4;++next)
             onward=std::max(onward,recurse(recurse,q,next,depth-1));
         double cost=.035+.08*map[q].loud+.065*std::min(2,s.turn_visits[q])+.28*enemy[q];
         if constexpr (tactical_handover) {
-            double forced_trap=(1-pod)*.55*map[q].terrain[trap];
+            double forced_trap=(1-pod)*map[q].stop_probability();
             if(s.round>1)onward=std::max(onward,2.*enemy[q]);
             return (1-pass)*endpoint[p]+pass*(2.35*pod+forced_trap*endpoint[q]+
                    (1-forced)*.88*onward-cost+.045*(s.board[q].visits==0));
@@ -932,7 +1030,7 @@ std::optional<json> duel_exit_route(const State& s,const json& view,const std::s
             for(int n=0;n<4;++n)onward=std::max(onward,recurse(recurse,q,n,horizon-1));
             path.reset(q);
         }
-        double survive=(1-.55*map[q].terrain[trap])*(1-map[q].portal);
+        double survive=(1-map[q].stop_probability())*(1-map[q].portal);
         return pass*(pod+(1-pod)*.95*survive*onward);
     };
     std::array<double,4> chances;
@@ -962,7 +1060,7 @@ std::optional<json> duel_capture_route(const State& s,const json& view,const std
             for(int next=0;next<4;++next)later=std::max(later,.96*recurse(recurse,q,next,horizon-1));
             seen.reset(q);
         }
-        double trap_stop=.55*map[q].terrain[trap];
+        double trap_stop=map[q].stop_probability();
         double transit=(1-trap_stop)*(1-map[q].portal);
         return (1-pass)*prey[p]+pass*(transit*later+(1-transit)*prey[q]);
     };
@@ -1042,7 +1140,7 @@ std::optional<json> alternate_frontier(const State& s,const Map& map,const json&
         if(left>1)for(int n=0;n<4;++n)next=std::max(next,self(self,q,n,left-1));
         path.reset(q);
         const double reward=fresh*(1.8+30.*map[q].coin+110.*map[q].pod);
-        const double delivery=1.-std::min(1.,map[q].portal+.55*map[q].terrain[trap]);
+        const double delivery=1.-std::min(1.,map[q].portal+map[q].stop_probability());
         const double exposure=map[q].loud*(.4+(s.round>1?6.:1.)*hunter[q]);
         return pass*(reward-exposure+.80*delivery*next-.4*std::min(s.turn_visits[q],3))-(1.-pass)*3.;
     };
@@ -1072,7 +1170,7 @@ std::optional<json> last_seat_race(const State& s,const json& view,double margin
         if(pass<.03)return .12;
         bool fresh=!seen[q];
         double pod=s.board[q].visits==0?map[q].pod:0.;
-        double trap_chance=.55*map[q].terrain[trap];
+        double trap_chance=map[q].stop_probability();
         double onward=0.;
         int remaining=left-int(fresh);
         if(remaining==0)onward=1.;
@@ -1105,7 +1203,7 @@ double reply_reach(const Map& map,const Grid& hunter,int endpoint) {
         routes[q]=std::max(routes[q],.83*pass);
         for(int n=0;n<4;++n)if(n!=(d^1)) {
             const int r=move(q,n);
-            const double through=1.-std::min(1.,map[q].portal+.55*map[q].terrain[trap]+map[q].pod);
+            const double through=1.-std::min(1.,map[q].portal+map[q].stop_probability()+map[q].pod);
             routes[r]=std::max(routes[r],.59*pass*through*map[r].pass[n^1]);
         }
     }
@@ -1227,10 +1325,10 @@ struct Search {
                 end[p]+=40.*phase*prey[p]*prey[p];
             }
 #endif
-            survive[p]=(1-pod)*(1-.55*map[p].terrain[trap]);
+            survive[p]=(1-pod)*(1-map[p].stop_probability());
             if constexpr (trap_capture) {
                 // A triggered trap ends the turn on this square; an escape ends the game for us.
-                trap_endpoint[p]=(1-pod)*.55*map[p].terrain[trap]*std::max(0.,end[p]);
+                trap_endpoint[p]=(1-pod)*map[p].stop_probability()*std::max(0.,end[p]);
             }
             distant[p]=std::max(0.,end[p])+fresh*(155*pod+26*map[p].coin);
         }
@@ -1317,7 +1415,7 @@ json decide(const json& v,bool avoid_early_settlement=false){
                 for(int d=0;d<4;++d) {
                     const int q=move(here,d);
                     if(s.board[q].visits)continue;
-                    const double reach=map[here].pass[d]*(1.-map[q].portal)*(1.-.55*map[q].terrain[trap]);
+                    const double reach=map[here].pass[d]*(1.-map[q].portal)*(1.-map[q].stop_probability());
                     const double value=reach*(1.+.4*map[q].coin+.8*prey[q]);
                     if(value>best){selected=d;best=value;}
                 }
@@ -1418,7 +1516,31 @@ std::optional<nlohmann::json> settlement_choice(const nlohmann::json& view,const
         return {};
     }
 #endif
-    if constexpr (capture_on_handover) {
+#ifdef KUANSONG_TRAP_PHASE
+    if(action=="停止" && state.self>=0 && state.count==2 && state.score_continuous &&
+       reason.find("所有相容状态")==reason.npos && reason.find("点杀")==reason.npos &&
+       (state.self==0 || (margin && *margin<0.)) && state.score_estimate(state.self)-state.score_estimate(1-state.self)<4.) {
+        bool candidate=false;
+        for(int d=0;d<4;++d) {
+            const auto& q=state.board[move(state.position,d)];
+            candidate|=q.terrain==grass || q.confirmed_trap;
+        }
+        if(candidate) {
+            auto map=infer(state,view.value("block_pool",json::array()));
+            auto hunter=locate(state,map,state.hunter);
+            int chosen=-1;
+            double best=.53;
+            for(int d=0;d<4;++d) {
+                const int q=move(state.position,d);
+                const double forced=map[state.position].pass[d]*map[q].stop_probability();
+                const double value=forced*(1.+.55*hunter[q])-.12*map[q].loud;
+                if(value>best){best=value;chosen=d;}
+            }
+            if(chosen>=0)return tactical_action(view,chosen,best,"根据树丛和陷阱前次的回执选择交权格，利用预计会触发的陷阱保留下一回合。");
+        }
+    }
+#endif
+    if constexpr (capture_on_handover || spawn_tracking) {
         if((!margin || *margin<1.5) && reason.find("所有相容状态")==reason.npos)
             if(auto capture=duel_capture_route(state,view,action))return capture;
     }
