@@ -34,6 +34,17 @@ python3 -m bench.round_robin \
   --jobs 8 --output results/long-night-league
 ```
 
+日期版策略构建目标为 `kuansong_2026_11_24_v12`。可用同一个入口参加不同人数的默认规则房。以下命令在每个种子下轮换全部三个座位，共运行 60 局。增减参赛程序即可调整人数。
+
+```sh
+python3 -m bench.rotation \
+  build/linux-players/long_night/{kuansong_2026_11_24_v12,kuansong_11_23,kuansong_old} \
+  --seed 510000 --seeds 20 --jobs 6 --output results/three-seat-comparison
+python3 -m bench.standings results/three-seat-comparison
+```
+
+跨人数评估根据裁判结算的原始游戏分计算 LGTBot 零和分。全桌同分时各席得零分，默认倍率为 1。通宵赛保留每场的裁判排名、程序摘要和回放。选版要求同一组种子的所有对手组合和换座均已结算，再将双人、三人、四人桌的平均零和分等权平均。
+
 ## QQ 实战
 
 群内发送 `#宽松 帮助` 查看指令。常用操作为 `#宽松 加入`、`#宽松 退出` 和 `#宽松 战绩`。管理员、指令别名、单机限制与回复设置见[开发文档](docs/development.md#10-群指令兼容)。

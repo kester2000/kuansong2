@@ -1,10 +1,11 @@
 """Group controls for the 2.0 field session."""
 import re
 import time
+from pathlib import Path
 
 HELP = ("宽松：加入后自动参赛。\n"
-        "#宽松 加入｜#宽松 退出｜#宽松 战绩｜#宽松 帮助\n"
-        "支持漫漫长夜。管理员可用 #宽松 重置。单机及单机对局沿用 C++ 策略的双人限制。")
+        "#宽松 加入｜#宽松 退出｜#宽松 战绩｜#宽松 版本｜#宽松 帮助\n"
+        "请在漫漫长夜默认规则房间使用 #宽松 加入。管理员可用 #宽松 重置。")
 
 DEFAULT_RULES = {"模式":"幻变", "边长":"9", "捕捉目标":"上家", "停止信息":"无",
                  "特殊事件":"无", "隐匿":"关闭", "点杀":"开启", "炸弹":"0",
@@ -88,7 +89,7 @@ class Controls:
         join = re.fullmatch(r"(?:加入|进游戏|join)\s*([a-z0-9]*)",body,re.I)
         leave = body.lower() in ("退出","离开","leave")
         solo = re.match(r"^单机(?:对局)?(?:\s|$)",body)
-        if not (help_requested or join or leave or solo or body in ("重置","战绩")):
+        if not (help_requested or join or leave or solo or body in ("重置","战绩","版本")):
             return True
         db = self.journal.db
         key = f"{c['group']}/{event['message_id']}"
@@ -117,12 +118,15 @@ class Controls:
 
         if help_requested:
             return await reply(HELP.replace("#宽松",fields[0]))
+        if body == "版本":
+            return await reply(f"当前 C++ 策略：{Path(c['player']).stem}")
         if not self.settings.get("enabled",True):
             return True
         other = self.session.active_group and self.session.active_group != c["group"]
         admin = sender in {str(x) for x in self.settings.get("admin_ids",[])}
         if solo:
-            return await reply("当前 C++ 策略仅开放双人常规房，无法开单机。" if admin else "只有配置中的管理员可以开启单机对局。")
+            return await reply("请先向裁判创建漫漫长夜常规房，再发送 #宽松 加入。".replace("#宽松",fields[0])
+                               if admin else "只有配置中的管理员可以开启单机对局。")
         if body == "重置":
             if admin:
                 if other:

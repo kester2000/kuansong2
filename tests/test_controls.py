@@ -59,6 +59,13 @@ class ControlsTests(unittest.IsolatedAsyncioTestCase):
             self.driver.referee_command.assert_awaited_with(self.config,"/退出")
             self.assertFalse(self.db.flag("reserved"))
 
+    async def test_version_reports_strategy_without_contacting_referee(self):
+        self.config["player"] = "build/linux-players/long_night/kuansong_11_23"
+        await self.send("#宽松 版本")
+        parts = self.driver.call.await_args.args[1]["message"]
+        self.assertEqual(parts[-1]["data"]["text"].strip(),"当前 C++ 策略：kuansong_11_23")
+        self.driver.referee_command.assert_not_awaited()
+
     async def test_multi_group_shares_one_reservation(self):
         del self.config["group"]
         self.config["groups"] = []
@@ -101,7 +108,7 @@ class ControlsTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(self.db.flag("reserved"))
         await self.send("#宽松 重置","5")
         self.assertFalse(self.db.flag("reserved"))
-        for alias,sender,reason in (("单机","6","管理员"),("单机对局 幻变","5","双人")):
+        for alias,sender,reason in (("单机","6","管理员"),("单机对局 幻变","5","创建漫漫长夜常规房")):
             await self.send("#宽松 "+alias,sender)
             self.assertIn(reason,self.driver.call.await_args.args[1]["message"][-1]["data"]["text"])
         self.assertEqual(self.driver.referee_command.await_count,2)

@@ -14,6 +14,10 @@ using nlohmann::json;
 
 // The 1.0 release used a one-shot host. Keep its planner behind the 2.0 seat protocol.
 json respond(json input);
+#ifdef KUANSONG_ARENA
+json arena_decision(const json& view);
+std::optional<json> settlement_choice(const json& view,const std::string& action,const std::string& reason);
+#endif
 
 namespace {
 const std::array<std::string, 5> actions{"上", "下", "左", "右", "停止"};
@@ -137,6 +141,22 @@ json response(const json& view, const std::string& action, json scores, const st
 }
 
 json decide(const json& view, std::optional<Checkpoint>& checkpoint) {
+#ifdef KUANSONG_ARENA
+    // Only invoke the frozen duel solver for a confirmed original two-seat game.
+    bool duel = false;
+    for (const auto& entry : view.at("observations")) {
+        if (entry.at("scope") != "public") continue;
+        for (const auto& part : entry.at("parts")) {
+            if (part.value("text","").find("本局游戏人数为 2 人，逃生舱数量为 1 个") != std::string::npos)
+                duel = true;
+        }
+        if (duel) break;
+    }
+    if (!duel || !view.contains("block_pool") || !ready_pool(view.at("block_pool"))) {
+        checkpoint.reset();
+        return arena_decision(view);
+    }
+#endif
     const auto& pool = view.at("block_pool");
     const int round = view.at("round");
     const int step = view.at("step").get<int>() + 1;
@@ -190,6 +210,14 @@ json decide(const json& view, std::optional<Checkpoint>& checkpoint) {
     if (action != "停止" && action.size() > std::size_t(13 - step) * 3) {
         action = step == 13 ? "停止" : action.substr(0, 3);
     }
+#ifdef KUANSONG_ARENA
+    if (step<=12) {
+        if (auto terminal=settlement_choice(view,action,result.value("reason",""))) {
+            checkpoint.reset();
+            return std::move(*terminal);
+        }
+    }
+#endif
     checkpoint = Checkpoint{round, step, action, std::move(prefix), std::move(result.at("memory"))};
 
     json scores = json::array();
