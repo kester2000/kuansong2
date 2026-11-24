@@ -17,10 +17,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--schedule", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--until", required=True, type=datetime.fromisoformat)
+    limit = parser.add_mutually_exclusive_group(required=True)
+    limit.add_argument("--until", type=datetime.fromisoformat)
+    limit.add_argument("--seeds", type=int)
     parser.add_argument("--jobs", type=int, default=6)
     args = parser.parse_args()
-    if not args.until.tzinfo or args.jobs < 1:
+    if (args.until and not args.until.tzinfo) or args.jobs < 1 or (args.seeds is not None and args.seeds < 1):
         parser.error("require a zoned deadline and positive worker count")
     root = args.output.resolve()
     root.mkdir(parents=True, exist_ok=True)
@@ -46,7 +48,7 @@ def main():
             return result
 
         with ThreadPoolExecutor(args.jobs) as workers:
-            while time.time() < args.until.timestamp():
+            while args.until is None or time.time() < args.until.timestamp():
                 plan = json.loads(args.schedule.read_text(encoding="utf-8-sig"))
                 start = plan["seed"]
                 # Resume at each lineup's first incomplete rotation.
@@ -58,9 +60,13 @@ def main():
                     seed = start
                     while all((root / name / f"{seed}-{i}" / "result.json").exists() for i in range(len(players))):
                         seed += 1
+                    if args.seeds is not None and seed >= start + args.seeds:
+                        continue
                     random.Random(seed).shuffle(players)
                     for i in range(len(players)):
                         jobs.append((name, seed, i, players[i:] + players[:i]))
+                if not jobs and plan["lineups"] and args.seeds is not None:
+                    return
                 if not jobs:
                     raise ValueError("empty schedule")
                 results = list(workers.map(play, jobs))

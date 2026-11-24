@@ -17,6 +17,13 @@
 #include "kuansong_11_23_native/numbered-sounds.hpp"
 
 namespace {
+#ifndef KUANSONG_TRAITS
+#define KUANSONG_TRAITS 0
+#endif
+constexpr bool capture_window = KUANSONG_TRAITS & 1;
+constexpr bool escape_routes = KUANSONG_TRAITS & 2;
+constexpr bool table_margin = KUANSONG_TRAITS & 4;
+constexpr bool frontier_value = KUANSONG_TRAITS & 8;
 using nlohmann::json;
 using kuansong_old::Block;
 using kuansong_old::Cell;
@@ -113,6 +120,11 @@ struct State {
         };
         double opponent=0;
         for(int seat=0;seat<count;++seat)if(seat!=self)opponent=std::max(opponent,estimate(seat));
+        if constexpr (table_margin) {
+            double total=0.;
+            for(int seat=0;seat<count;++seat)if(seat!=self)total+=estimate(seat);
+            return estimate(self)-total/(count-1);
+        }
         return estimate(self)-opponent;
     }
 };
@@ -521,6 +533,27 @@ struct Search {
             end[p]=(s.round>1?153:8)*prey[p]-(s.round>1?52:4)*danger;
             gain[p]=fresh*(4.8+36*map[p].coin)+185*pod-2.2*map[p].loud
                     -std::min(12,s.turn_visits[p]*3)-.8;
+            if constexpr (capture_window) {
+                // Stopping converts tracked prey mass into an immediate capture.
+                if(s.round>1)end[p]+=140*prey[p]*prey[p];
+            }
+            if constexpr (escape_routes) {
+                double approaches=0., exits=0.;
+                for(int d=0;d<4;++d){
+                    int q=move(p,d);
+                    approaches+=predator[q]*map[p].pass[d];
+                    exits+=map[p].pass[d];
+                }
+                if(s.round>1)end[p]-=(18+55/(1+exits))*approaches;
+            }
+            if constexpr (frontier_value) {
+                double information=0.;
+                for(int d=0;d<4;++d){
+                    double pass=map[p].pass[d];
+                    information+=pass*(s.board[move(p,d)].visits==0)+2*pass*(1-pass);
+                }
+                gain[p]+=fresh*information*2.4;
+            }
             survive[p]=(1-pod)*(1-.55*map[p].terrain[trap]);
             distant[p]=std::max(0.,end[p])+fresh*(155*pod+26*map[p].coin);
         }
@@ -587,6 +620,11 @@ json decide(const json& v,bool avoid_early_settlement=false){
     if(*std::max_element(scores.begin(),scores.begin()+4)<=-999)scores[4]+=2;
     if(avoid_early_settlement && search.end[here]<55.)scores[4]-=2000.;
     int selected=v.value("step",0)>=28?4:int(std::max_element(scores.begin(),scores.end())-scores.begin());
+    if constexpr (table_margin) {
+        if(s.count>2 && !avoid_early_settlement) {
+            if(auto lead=s.settlement_margin();lead && *lead>=4.)selected=4;
+        }
+    }
     json candidates=json::array();
     for(int d=0;d<5;++d)candidates.push_back({{"action",names[d]},{"score",scores[d]}});
     const auto target=s.target<0?std::string("未知"):std::to_string(s.target)+"号";
@@ -604,7 +642,7 @@ std::optional<nlohmann::json> settlement_choice(const nlohmann::json& view,const
     auto state=read(view);
     auto margin=state.settlement_margin();
     if(!margin || view.value("step",0)>=22)return {};
-    if(*margin>=3.5 && action!="停止"){
+    if(*margin>=(table_margin?1.5:3.5) && action!="停止"){
         return json{{"version",1},{"event_id",view.at("event_id")},{"action","停止"},
             {"trace",{{"candidates",json::array({{{"action","停止"},{"score",*margin}}})},
             {"rejected",json::array()},{"evidence",{view.at("event_id")}},

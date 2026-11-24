@@ -1,0 +1,160 @@
+--- a/players/long_night/kuansong_2026_11_24.cpp
++++ b/players/long_night/kuansong_2026_11_24.cpp
+@@ -1,14 +1,12 @@
+ #include <algorithm>
+ #include <array>
+ #include <bit>
+-#include <bitset>
+ #include <charconv>
+ #include <cmath>
+ #include <iostream>
+ #include <limits>
+ #include <map>
+ #include <numeric>
+-#include <optional>
+ #include <set>
+ #include <string>
+ #include <vector>
+@@ -72,19 +70,11 @@
+ };
+ struct SelfStep {int position;Ground terrain;bool hit;};
+ struct Passage {int start=-1,offset=12;};
+-struct PublicScore {
+-    int position=40,coins=0;
+-    std::bitset<81> explored;
+-    double estimate() const {return 1.8*explored.count()+30*coins;}
+-};
+ struct State {
+     int self=-1,count=0,position=40,round=1,last=-1,exits=0,escaped=0,target=-1,hunter=-1;
+     bool at_birth=true;
+     std::array<Seen,81> board{};
+     std::set<int> out;
+-    std::map<int,PublicScore> scores;
+-    std::set<int> voluntary;
+-    bool score_continuous=true;
+     std::vector<Motion> motions;
+     std::vector<SelfStep> own_steps;
+     int conflicts=0;
+@@ -104,16 +94,6 @@
+             if(!out.contains(seat))return seat;
+         }
+         return -1;
+-    }
+-    std::optional<double> settlement_margin() const {
+-        if(!score_continuous || !out.empty() || count<2 || self!=count-1 ||
+-           int(voluntary.size())!=count-1 || voluntary.contains(self))return {};
+-        auto estimate=[&](int seat){
+-            auto it=scores.find(seat);return it==scores.end()?0.:it->second.estimate();
+-        };
+-        double opponent=0;
+-        for(int seat=0;seat<count;++seat)if(seat!=self)opponent=std::max(opponent,estimate(seat));
+-        return estimate(self)-opponent;
+     }
+ };
+ State read(const json& v,Passage passage={}) {
+@@ -194,17 +174,6 @@
+             continue;
+         }
+         if(t.find("捕捉目标变更为下家")!=t.npos)target_stride=1;
+-        if(t.find("玩家本回合的完整行动轨迹")!=t.npos && m.round==state.round && t.find("(停止)")!=t.npos){
+-            int id=number(t,"[");
+-            if(id>=0)state.voluntary.insert(id);
+-        }
+-        if(t.find("金币公示")!=t.npos)for(const auto& [id,seat]:seats){
+-            auto pos=t.find("@"+id+" 获得了 ");
+-            if(pos!=t.npos){
+-                auto line=t.substr(pos,t.find('\n',pos)-pos);
+-                state.scores[seat].coins=number(line,"当前共持有 ",state.scores[seat].coins);
+-            }
+-        }
+         if(t.find("在公屏选择方向")!=t.npos){
+             last_round[m.actor]=m.round;
+             ended_by_capture.erase(m.actor);
+@@ -225,11 +194,6 @@
+                 if(d<4){
+                     bool hit=part.find("尝试向 ")!=part.npos;
+                     auto terrain=ground(part);
+-                    if(!hit){
+-                        auto& score=state.scores[actor];
+-                        score.position=move(score.position,d);
+-                        score.explored.set(score.position);
+-                    }
+                     if(actor==state.self){
+                         int index=steps_after_reset++;
+                         bool correct=passage.start>=0 && int(&m-messages.data())>last_reset_id;
+@@ -256,9 +220,7 @@
+             }
+         }
+         bool protected_turn=t.find("首轮玩家保护")!=t.npos;
+-        if(t.find("被捕捉！")!=t.npos){
+-            ended_by_capture.insert(actor);state.score_continuous=false;
+-        }
++        if(t.find("被捕捉！")!=t.npos)ended_by_capture.insert(actor);
+         if(t.find("被随机传送至地图其他地方")!=t.npos){
+             for(const auto& [id,seat]:seats){
+                 if((protected_turn && (seat==actor || t.find("@"+id+" 被捕捉")!=t.npos))
+@@ -549,7 +511,7 @@
+             +(1-pass)*(end[p]-5);
+     }
+ };
+-json decide(const json& v,bool avoid_early_settlement=false){
++json decide(const json& v){
+     State s=read(v);
+     auto pool=v.value("block_pool",json::array());
+     double evidence;
+@@ -585,7 +547,6 @@
+     scores[4]=search.end[here]-1.5;
+     // A wall also ends the turn and can yield a fresh wall report.
+     if(*std::max_element(scores.begin(),scores.begin()+4)<=-999)scores[4]+=2;
+-    if(avoid_early_settlement && search.end[here]<55.)scores[4]-=2000.;
+     int selected=v.value("step",0)>=28?4:int(std::max_element(scores.begin(),scores.end())-scores.begin());
+     json candidates=json::array();
+     for(int d=0;d<5;++d)candidates.push_back({{"action",names[d]},{"score",scores[d]}});
+@@ -599,22 +560,6 @@
+ 
+ #ifdef KUANSONG_ARENA
+ nlohmann::json arena_decision(const nlohmann::json& view){return decide(view);}
+-std::optional<nlohmann::json> settlement_choice(const nlohmann::json& view,const std::string& action,
+-                                                const std::string& reason){
+-    auto state=read(view);
+-    auto margin=state.settlement_margin();
+-    if(!margin || view.value("step",0)>=22)return {};
+-    if(*margin>=3.5 && action!="停止"){
+-        return json{{"version",1},{"event_id",view.at("event_id")},{"action","停止"},
+-            {"trace",{{"candidates",json::array({{{"action","停止"},{"score",*margin}}})},
+-            {"rejected",json::array()},{"evidence",{view.at("event_id")}},
+-            {"expected","其余座位已主动停止，按已公开的探索和金币估算领先，停止以触发结算。"}}}};
+-    }
+-    if(*margin<1 && action=="停止" && reason.find("同格")==reason.npos && reason.find("捕捉")==reason.npos){
+-        return decide(view,true);
+-    }
+-    return {};
+-}
+ #else
+ int main(){
+     try{
+--- a/players/long_night/kuansong_11_23.cpp
++++ b/players/long_night/kuansong_11_23.cpp
+@@ -16,7 +16,6 @@
+ json respond(json input);
+ #ifdef KUANSONG_ARENA
+ json arena_decision(const json& view);
+-std::optional<json> settlement_choice(const json& view,const std::string& action,const std::string& reason);
+ #endif
+ 
+ namespace {
+@@ -210,14 +209,6 @@
+     if (action != "停止" && action.size() > std::size_t(13 - step) * 3) {
+         action = step == 13 ? "停止" : action.substr(0, 3);
+     }
+-#ifdef KUANSONG_ARENA
+-    if (step<=12) {
+-        if (auto terminal=settlement_choice(view,action,result.value("reason",""))) {
+-            checkpoint.reset();
+-            return std::move(*terminal);
+-        }
+-    }
+-#endif
+     checkpoint = Checkpoint{round, step, action, std::move(prefix), std::move(result.at("memory"))};
+ 
+     json scores = json::array();

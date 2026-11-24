@@ -1,0 +1,180 @@
+--- a/players/long_night/kuansong_2026_11_24.cpp
++++ b/players/long_night/kuansong_2026_11_24.cpp
+@@ -70,8 +70,6 @@
+     bool reset;
+     bool excluded=false;
+ };
+-struct SelfStep {int position;Ground terrain;bool hit;};
+-struct Passage {int start=-1,offset=12;};
+ struct PublicScore {
+     int position=40,coins=0;
+     std::bitset<81> explored;
+@@ -86,16 +84,13 @@
+     std::set<int> voluntary;
+     bool score_continuous=true;
+     std::vector<Motion> motions;
+-    std::vector<SelfStep> own_steps;
+-    int conflicts=0;
+     std::array<int,81> turn_visits{};
+ 
+     void set_edge(int p,int d,int value){
+-        if(board[p].edge[d]>=0 && board[p].edge[d]!=value)++conflicts;
+         board[p].edge[d]=board[move(p,d)].edge[d^1]=value;
+     }
+     void reset(){
+-        board={};position=40;last=-1;motions.clear();own_steps.clear();conflicts=0;turn_visits={};at_birth=false;
++        board={};position=40;last=-1;motions.clear();turn_visits={};at_birth=false;
+         board[position].visits=1;
+     }
+     int neighbor(int stride) const {
+@@ -116,7 +111,7 @@
+         return estimate(self)-opponent;
+     }
+ };
+-State read(const json& v,Passage passage={}) {
++State read(const json& v) {
+     State state;
+     std::map<std::string,int> seats;
+     std::vector<Message> messages;
+@@ -163,22 +158,10 @@
+     std::map<int,int> last_round;
+     std::set<int> ended_by_capture;
+     int target_stride=-1;
+-    // Number steps from the most recent random relocation, including collisions.
+-    int steps_after_reset=0;
+-    int last_reset_id=-1;
+-    for(const auto& m:messages){
+-        if(m.text.find("被随机传送至地图其他地方")==m.text.npos)continue;
+-        if(m.text.find("@"+self+" 被随机传送")!=m.text.npos ||
+-           (m.text.find("首轮玩家保护")!=m.text.npos &&
+-            (m.actor==state.self || m.text.find("@"+self+" 被捕捉")!=m.text.npos)))
+-            last_reset_id=int(&m-messages.data());
+-    }
+     for(const auto& m:messages){
+         const auto& t=m.text;
+         if(!m.public_message){
+-            bool in_transit=passage.start>=0 && int(&m-messages.data())>last_reset_id &&
+-                            (steps_after_reset==passage.start+1 || steps_after_reset==passage.start+2);
+-            if(!in_transit && t.find("四周墙壁")!=t.npos){
++            if(t.find("四周墙壁")!=t.npos){
+                 auto pos=t.find("分别是：");
+                 if(pos!=t.npos)pos=t.find_first_not_of(" \t\r\n",pos+std::string_view("分别是：").size());
+                 const auto mask=pos==t.npos ? std::string{} : t.substr(pos);
+@@ -186,7 +169,6 @@
+                     auto ch=mask.substr(d*3,3);
+                     if(ch=="墙"||ch=="空"){
+                         int value=ch=="空",p=state.position,q=move(p,d);
+-                        if(state.board[p].wall_report[d]>=0&&state.board[p].wall_report[d]!=value)++state.conflicts;
+                         state.board[p].wall_report[d]=state.board[q].wall_report[d^1]=value;
+                     }
+                 }
+@@ -231,22 +213,14 @@
+                         score.explored.set(score.position);
+                     }
+                     if(actor==state.self){
+-                        int index=steps_after_reset++;
+-                        bool correct=passage.start>=0 && int(&m-messages.data())>last_reset_id;
+-                        bool inside=correct && index==passage.start+1;
+-                        bool landing=correct && index==passage.start+2;
+-                        if(!inside && !landing)state.set_edge(state.position,d,!hit);
+-                        if(!hit && !inside){
+-                            if(landing){
+-                                state.position=9*wrap(state.position/9+passage.offset/5-2)+wrap(state.position%9+passage.offset%5-2);
+-                            }else state.position=move(state.position,d);
++                        state.set_edge(state.position,d,!hit);
++                        if(!hit){
++                            state.position=move(state.position,d);
+                             auto& tile=state.board[state.position];
+                             tile.visits++;state.turn_visits[state.position]++;
+-                            if(terrain!=unknown && tile.terrain!=unknown && tile.terrain!=terrain)++state.conflicts;
+                             if(terrain!=unknown)tile.terrain=terrain;
+                             state.last=d;
+                         }
+-                        state.own_steps.push_back({state.position,terrain,hit});
+                     }else{
+                         auto it=sounds.find({last_round[actor],actor,step});
+                         state.motions.push_back({actor,state.position,d,hit,terrain,it==sounds.end()?-1:it->second,false});
+@@ -263,7 +237,7 @@
+             for(const auto& [id,seat]:seats){
+                 if((protected_turn && (seat==actor || t.find("@"+id+" 被捕捉")!=t.npos))
+                    || t.find("@"+id+" 被随机传送")!=t.npos){
+-                    if(seat==state.self){state.reset();steps_after_reset=0;}
++                    if(seat==state.self)state.reset();
+                     else state.motions.push_back({seat,state.position,0,false,unknown,-1,true});
+                 }
+             }
+@@ -342,7 +316,7 @@
+         return partition;
+     }
+ };
+-Map infer(const State& s,const json& ids,double* likelihood=nullptr) {
++Map infer(const State& s,const json& ids) {
+     std::vector<const Block*> blocks;
+     std::set<std::string> pool(ids.begin(),ids.end());
+     for(const auto& block:kuansong_old::catalog)
+@@ -426,7 +400,6 @@
+     double best=std::max_element(alignments.begin(),alignments.end(),[](auto& a,auto& b){return a.log_weight<b.log_weight;})->log_weight;
+     double total=0;
+     for(auto& a:alignments)total+=std::exp(a.log_weight-best);
+-    if(likelihood)*likelihood=best+std::log(total)-2.5*s.conflicts;
+     Map map{};
+     for(auto& a:alignments){
+         double w=std::exp(a.log_weight-best)/total;
+@@ -549,34 +522,9 @@
+             +(1-pass)*(end[p]-5);
+     }
+ };
+-json decide(const json& v,bool avoid_early_settlement=false){
++json decide(const json& v){
+     State s=read(v);
+-    auto pool=v.value("block_pool",json::array());
+-    double evidence;
+-    auto map=infer(s,pool,&evidence);
+-    // A water sound alone cannot distinguish a portal. Compare the observed
+-    // wet/quiet/wet sequence and later wall reports under both trajectories.
+-    struct Alternative {double prior;Passage passage;};
+-    std::vector<Alternative> alternatives;
+-    for(int k=0;k+2<int(s.own_steps.size());++k){
+-        auto a=s.own_steps[k],b=s.own_steps[k+1],c=s.own_steps[k+2];
+-        if(a.hit||b.hit||c.hit||a.terrain!=wet||b.terrain!=quiet||c.terrain!=wet)continue;
+-        const auto& tile=map[a.position];
+-        for(int i=0;i<25;++i){
+-            double prior=tile.warp[i]/std::max(.01,tile.terrain[wet]);
+-            if(prior>.022)alternatives.push_back({prior,{k,i}});
+-        }
+-    }
+-    std::stable_sort(alternatives.begin(),alternatives.end(),[](const auto& a,const auto& b){return a.prior>b.prior;});
+-    double best=evidence+3;
+-    for(size_t i=0;i<std::min<size_t>(3,alternatives.size());++i){
+-        auto& alternative=alternatives[i];
+-        auto tested=read(v,alternative.passage);
+-        double fit;
+-        auto corrected=infer(tested,pool,&fit);
+-        fit+=std::log(alternative.prior);
+-        if(fit>best){best=fit;s=std::move(tested);map=std::move(corrected);}
+-    }
++    auto map=infer(s,v.value("block_pool",json::array()));
+     Search search(s,map);
+     auto here=s.position;
+     search.path[here]=true;
+@@ -585,7 +533,10 @@
+     scores[4]=search.end[here]-1.5;
+     // A wall also ends the turn and can yield a fresh wall report.
+     if(*std::max_element(scores.begin(),scores.begin()+4)<=-999)scores[4]+=2;
+-    if(avoid_early_settlement && search.end[here]<55.)scores[4]-=2000.;
++    if(auto margin=s.settlement_margin()){
++        if(*margin>=3.5)scores[4]+=220.;
++        else if(*margin<1. && search.end[here]<55.)scores[4]-=2000.;
++    }
+     int selected=v.value("step",0)>=28?4:int(std::max_element(scores.begin(),scores.end())-scores.begin());
+     json candidates=json::array();
+     for(int d=0;d<5;++d)candidates.push_back({{"action",names[d]},{"score",scores[d]}});
+@@ -611,7 +562,7 @@
+             {"expected","其余座位已主动停止，按已公开的探索和金币估算领先，停止以触发结算。"}}}};
+     }
+     if(*margin<1 && action=="停止" && reason.find("同格")==reason.npos && reason.find("捕捉")==reason.npos){
+-        return decide(view,true);
++        return decide(view);
+     }
+     return {};
+ }
