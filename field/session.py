@@ -1,14 +1,38 @@
+import asyncio
 import hashlib
 import json
+import logging
 import re
 from contextlib import ExitStack
 
 from runtime.process.player import decide, player
 from state.table import Table
 from state.games.long_night.parser import canonical_turn_parts
-from field.media import enrich
+from field.media import enrich, settlement_images
+from field.clues import aligned_view, private_history
 from field.controls import Controls
 from runtime.alert import alert
+
+
+def capture_parts(parts, peers):
+    """Place SnowLuma's leading mentions back in the referee's announcement."""
+    mentions = sum("mention" in p for p in parts)
+    if not mentions or not all("mention" in p for p in parts[:mentions]):
+        return parts
+    if not all("text" in p for p in parts[mentions:]):
+        return parts
+    text = "".join(p["text"] for p in parts[mentions:])
+    if not any(word in text for word in ("被捕捉","被随机传送","退出游戏")):
+        return parts
+    links = list(re.finditer(r"\[@[^\]\r\n]+\]\(mqqapi://markdown/mention\?at_type=1&at_tinyid=(\d+)\)",text))
+    if {link[1] for link in links} != peers.keys():
+        return parts
+    positioned = []
+    end = 0
+    for link in links:
+        positioned.extend([{"text":text[end:link.start()]},peers[link[1]]])
+        end = link.end()
+    return [*positioned,{"text":text[end:]}]
 
 
 def normalize(raw, config):
@@ -19,6 +43,7 @@ def normalize(raw, config):
     if not private and (raw.get("message_type") != "group" or str(raw.get("group_id")) != config["group"]):
         return None
     parts = []
+    peers = {}
     segments = raw["message"]
     if isinstance(segments,str):
         segments = [{"type":"text","data":{"text":segments}}]
@@ -29,8 +54,11 @@ def normalize(raw, config):
         elif segment["type"] == "at":
             seat = "self" if str(data["qq"]) == config["account"] else "guest-" + hashlib.sha256(str(data["qq"]).encode()).hexdigest()[:8]
             parts.append({"mention":seat})
+            peers[str(data["qq"])] = parts[-1]
         elif segment["type"] == "image":
             parts.append({"image":hashlib.sha256(str(data.get("file","")).encode()).hexdigest()})
+    if not private:
+        parts = capture_parts(parts,peers)
     return {"type":"message","scope":"private" if private else "public",
             "target":"self" if private else None,"parts":parts if private else canonical_turn_parts(parts)}
 
@@ -43,6 +71,7 @@ class Session:
         self.handle = None
         self.table = Table(["self"])
         self.origin = int(journal.flag("origin","0"))
+        self.started_at = 0
         self.controls = Controls(self)
         if self.origin:
             self.recover()
@@ -80,7 +109,10 @@ class Session:
         self.table = Table(["self"])
         db = self.journal.db
         for seq, body in db.execute("SELECT seq,frame FROM events WHERE seq>=? ORDER BY seq",(self.origin,)):
-            frame = json.loads(body)["normalized"]
+            record = json.loads(body)
+            if seq == self.origin:
+                self.started_at = record["raw"].get("time",0)
+            frame = record["normalized"]
             self.table.ingest({**frame,"id":seq})
             view = self.table.decision()
             if not view:
@@ -110,6 +142,8 @@ class Session:
         source = f"{event['scope']}/{raw['message_id']}"
         text = "".join(p.get("text","") for p in event["parts"])
         public = event["scope"] == "public"
+        if not public and raw.get("time",0) < self.started_at:
+            return
         if public:
             self.controls.announcement(text,group)
         if self.active_group and self.active_group != group:
@@ -131,6 +165,7 @@ class Session:
         if self.journal.db.execute("SELECT 1 FROM events WHERE source=?", (source,)).fetchone():
             return
         await enrich(raw,event,self.config,driver)
+        await settlement_images(event,self.config,self.journal,self.origin)
         seq = self.journal.add(source,{"normalized":event,"raw":raw,"historical":replaying})
         if not seq:
             return
@@ -141,6 +176,7 @@ class Session:
             self.journal.mark("reserved","confirmed")
         if not self.origin:
             self.origin = seq
+            self.started_at = raw.get("time",0)
             self.journal.mark("active_group",group)
             self.journal.mark("origin",str(seq))
             self.journal.mark("paused","")
@@ -164,6 +200,28 @@ class Session:
         view = self.table.decision()
         if replaying or not view or self.journal.flag("paused"):
             return
+        # A prompt triggers one action. Reconcile the independent private
+        # stream first, including messages never pushed over the WebSocket.
+        async def sync_private():
+            async for row in private_history(driver,config,self.started_at):
+                await self.ingest(row,driver,replaying=True)
+
+        for attempt in range(2):
+            try:
+                if self.started_at:
+                    await asyncio.wait_for(sync_private(),2)
+            except (OSError,RuntimeError,TimeoutError,ValueError) as exc:
+                logging.warning("Private history unavailable: %s",type(exc).__name__)
+            if self.started_at:
+                for row in tuple(getattr(driver,"recent_private",())):
+                    if row.get("time",0) >= self.started_at:
+                        await self.ingest(row,driver,replaying=True)
+            rows = self.journal.db.execute(
+                "SELECT seq,frame FROM events WHERE seq>=? ORDER BY seq",(self.origin,))
+            view, missing = aligned_view(rows,seq)
+            if not missing or attempt or self.table.step:
+                break
+            await asyncio.sleep(0.35)
         self.journal.start(view)
         try:
             response = decide(self.handle,view)

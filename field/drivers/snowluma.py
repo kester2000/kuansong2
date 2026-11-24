@@ -1,6 +1,7 @@
 import asyncio
 import json
 import uuid
+from collections import deque
 from contextlib import asynccontextmanager
 
 from websockets.asyncio.client import connect
@@ -10,6 +11,9 @@ class SnowLuma:
     def __init__(self, ws):
         self.ws = ws
         self.events = asyncio.Queue(maxsize=4096)
+        # The consumer may be preparing an action while the pump already
+        # holds the corresponding private receipt behind the public prompt.
+        self.recent_private = deque(maxlen=256)
         self.pending = {}
         self.info_waiter = None
 
@@ -21,6 +25,8 @@ class SnowLuma:
                 if future and not future.done():
                     future.set_result(item)
                 elif item.get("post_type") == "message":
+                    if item.get("message_type") == "private" and item.get("message_id") is not None:
+                        self.recent_private.append(item)
                     if self.info_waiter:
                         config, future = self.info_waiter
                         text = self.info_reply(item,config)
