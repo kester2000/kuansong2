@@ -5,6 +5,36 @@
 using namespace night;
 json frozenDecision(const json& input);
 
+// The referee awards one point for a new square and another for its first
+// visitor. Portal transit can pick up a coin without earning exploration.
+static double sampledSettlement(const Ensemble& ensemble) {
+    const auto& record=ensemble.rec;
+    if(record.pid!=1 || !record.fromStart || record.recovery || ensemble.valid<12)return -1.;
+    auto end=find_if(record.events.rbegin(),record.events.rend(),[](const Event& e){
+        return e.kind==ROUND || e.kind==ENDTURN;
+    });
+    if(end==record.events.rend() || end->kind!=ENDTURN || end->actor!=1 || end->arg!=1)return -1.;
+    double wins=0.,weight=0.,squared=0.;
+    for(const auto& sample:ensemble.samples) {
+        const auto& world=ensemble.states[sample.state];
+        int gap=world.firstCells[0]-world.firstCells[1];
+        for(int z=0;z<9;++z) {
+            gap+=sizeOf(world.scored[0][z])-sizeOf(world.scored[1][z]);
+            each(world.claimed[0][z]|world.claimed[1][z],[&](int cell){
+                if(ensemble.pool.tile(sample.layout.id[z],place(z,cell)).item==1)
+                    gap+=(world.claimed[0][z]&(1<<cell))?30:-30;
+            });
+        }
+        const bool capture=world.pos[0]==world.pos[1];
+        // First-round capture relocates both players and cancels all-stop.
+        const double equity=capture?(record.round==1?.5:1.):gap>0?1.:gap<0?0.:.5;
+        wins+=sample.weight*equity;
+        weight+=sample.weight;
+        squared+=sample.weight*sample.weight;
+    }
+    return weight*weight>=8.*squared && weight>0.?wins/weight:-1.;
+}
+
 json interval(const json& input,int begin,int end,const json& memory,int round,int turn){
     json ob={{"player_id",input.at("player_id")},{"round",round},{"turn_id",turn},
         {"legal_actions",input.at("legal_actions")},{"memory",memory}};
@@ -121,6 +151,7 @@ json respond(json input) {
         result["action"]=route.first;
     }
     result["analysis"]=move(analysis);
+    if(input.value("estimate_settlement",false))result["settlement_equity"]=sampledSettlement(ensemble);
     result["memory_schema"]="astra-seat-v1";
     result.erase("calculation");
     result.erase("knowledge");

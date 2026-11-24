@@ -40,6 +40,7 @@ constexpr bool tactical_handover = KUANSONG_TRAITS & 1048576;
 constexpr bool pursue_exit = KUANSONG_TRAITS & 2097152;
 constexpr bool capture_on_handover = KUANSONG_TRAITS & 4194304;
 constexpr bool avoid_audible_step = KUANSONG_TRAITS & 8388608;
+constexpr bool compare_frontiers = KUANSONG_TRAITS & 33554432;
 #ifdef KUANSONG_PARAMETERS
 struct Policy {
     double capture, caution, pod, exploration, discount, intercept;
@@ -1016,6 +1017,46 @@ std::optional<json> quiet_duel_step(const State& s,const json& view,const std::s
     return tactical_action(view,best,score,"首声保护已用且下一步没有心跳掩护，改走同样通畅的安静格以减少交权后的定位风险。");
 }
 
+// A reversal can be necessary to reach another branch. Compare the fresh
+// cells beyond each first step instead of forbidding the reversal itself.
+bool is_retracing(const State& s,int direction) {
+    if(direction<0 || direction>=4 || s.last<0)return false;
+    return direction==(s.last^1) || s.turn_visits[move(s.position,direction)]>=2;
+}
+
+std::optional<json> alternate_frontier(const State& s,const Map& map,const json& view,int intended) {
+    if(!is_retracing(s,intended) || s.conflicts>1)return {};
+    const auto target=locate(s,map,s.target);
+    const auto hunter=s.target==s.hunter?target:locate(s,map,s.hunter);
+    const int depth=std::min(4,12-view.value("step",0));
+    if(depth<1 || (s.round>1 && (target[s.position]>.22 || target[move(s.position,intended)]>.22)))return {};
+    std::bitset<81> path;
+    path.set(s.position);
+    auto value=[&](auto&& self,int p,int d,int left)->double {
+        const int q=move(p,d);
+        const double pass=map[p].pass[d];
+        if(path[q] || pass<.08)return -4.;
+        const bool fresh=s.board[q].visits==0;
+        double next=0.;
+        path.set(q);
+        if(left>1)for(int n=0;n<4;++n)next=std::max(next,self(self,q,n,left-1));
+        path.reset(q);
+        const double reward=fresh*(1.8+30.*map[q].coin+110.*map[q].pod);
+        const double delivery=1.-std::min(1.,map[q].portal+.55*map[q].terrain[trap]);
+        const double exposure=map[q].loud*(.4+(s.round>1?6.:1.)*hunter[q]);
+        return pass*(reward-exposure+.80*delivery*next-.4*std::min(s.turn_visits[q],3))-(1.-pass)*3.;
+    };
+    int best=intended;
+    double incumbent=value(value,s.position,intended,depth),score=incumbent;
+    for(int d=0;d<4;++d) {
+        if(map[s.position].pass[d]<.64)continue;
+        const double option=value(value,s.position,d,depth);
+        if(option>score){score=option;best=d;}
+    }
+    if(best==intended || score<incumbent+1.5)return {};
+    return tactical_action(view,best,score,"当前动作会折返。比较各出口后四步内可达的新格、金币和舱位，并计入途中发声与交权风险。");
+}
+
 // The opponent has already stopped. In a duel we can end the match on the
 // first step that puts us ahead. Evaluate paths against that score target.
 std::optional<json> last_seat_race(const State& s,const json& view,double margin,const std::string& action) {
@@ -1237,6 +1278,10 @@ json decide(const json& v,bool avoid_early_settlement=false){
             if(auto lead=s.settlement_margin();lead && *lead>=4.)selected=4;
         }
     }
+    if constexpr (compare_frontiers) {
+        if(!avoid_early_settlement)
+            if(auto route=alternate_frontier(s,map,v,selected))return *route;
+    }
     if constexpr (mask_portal_exit) {
         if(!avoid_early_settlement)
             if(auto timed=portal_timing(s,v,names[selected]))return *timed;
@@ -1254,7 +1299,7 @@ json decide(const json& v,bool avoid_early_settlement=false){
 #ifdef KUANSONG_ARENA
 nlohmann::json arena_decision(const nlohmann::json& view){return decide(view);}
 std::optional<nlohmann::json> settlement_choice(const nlohmann::json& view,const std::string& action,
-                                                const std::string& reason){
+                                                const std::string& reason,double sample_equity){
     auto state=read(view);
     if constexpr (mask_portal_exit) {
         if(reason.find("所有相容状态")==reason.npos)
@@ -1277,6 +1322,29 @@ std::optional<nlohmann::json> settlement_choice(const nlohmann::json& view,const
         }
     }
     auto margin=state.settlement_margin();
+    if constexpr (compare_frontiers) {
+        if(!margin && action.size()==3 && reason.find("所有相容状态")==reason.npos &&
+           reason.find("点杀")==reason.npos && reason.find("捕捉")==reason.npos) {
+            const int d=int(std::find(names.begin(),names.end(),action)-names.begin());
+            if(is_retracing(state,d)) {
+                auto map=infer(state,view.value("block_pool",json::array()));
+                if(auto route=alternate_frontier(state,map,view,d))return route;
+            }
+        }
+    }
+#ifdef KUANSONG_SAMPLED_SETTLEMENT
+    if(margin && sample_equity>=0. && reason.find("所有相容状态")==reason.npos) {
+        if(sample_equity>=.78)
+            return tactical_action(view,4,sample_equity,"先手已主动停止。按相容地图逐格重算双方探索分和静默金币，立即结算占优。");
+        if(sample_equity<=.32 && action=="停止" && reason.find("点杀")==reason.npos &&
+           reason.find("同格")==reason.npos) {
+            if(auto race=last_seat_race(state,view,std::min(0.,*margin),action))return race;
+            return decide(view,true);
+        }
+        // The sampled scores already incorporate overlap, portal transit and coins.
+        return {};
+    }
+#endif
     if constexpr (capture_on_handover) {
         if((!margin || *margin<1.5) && reason.find("所有相容状态")==reason.npos)
             if(auto capture=duel_capture_route(state,view,action))return capture;

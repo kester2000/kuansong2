@@ -16,7 +16,8 @@ using nlohmann::json;
 json respond(json input);
 #ifdef KUANSONG_ARENA
 json arena_decision(const json& view);
-std::optional<json> settlement_choice(const json& view,const std::string& action,const std::string& reason);
+std::optional<json> settlement_choice(const json& view,const std::string& action,const std::string& reason,
+                                      double sample_equity);
 #endif
 
 namespace {
@@ -205,6 +206,9 @@ json decide(const json& view, std::optional<Checkpoint>& checkpoint) {
         input["previous_batch"] = {{"round", checkpoint->round}, {"step", checkpoint->step}, {"command", checkpoint->action}};
     }
 
+#ifdef KUANSONG_SAMPLED_SETTLEMENT
+    input["estimate_settlement"] = seat == 1;
+#endif
     json result = respond(std::move(input));
     auto action = result.at("action").get<std::string>();
     if (action != "停止" && action.size() > std::size_t(13 - step) * 3) {
@@ -212,7 +216,7 @@ json decide(const json& view, std::optional<Checkpoint>& checkpoint) {
     }
 #ifdef KUANSONG_ARENA
     if (step<=12) {
-        if (auto terminal=settlement_choice(view,action,result.value("reason",""))) {
+        if (auto terminal=settlement_choice(view,action,result.value("reason",""),result.value("settlement_equity",-1.))) {
             checkpoint.reset();
             return std::move(*terminal);
         }
