@@ -132,6 +132,9 @@ struct State {
     std::set<int> out;
     std::map<int,PublicScore> scores;
     std::set<int> voluntary;
+#ifdef KUANSONG_FUTURE_STOPS
+    std::map<int,int> past_turns,past_stops;
+#endif
     bool score_continuous=true;
     std::vector<Motion> motions;
     std::vector<SelfStep> own_steps;
@@ -282,6 +285,15 @@ State read(const json& v,Passage passage={},int last_own_step=-1) {
             int id=number(t,"[");
             if(id>=0)state.voluntary.insert(id);
         }
+#ifdef KUANSONG_FUTURE_STOPS
+        if(m.round<state.round && t.find("玩家本回合的完整行动轨迹")!=t.npos) {
+            const int id=number(t,"[");
+            if(id>=0 && id<state.count) {
+                ++state.past_turns[id];
+                if(t.find("(停止)")!=t.npos)++state.past_stops[id];
+            }
+        }
+#endif
         if(t.find("金币公示")!=t.npos)for(const auto& [id,seat]:seats){
             auto pos=t.find("@"+id+" 获得了 ");
             if(pos!=t.npos){
@@ -801,6 +813,62 @@ json tactical_action(const json& view,int direction,double score,const std::stri
             {"trace",{{"candidates",json::array({{{"action",action},{"score",score}}})},
              {"evidence",{view.at("event_id")}},{"rejected",json::array()},{"expected",reason}}}};
 }
+
+#ifdef KUANSONG_FUTURE_STOPS
+std::optional<json> future_stops(const State& s,const Map& map,const json& view,int chosen) {
+    if(s.self<0 || s.self>=s.count-1 || s.count<2 || !s.score_continuous || !s.out.empty() ||
+       chosen<0 || chosen>4 || view.value("step",0)>=12)return {};
+    const int p=s.position;
+    if(chosen!=4 && map[p].pass[chosen]>.14)return {};
+    for(int i=0;i<s.self;++i)if(!s.voluntary.contains(i))return {};
+    double remaining_stops=1.,rival_mean=0.;
+    for(int i=0;i<s.count;++i)if(i!=s.self) {
+        double score=s.score_estimate(i);
+        if(i>s.self) {
+            const int turns=s.past_turns.contains(i)?s.past_turns.at(i):0;
+            const int stops=s.past_stops.contains(i)?s.past_stops.at(i):0;
+            remaining_stops*=(stops+2.)/(turns+3.);
+            const double explored=s.scores.contains(i)?s.scores.at(i).explored.count():0.;
+            score+=std::clamp(1.8*(explored+2.)/(turns+1.),1.,7.);
+        }
+        rival_mean+=score/(s.count-1);
+    }
+    if(remaining_stops<.16)return {};
+    const double margin=s.score_estimate(s.self)-rival_mean;
+    if(chosen!=4 && margin>4. && remaining_stops>.34)
+        return tactical_action(view,4,margin,"前席均已主动停步，计入后席的预计探索分仍领先，保留全员主动结算的机会。");
+    if(chosen!=4 || margin>=0. || -margin*remaining_stops<.8)return {};
+    const auto prey=locate(s,map,s.target),hunter=locate(s,map,s.hunter);
+    if(s.round>1 && prey[p]>.25)return {};
+    int best=-1;
+    double value=1.9;
+    for(int d=0;d<4;++d) {
+        const int q=move(p,d);
+        const double pass=map[p].pass[d];
+        if(pass<.65 || s.board[q].visits)continue;
+        const double gain=pass*(1.8+24.*map[q].coin+65.*map[q].pod)
+                         -.8*map[q].loud-6.*hunter[q]-1.5*(1.-pass);
+        if(gain>value){best=d;value=gain;}
+    }
+    if(best>=0)return tactical_action(view,best,value,"后席仍能选择是否结算，依其历次收步习惯估算风险，先争取可通行的新格。");
+    for(int d=0;d<4;++d)if(s.board[p].wall_report[d]==0 && s.board[p].edge[d]!=1)
+        return tactical_action(view,d,remaining_stops,"预计由后席选择结算对己不利，朝已确认的墙收步，保留下回合。");
+    return {};
+}
+#endif
+
+#ifdef KUANSONG_PORTAL_ROUTE
+template<class Value>
+double landing_value(const Marginal& gate,int p,Value value) {
+    if(gate.portal<.001)return 0.;
+    double result=0.;
+    for(int k=0;k<25;++k)if(gate.warp[k]>0.) {
+        const int dest=9*wrap(p/9+k/5-2)+wrap(p%9+k%5-2);
+        result+=gate.warp[k]*value(dest);
+    }
+    return result/gate.portal;
+}
+#endif
 
 #ifdef KUANSONG_SOUND_BEARINGS
 double bearing_disclosure(const State& s,const Grid& hunter,int square) {
@@ -1446,6 +1514,10 @@ struct Search {
     const Map& map;
     Grid end{},gain{},survive{},distant{},trap_endpoint{};
     std::array<bool,81> path{};
+#ifdef KUANSONG_PORTAL_ROUTE
+    Grid portal_finish{};
+    int steps_used=0;
+#endif
 #ifdef KUANSONG_SOUND_BEARINGS
     Grid audible_cost{};
     int next_step=1;
@@ -1596,6 +1668,12 @@ struct Search {
             }
             distant=next;
         }
+#ifdef KUANSONG_PORTAL_ROUTE
+        if(!s.own_steps.empty() && s.own_steps.back().round==s.round)steps_used=s.own_steps.back().number;
+        for(int p=0;p<81;++p)portal_finish[p]=landing_value(map[p],p,[&](int dest) {
+            return std::max(end[dest],.73*distant[dest])+24.*map[dest].coin*(s.board[dest].visits==0);
+        });
+#endif
     }
     double walk(int p,int d,int depth,int previous=-1,double already_sounded=-1.){
         int q=move(p,d);
@@ -1623,6 +1701,14 @@ struct Search {
         constexpr double discount=policy.discount;
 #else
         constexpr double discount=.86;
+#endif
+#ifdef KUANSONG_PORTAL_ROUTE
+        if(depth>=3 && steps_used+6-depth+3<=12 && map[q].portal>.001) {
+            // The next two moves in a real gate are consumed by transit.
+            // We may stop on the entry or continue from the paired endpoint.
+            const double transit=std::max(end[q],discount*discount*portal_finish[q]);
+            continuation=(1.-map[q].portal)*continuation+map[q].portal*transit;
+        }
 #endif
         return pass*(earned+discount*(survive[q]*continuation+(1-survive[q])*std::min(0.,end[q])+trap_endpoint[q]))
             +(1-pass)*(end[p]-5);
@@ -1666,6 +1752,9 @@ json decide(const json& v,bool avoid_early_settlement=false){
     if(*std::max_element(scores.begin(),scores.begin()+4)<=-999)scores[4]+=2;
     if(avoid_early_settlement && search.end[here]<55.)scores[4]-=2000.;
     int selected=v.value("step",0)>=28?4:int(std::max_element(scores.begin(),scores.end())-scores.begin());
+#ifdef KUANSONG_FUTURE_STOPS
+    if(!avoid_early_settlement)if(auto choice=future_stops(s,map,v,selected))return *choice;
+#endif
 #ifdef KUANSONG_EXPECTED_PAYOUT
     if(!avoid_early_settlement)if(auto choice=payout_choice(s,map,v,selected))return *choice;
 #endif
@@ -1736,6 +1825,50 @@ std::optional<nlohmann::json> settlement_choice(const nlohmann::json& view,const
         }
     }
     auto margin=state.settlement_margin();
+#ifdef KUANSONG_FUTURE_STOPS
+    if(!margin && (action=="停止" || action.size()==3) && reason.find("所有相容状态")==reason.npos &&
+       reason.find("点杀")==reason.npos && state.self>=0 && state.self<state.count-1) {
+        const int chosen=int(std::find(names.begin(),names.end(),action)-names.begin());
+        if(chosen==4 || (chosen<4 && state.board[state.position].wall_report[chosen]==0)) {
+            auto map=infer(state,view.value("block_pool",json::array()));
+            if(auto choice=future_stops(state,map,view,chosen))return choice;
+        }
+    }
+#endif
+#ifdef KUANSONG_PORTAL_ROUTE
+    if(!margin && state.round>1 && state.self>=0 && view.value("step",0)<=8 && action.size()==3 &&
+       reason.find("所有相容状态")==reason.npos && reason.find("点杀")==reason.npos && reason.find("捕捉")==reason.npos) {
+        const int planned=int(std::find(names.begin(),names.end(),action)-names.begin());
+        if(planned<4) {
+            auto map=infer(state,view.value("block_pool",json::array()));
+            const auto prey=locate(state,map,state.target);
+            const int p=state.position;
+            auto payoff=[&](int cell) {
+                double worth=prey[cell]+1.2*map[cell].pod*(state.board[cell].visits==0);
+                for(int n=0;n<4;++n) {
+                    const int next=move(cell,n);
+                    worth=std::max(worth,.78*map[cell].pass[n]*(prey[next]+1.2*map[next].pod*(state.board[next].visits==0)));
+                }
+                return worth;
+            };
+            auto option=[&](int d) {
+                const int q=move(p,d);
+                const double portal=map[q].portal;
+                return map[p].pass[d]*((1.-portal)*payoff(q)+.84*portal*landing_value(map[q],q,payoff));
+            };
+            int best=planned;
+            double score=option(planned);
+            for(int d=0;d<4;++d) {
+                const int q=move(p,d);
+                if(map[q].portal<.16 || map[p].pass[d]<.65)continue;
+                const double alternative=option(d);
+                if(alternative>score){score=alternative;best=d;}
+            }
+            if(best!=planned && score>option(planned)+.085 && score>.18)
+                return tactical_action(view,best,score,"将普通水格和传送门分别估值，计入两步中转后各个配对出口附近的点杀与逃生机会。");
+        }
+    }
+#endif
 #ifdef KUANSONG_SOUND_BEARINGS
     if(!margin && state.used_first_sound && state.round>1 && action.size()==3 &&
        !heart_masks(state,view.value("step",0)+1) && reason.find("所有相容状态")==reason.npos &&
