@@ -1,0 +1,66 @@
+{
+  "players": [
+    {
+      "name": "kuansong_2026_11_24_v43",
+      "path": "build/linux-players/long_night/kuansong_2026_11_24_v43",
+      "sha256": "479d8d681aae1be2f0be57e69efa9a3b3d9110e07432d8bc3369654f2d79e2f6"
+    },
+    {
+      "name": "kuansong_2026_11_24_v38",
+      "path": "build/linux-players/long_night/kuansong_2026_11_24_v38",
+      "sha256": "e4ede2f6ae68f52d0f0b4f6333ec43cfdd24476ea0278c7ee743ee0a6f6e83b8"
+    },
+    {
+      "name": "kuansong_2026_11_24_v18",
+      "path": "results/evolution/binaries/kuansong_2026_11_24_v18",
+      "sha256": "c864a26acfa9fc5ce6e76de322f5ce6afbe20c7fb76f8d85bd539ef4b4a49178"
+    },
+    {
+      "name": "kuansong_2026_11_24_v15",
+      "path": "results/evolution/binaries/kuansong_2026_11_24_v15",
+      "sha256": "26953f227130d710f7e6e92ebe9f9bbfd8707025f19f505aaeb2dcd01d2e2372"
+    },
+    {
+      "name": "kuansong_2026_11_24_v32",
+      "path": "results/evolution/binaries/kuansong_2026_11_24_v32",
+      "sha256": "bc16df37c0e0744eb19d53f04531a062eca74347562bf330368bcf279d960fbe"
+    },
+    {
+      "name": "kuansong_2026_11_24_v42",
+      "path": "build/linux-players/long_night/kuansong_2026_11_24_v42",
+      "sha256": "3f2c24a3785c62738876e054784d3aa0f3658dea956fbe7fd030dbedd3eace47"
+    },
+    {
+      "name": "kuansong_2026_11_24_v41",
+      "path": "build/linux-players/long_night/kuansong_2026_11_24_v41",
+      "sha256": "f236e3f095aa274932a8f437aff61033d77e532d361ae13ae27adf31d3cebc50"
+    },
+    {
+      "name": "kuansong_2026_11_24_v44",
+      "path": "build/linux-players/long_night/kuansong_2026_11_24_v44",
+      "sha256": "e4a9be17116cbb4a39b8ba5a709116831e84d70739f4282d214f75bb8cdec44b"
+    }
+  ],
+  "table_sizes": [
+    3
+  ],
+  "seeds": [
+    11363000,
+    11363001,
+    11363002,
+    11363003,
+    11363004,
+    11363005,
+    11363006,
+    11363007,
+    11363008,
+    11363009,
+    11363010
+  ],
+  "batches_per_seed": {
+    "3": 4
+  },
+  "games": {
+    "3": 352
+  }
+}
