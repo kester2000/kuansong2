@@ -15,6 +15,9 @@
 #include <nlohmann/json.hpp>
 #include "kuansong_old/catalog.hpp"
 #include "kuansong_11_23_native/numbered-sounds.hpp"
+#ifdef KUANSONG_OBSERVED_STOPS
+#include "duel_handover.hpp"
+#endif
 
 namespace {
 #ifndef KUANSONG_TRAITS
@@ -146,6 +149,12 @@ struct State {
 #endif
     int last_voluntary_round=0;
     std::array<int,81> turn_visits{};
+#ifdef KUANSONG_OBSERVED_STOPS
+    reviewed_duel::StopHistory stop_history;
+#endif
+#ifdef KUANSONG_DISCLOSED_HANDOVER
+    std::array<int,2> audible_positions{-1,-1};
+#endif
 
     void set_edge(int p,int d,int value){
 #ifdef KUANSONG_MOMENTUM
@@ -180,6 +189,9 @@ struct State {
     std::optional<double> settlement_margin() const {
         if(!score_continuous || !out.empty() || count<2 || self!=count-1 ||
            int(voluntary.size())!=count-1 || voluntary.contains(self))return {};
+#ifdef KUANSONG_OBSERVED_STOPS
+        if(count==2 && stop_history.continued_after_same_stops(last>=0))return {};
+#endif
         double opponent=0;
         for(int seat=0;seat<count;++seat)if(seat!=self)opponent=std::max(opponent,score_estimate(seat));
         if constexpr (table_margin) {
@@ -223,6 +235,9 @@ State read(const json& v,Passage passage={},int last_own_step=-1) {
             }
             round=number(m.text,"主阶段 >> 第 ",round);
             state.count=number(m.text,"本局游戏人数为 ",state.count);
+#ifdef KUANSONG_OBSERVED_STOPS
+            if(state.count==2)state.stop_history.observe(round,m.text);
+#endif
             if(m.text.find("在公屏选择方向")!=m.text.npos && !m.mentions.empty()&&seats.count(m.mentions.front()))
                 active=seats.at(m.mentions.front());
         }else{
@@ -306,6 +321,9 @@ State read(const json& v,Passage passage={},int last_own_step=-1) {
             ended_by_capture.erase(m.actor);
             if(m.actor==state.self){
                 state.last=-1;state.turn_visits={};++state.turn_visits[state.position];
+#ifdef KUANSONG_DISCLOSED_HANDOVER
+                state.audible_positions={-1,-1};
+#endif
 #ifdef KUANSONG_SOUND_BEARINGS
                 state.last_audible=-1;
 #endif
@@ -369,6 +387,10 @@ State read(const json& v,Passage passage={},int last_own_step=-1) {
                             state.last=d;
                         }
                         state.own_steps.push_back({state.position,terrain,hit,d,last_round[actor],step});
+#ifdef KUANSONG_DISCLOSED_HANDOVER
+                        if(!hit && part.find("请其他玩家留意私信声响信息")!=part.npos)
+                            state.audible_positions={state.audible_positions[1],state.position};
+#endif
 #ifdef KUANSONG_SOUND_BEARINGS
                         if(!hit && (terrain==grass || terrain==wet))state.used_first_sound=true;
                         if(!hit && part.find("请其他玩家留意私信声响信息")!=part.npos)state.last_audible=state.position;
@@ -983,6 +1005,9 @@ std::optional<json> payout_choice(const State& s,const Map& map,const json& view
 // seat can use a known wall to deny its opponent the option to settle.
 std::optional<json> wall_stop(const State& s,const json& view) {
     if(s.count!=2 || s.self<0 || !s.out.empty() || !s.score_continuous)return {};
+#ifdef KUANSONG_OBSERVED_STOPS
+    if(s.self==1 && s.stop_history.continued_after_same_stops(s.last>=0))return {};
+#endif
     double lead=s.score_estimate(s.self)-s.score_estimate(1-s.self);
     if(s.self==0) {
         if(lead>=(s.round==1?14.:10.))return {};
@@ -1509,6 +1534,64 @@ double reply_reach(const Map& map,const Grid& hunter,int endpoint) {
 }
 #endif
 
+#ifdef KUANSONG_DISCLOSED_HANDOVER
+std::optional<json> disclosed_handover(const State& s,const json& view,const std::string& action) {
+    const int steps=view.value("step",0);
+    if(s.count!=2 || s.self!=1 || s.round<2 || s.hunter<0 || steps>=11 ||
+       s.audible_positions[1]<0 || s.conflicts>1 || !s.out.empty())return {};
+    auto original=std::find(names.begin(),names.end(),action);
+    if(original==names.end())return {};  // Preserve a planned sequence.
+    const int incumbent=int(original-names.begin());
+    auto map=infer(s,view.value("block_pool",json::array()));
+    const auto hunter=locate(s,map,s.hunter);
+    if(incumbent==4 && hunter[s.position]>.35)return {};
+    reviewed_duel::Edges pass;
+    Grid onward;
+    for(int p=0;p<81;++p) {
+        pass[p]=map[p].pass;
+        onward[p]=(1.-map[p].stop_probability())*(1.-map[p].portal)*(1.-map[p].pod);
+    }
+    const auto risk=reviewed_duel::pursuit_risk(hunter,pass,onward,s.audible_positions);
+    if(risk[s.position]<.065)return {};
+
+    // Evaluate stopping and up to two more own moves. A failed edge hands
+    // back the original square; an ordinary successful move keeps the option
+    // to wait for its actual receipt before choosing the second direction.
+    auto stop=[&](int p){return hunter[p]-risk[p];};
+    const int depth=std::min(2,11-steps);
+    std::bitset<81> path;
+    path.set(s.position);
+    auto walk=[&](auto&& self,int p,int d,int left)->double {
+        const int q=move(p,d);
+        const double reach=pass[p][d];
+        if(path[q] || reach<.12)return stop(p)-.08;
+        const bool fresh=!s.board[q].visits;
+        const double pod=fresh?map[q].pod:0.;
+        double next=stop(q);
+        if(left>1) {
+            path.set(q);
+            for(int n=0;n<4;++n)next=std::max(next,.96*self(self,q,n,left-1));
+            path.reset(q);
+        }
+        const int number=steps+depth-left+1;
+        const bool masked=s.heartbeat && number<=19 && number%3==1;
+        const double gain=fresh*(.012+.14*map[q].coin);
+        const double disclosure=masked?0.:.09*map[q].loud;
+        const double interrupted=1.-(1.-map[q].stop_probability())*(1.-map[q].portal);
+        const double after=pod+(1.-pod)*(gain-disclosure+interrupted*stop(q)+(1.-interrupted)*next);
+        return reach*after+(1.-reach)*stop(p);
+    };
+    std::array<double,5> value{};
+    for(int d=0;d<4;++d)value[d]=walk(walk,s.position,d,depth);
+    value[4]=stop(s.position);
+    const int chosen=int(std::max_element(value.begin(),value.end())-value.begin());
+    if(chosen==incumbent || chosen==4 || pass[s.position][chosen]<.70 ||
+       value[chosen]<value[incumbent]+.045)return {};
+    return tactical_action(view,chosen,value[chosen]-value[incumbent],
+        "后席已留下可听方位，按猎手长程可达的位置比较收步和续走，选择较安全的通路并保留逃生机会。");
+}
+#endif
+
 struct Search {
     const State& s;
     const Map& map;
@@ -1803,6 +1886,9 @@ json decide(const json& v,bool avoid_early_settlement=false){
 nlohmann::json arena_decision(const nlohmann::json& view){return decide(view);}
 std::optional<nlohmann::json> settlement_choice(const nlohmann::json& view,const std::string& action,
                                                 const std::string& reason,double sample_equity,int settlement_step){
+#ifdef KUANSONG_OBSERVED_STOPS
+    if(reason.find("所有相容状态")!=reason.npos)return {};
+#endif
     auto state=read(view);
     if constexpr (mask_portal_exit) {
         if(reason.find("所有相容状态")==reason.npos)
@@ -1825,6 +1911,17 @@ std::optional<nlohmann::json> settlement_choice(const nlohmann::json& view,const
         }
     }
     auto margin=state.settlement_margin();
+#ifdef KUANSONG_OBSERVED_STOPS
+    // A moving pair of stops has continued in live play. Until a match has
+    // revealed that behaviour, keep a supported map-sample estimate, but
+    // never promote an unverified exploration-count estimate to a win.
+    if(state.count==2 && state.self==1 && state.last>=0 &&
+       state.stop_history.first_walked_and_stopped() && sample_equity<0.)margin.reset();
+#endif
+#ifdef KUANSONG_DISCLOSED_HANDOVER
+    if(!margin && reason.find("所有相容状态")==reason.npos)
+        if(auto choice=disclosed_handover(state,view,action))return choice;
+#endif
 #ifdef KUANSONG_FUTURE_STOPS
     if(!margin && (action=="停止" || action.size()==3) && reason.find("所有相容状态")==reason.npos &&
        reason.find("点杀")==reason.npos && state.self>=0 && state.self<state.count-1) {
