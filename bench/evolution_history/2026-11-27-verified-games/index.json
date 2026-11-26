@@ -581,9 +581,9 @@
     "incumbent": "kuansong_2026_11_25_v60",
     "size": 3,
     "head_finish_order": {
-      "behind": 171,
-      "ahead": 164,
-      "tied": 1
+      "behind": 315,
+      "ahead": 355,
+      "tied": 2
     },
     "matched_opponents": [
       {
@@ -622,6 +622,21 @@
     ],
     "report": {
       "seeds": 224,
+      "games": 1344,
+      "mean_gain": 39.154761904761905,
+      "by_matchup": {
+        "head_to_head": 137.8452380952381,
+        "same_opponents": -59.535714285714285
+      },
+      "lower_995": -73.42633928571429,
+      "changed_seeds": 209,
+      "pass_gate": false
+    },
+    "report_sha256": "82271cfdeeb2fe018b25888cb2feb519233f164a24367587560a3e279551eabb",
+    "journal": "league16-trio-v57.jsonl.gz",
+    "journal_sha256": "56fc5e3cdc1515df191132d5050a7d9d1494756d6193570f332b1634d910d928",
+    "original_orientation": {
+      "seeds": 224,
       "games": 1008,
       "mean_gain": -61.947916666666664,
       "by_matchup": {
@@ -632,9 +647,636 @@
       "changed_seeds": 212,
       "pass_gate": false
     },
-    "report_sha256": "5d65ccd6581923ec76947467188b7f57d6f01dbce37a0ce32f81cac8cabb578b",
-    "journal": "league16-trio-v57.jsonl.gz",
-    "journal_sha256": "017728da05d4f8b39b214852fd92a52c172203aab936cef7a1d4c6d7e9deb117",
+    "seat_order": "swap_candidate_incumbent"
+  },
+  "ablation-v83-v82": {
+    "candidate": "kuansong_2026_11_27_v83",
+    "incumbent": "kuansong_2026_11_27_v82",
+    "size": 2,
+    "head_finish_order": {
+      "ahead": 80,
+      "behind": 80
+    },
+    "matched_opponents": [
+      {
+        "opponents": [
+          "kuansong_11_23"
+        ],
+        "maps": 20,
+        "mean_gain": 0,
+        "improved_maps": 0,
+        "worse_maps": 0,
+        "other_lineups_mean": 16.666666666666668
+      },
+      {
+        "opponents": [
+          "kuansong_2026_11_25_v53"
+        ],
+        "maps": 20,
+        "mean_gain": 0,
+        "improved_maps": 0,
+        "worse_maps": 0,
+        "other_lineups_mean": 16.666666666666668
+      },
+      {
+        "opponents": [
+          "kuansong_2026_11_25_v54"
+        ],
+        "maps": 20,
+        "mean_gain": 50,
+        "improved_maps": 1,
+        "worse_maps": 0,
+        "other_lineups_mean": 0
+      },
+      {
+        "opponents": [
+          "kuansong_field_sparring"
+        ],
+        "maps": 20,
+        "mean_gain": 0,
+        "improved_maps": 0,
+        "worse_maps": 0,
+        "other_lineups_mean": 16.666666666666668
+      }
+    ],
+    "report": {
+      "seeds": 160,
+      "games": 480,
+      "mean_gain": 6.25,
+      "by_matchup": {
+        "head_to_head": 0,
+        "same_opponents": 12.5
+      },
+      "lower_995": 0.0,
+      "changed_seeds": 1,
+      "pass_gate": false
+    },
+    "report_sha256": "668d1ef3a823f8fad083d9e42ddaa1e8bfc0b53e491014ddb0333e9c25689d1c",
+    "journal": "ablation-v83-v82.jsonl.gz",
+    "journal_sha256": "a80b0e5046be2b54a0b68d302780a5becd769b59edf4c1b47dba25b5f9e288fc"
+  },
+  "official-v82": {
+    "candidate": "kuansong_2026_11_27_v82",
+    "incumbent": "kuansong_2026_11_25_v59",
+    "size": 2,
+    "head_finish_order": {
+      "ahead": 235,
+      "behind": 212,
+      "tied": 1
+    },
+    "matched_opponents": [
+      {
+        "opponents": [
+          "kuansong_11_23"
+        ],
+        "maps": 56,
+        "mean_gain": -196.42857142857142,
+        "improved_maps": 8,
+        "worse_maps": 21,
+        "other_lineups_mean": 56.54761904761905
+      },
+      {
+        "opponents": [
+          "kuansong_2026_11_25_v53"
+        ],
+        "maps": 56,
+        "mean_gain": 133.92857142857142,
+        "improved_maps": 20,
+        "worse_maps": 13,
+        "other_lineups_mean": -53.57142857142857
+      },
+      {
+        "opponents": [
+          "kuansong_2026_11_25_v54"
+        ],
+        "maps": 56,
+        "mean_gain": 89.28571428571429,
+        "improved_maps": 15,
+        "worse_maps": 9,
+        "other_lineups_mean": -38.69047619047619
+      },
+      {
+        "opponents": [
+          "kuansong_field_sparring"
+        ],
+        "maps": 56,
+        "mean_gain": -53.57142857142857,
+        "improved_maps": 4,
+        "worse_maps": 6,
+        "other_lineups_mean": 8.928571428571429
+      }
+    ],
+    "report": {
+      "seeds": 448,
+      "games": 1344,
+      "mean_gain": 47.99107142857143,
+      "by_matchup": {
+        "head_to_head": 102.67857142857143,
+        "same_opponents": -6.696428571428571
+      },
+      "lower_995": -82.58928571428571,
+      "changed_seeds": 199,
+      "pass_gate": false
+    },
+    "report_sha256": "e23c7b188ac5dc88c9cbe92a3e5e4d93ac69af83637728d2ba55080546d6c45a",
+    "journal": "official-v82.jsonl.gz",
+    "journal_sha256": "27f6d4320d7cd25ab260468f539d0c5e79a67b32c56804c799386de63aeb8cbd"
+  },
+  "round-22-duel": {
+    "candidate": "kuansong_2026_11_27_v76",
+    "incumbent": "kuansong_2026_11_25_v59",
+    "size": 2,
+    "head_finish_order": {
+      "ahead": 156,
+      "behind": 163,
+      "tied": 1
+    },
+    "matched_opponents": [
+      {
+        "opponents": [
+          "kuansong_11_23"
+        ],
+        "maps": 40,
+        "mean_gain": 87.5,
+        "improved_maps": 10,
+        "worse_maps": 6,
+        "other_lineups_mean": -66.66666666666667
+      },
+      {
+        "opponents": [
+          "kuansong_2026_11_25_v53"
+        ],
+        "maps": 40,
+        "mean_gain": 25,
+        "improved_maps": 10,
+        "worse_maps": 7,
+        "other_lineups_mean": -45.833333333333336
+      },
+      {
+        "opponents": [
+          "kuansong_2026_11_25_v54"
+        ],
+        "maps": 40,
+        "mean_gain": -250,
+        "improved_maps": 5,
+        "worse_maps": 14,
+        "other_lineups_mean": 45.833333333333336
+      },
+      {
+        "opponents": [
+          "kuansong_field_sparring"
+        ],
+        "maps": 40,
+        "mean_gain": 25,
+        "improved_maps": 3,
+        "worse_maps": 2,
+        "other_lineups_mean": -45.833333333333336
+      }
+    ],
+    "report": {
+      "seeds": 320,
+      "games": 960,
+      "mean_gain": -35.9375,
+      "by_matchup": {
+        "head_to_head": -43.75,
+        "same_opponents": -28.125
+      },
+      "lower_995": -170.3125,
+      "changed_seeds": 112,
+      "pass_gate": false
+    },
+    "report_sha256": "bf2ec89853f64ddaeee107c8784da08013b0c01d8a057287723953a51e1c05a9",
+    "journal": "round-22-duel.jsonl.gz",
+    "journal_sha256": "c0de1b23da82d3fb19a6eb7307cb9bdd767783855f4cd39ef627ba09fc0fc7cf"
+  },
+  "five-v78": {
+    "candidate": "kuansong_2026_11_27_v78",
+    "incumbent": "kuansong_2026_11_24_v44",
+    "size": 5,
+    "head_finish_order": {
+      "behind": 178,
+      "ahead": 181,
+      "tied": 1
+    },
+    "matched_opponents": [
+      {
+        "opponents": [
+          "greedy_walk",
+          "kuansong_2026_11_25_v53",
+          "kuansong_2026_11_25_v60",
+          "kuansong_2026_11_25_v57"
+        ],
+        "maps": 18,
+        "mean_gain": 26.788888888888888,
+        "improved_maps": 9,
+        "worse_maps": 9,
+        "other_lineups_mean": 48.022222222222226
+      },
+      {
+        "opponents": [
+          "kuansong_2026_11_25_v53",
+          "kuansong_2026_11_25_v60",
+          "kuansong_2026_11_25_v57",
+          "greedy_walk"
+        ],
+        "maps": 18,
+        "mean_gain": 68.0,
+        "improved_maps": 9,
+        "worse_maps": 7,
+        "other_lineups_mean": 34.285185185185185
+      },
+      {
+        "opponents": [
+          "kuansong_2026_11_25_v57",
+          "greedy_walk",
+          "kuansong_2026_11_25_v53",
+          "kuansong_2026_11_25_v60"
+        ],
+        "maps": 18,
+        "mean_gain": 42.888888888888886,
+        "improved_maps": 9,
+        "worse_maps": 6,
+        "other_lineups_mean": 42.65555555555556
+      },
+      {
+        "opponents": [
+          "kuansong_2026_11_25_v60",
+          "kuansong_2026_11_25_v57",
+          "greedy_walk",
+          "kuansong_2026_11_25_v53"
+        ],
+        "maps": 18,
+        "mean_gain": 33.17777777777778,
+        "improved_maps": 5,
+        "worse_maps": 10,
+        "other_lineups_mean": 45.89259259259259
+      }
+    ],
+    "report": {
+      "seeds": 144,
+      "games": 1080,
+      "mean_gain": 17.609722222222217,
+      "by_matchup": {
+        "head_to_head": -7.494444444444453,
+        "same_opponents": 42.71388888888889
+      },
+      "lower_995": -120.28472222222224,
+      "changed_seeds": 136,
+      "pass_gate": false
+    },
+    "report_sha256": "1e4087bde341ec5ed5f1d8191de6ba0e9a56f69abd884f22a853db252ac605c9",
+    "journal": "five-v78.jsonl.gz",
+    "journal_sha256": "3f0d2b4c830008e3a9ae144ac37a76ae88ea016ce1dbf481165da0bc954641ea",
     "seat_order": "cyclic"
+  },
+  "league18-duel-v65": {
+    "candidate": "kuansong_2026_11_27_v65",
+    "incumbent": "kuansong_2026_11_25_v59",
+    "size": 2,
+    "head_finish_order": {
+      "behind": 132,
+      "ahead": 123,
+      "tied": 1
+    },
+    "matched_opponents": [
+      {
+        "opponents": [
+          "kuansong_11_23"
+        ],
+        "maps": 32,
+        "mean_gain": 0,
+        "improved_maps": 7,
+        "worse_maps": 7,
+        "other_lineups_mean": 52.083333333333336
+      },
+      {
+        "opponents": [
+          "kuansong_2026_11_25_v53"
+        ],
+        "maps": 32,
+        "mean_gain": 93.75,
+        "improved_maps": 10,
+        "worse_maps": 6,
+        "other_lineups_mean": 20.833333333333332
+      },
+      {
+        "opponents": [
+          "kuansong_2026_11_25_v54"
+        ],
+        "maps": 32,
+        "mean_gain": -31.25,
+        "improved_maps": 5,
+        "worse_maps": 7,
+        "other_lineups_mean": 62.5
+      },
+      {
+        "opponents": [
+          "kuansong_field_earlier_sparring"
+        ],
+        "maps": 32,
+        "mean_gain": 93.75,
+        "improved_maps": 3,
+        "worse_maps": 0,
+        "other_lineups_mean": 20.833333333333332
+      }
+    ],
+    "report": {
+      "seeds": 256,
+      "games": 768,
+      "mean_gain": -15.625,
+      "by_matchup": {
+        "head_to_head": -70.3125,
+        "same_opponents": 39.0625
+      },
+      "lower_995": -187.5,
+      "changed_seeds": 105,
+      "pass_gate": false
+    },
+    "report_sha256": "9d0ab94790ceac40a9d527acfa12c5cd63b0964ce7d7829337d4697b979fe259",
+    "journal": "league18-duel-v65.jsonl.gz",
+    "journal_sha256": "87df74e18abf46df05a7167e904cf01b5b57a8b1c30a1aa93ca1f19ecbb041e8"
+  },
+  "official-v79": {
+    "candidate": "kuansong_2026_11_27_v79",
+    "incumbent": "kuansong_2026_11_25_v59",
+    "size": 2,
+    "head_finish_order": {
+      "ahead": 216,
+      "behind": 232
+    },
+    "matched_opponents": [
+      {
+        "opponents": [
+          "kuansong_11_23"
+        ],
+        "maps": 56,
+        "mean_gain": -232.14285714285714,
+        "improved_maps": 11,
+        "worse_maps": 21,
+        "other_lineups_mean": 35.714285714285715
+      },
+      {
+        "opponents": [
+          "kuansong_2026_11_25_v53"
+        ],
+        "maps": 56,
+        "mean_gain": 8.928571428571429,
+        "improved_maps": 12,
+        "worse_maps": 11,
+        "other_lineups_mean": -44.642857142857146
+      },
+      {
+        "opponents": [
+          "kuansong_2026_11_25_v54"
+        ],
+        "maps": 56,
+        "mean_gain": 133.92857142857142,
+        "improved_maps": 15,
+        "worse_maps": 10,
+        "other_lineups_mean": -86.30952380952381
+      },
+      {
+        "opponents": [
+          "kuansong_field_sparring"
+        ],
+        "maps": 56,
+        "mean_gain": -35.714285714285715,
+        "improved_maps": 6,
+        "worse_maps": 8,
+        "other_lineups_mean": -29.761904761904763
+      }
+    ],
+    "report": {
+      "seeds": 448,
+      "games": 1344,
+      "mean_gain": -51.339285714285715,
+      "by_matchup": {
+        "head_to_head": -71.42857142857143,
+        "same_opponents": -31.25
+      },
+      "lower_995": -172.99107142857142,
+      "changed_seeds": 178,
+      "pass_gate": false
+    },
+    "report_sha256": "b4c59fb9f6ece40bc5be833f4871005fdcb1e7d859ca92f15d67a465d4c7d432",
+    "journal": "official-v79.jsonl.gz",
+    "journal_sha256": "29a6bab35f4a5a534754b61e0b0e749b098cc7975515b321ecb60f6bf702884d"
+  },
+  "round-18-four": {
+    "candidate": "kuansong_2026_11_27_v68",
+    "incumbent": "kuansong_2026_11_24_v44",
+    "size": 4,
+    "head_finish_order": {
+      "ahead": 257,
+      "behind": 255
+    },
+    "matched_opponents": [
+      {
+        "opponents": [
+          "greedy_walk",
+          "kuansong_2026_11_25_v53",
+          "kuansong_2026_11_25_v60"
+        ],
+        "maps": 21,
+        "mean_gain": 155.95238095238096,
+        "improved_maps": 13,
+        "worse_maps": 6,
+        "other_lineups_mean": 17.238372093023255
+      },
+      {
+        "opponents": [
+          "kuansong_2026_11_25_v53",
+          "kuansong_2026_11_25_v60",
+          "greedy_walk"
+        ],
+        "maps": 22,
+        "mean_gain": -63.82954545454545,
+        "improved_maps": 8,
+        "worse_maps": 12,
+        "other_lineups_mean": 129.0595238095238
+      },
+      {
+        "opponents": [
+          "kuansong_2026_11_25_v60",
+          "greedy_walk",
+          "kuansong_2026_11_25_v53"
+        ],
+        "maps": 21,
+        "mean_gain": 102.16666666666667,
+        "improved_maps": 9,
+        "worse_maps": 6,
+        "other_lineups_mean": 43.50581395348837
+      }
+    ],
+    "report": {
+      "seeds": 128,
+      "games": 1024,
+      "mean_gain": 34.787109375,
+      "by_matchup": {
+        "head_to_head": 6.8203125,
+        "same_opponents": 62.75390625
+      },
+      "lower_995": -62.1640625,
+      "changed_seeds": 115,
+      "pass_gate": false
+    },
+    "report_sha256": "75a8de4cb30f51e61425a3f56c241822aae1e2a44c22940298b909f3cffa556e",
+    "journal": "round-18-four.jsonl.gz",
+    "journal_sha256": "ba0ac4ce06d63c59a5246ff1372ce4683c9e705bfab65ba81c905efd32e7ce37",
+    "original_orientation": {
+      "seeds": 128,
+      "games": 768,
+      "mean_gain": 65.13671875,
+      "by_matchup": {
+        "head_to_head": 67.51953125,
+        "same_opponents": 62.75390625
+      },
+      "lower_995": -96.431640625,
+      "changed_seeds": 117,
+      "pass_gate": false
+    },
+    "seat_order": "swap_candidate_incumbent"
+  },
+  "field-rule-v79": {
+    "candidate": "kuansong_2026_11_27_v79",
+    "incumbent": "kuansong_2026_11_25_v59",
+    "size": 2,
+    "head_finish_order": {
+      "ahead": 219,
+      "behind": 229
+    },
+    "matched_opponents": [
+      {
+        "opponents": [
+          "kuansong_11_23"
+        ],
+        "maps": 56,
+        "mean_gain": 107.14285714285714,
+        "improved_maps": 18,
+        "worse_maps": 12,
+        "other_lineups_mean": 29.761904761904763
+      },
+      {
+        "opponents": [
+          "kuansong_2026_11_25_v53"
+        ],
+        "maps": 56,
+        "mean_gain": -35.714285714285715,
+        "improved_maps": 12,
+        "worse_maps": 14,
+        "other_lineups_mean": 77.38095238095238
+      },
+      {
+        "opponents": [
+          "kuansong_2026_11_25_v54"
+        ],
+        "maps": 56,
+        "mean_gain": 178.57142857142858,
+        "improved_maps": 20,
+        "worse_maps": 9,
+        "other_lineups_mean": 5.9523809523809526
+      },
+      {
+        "opponents": [
+          "kuansong_field_sparring"
+        ],
+        "maps": 56,
+        "mean_gain": -53.57142857142857,
+        "improved_maps": 4,
+        "worse_maps": 7,
+        "other_lineups_mean": 83.33333333333333
+      }
+    ],
+    "report": {
+      "seeds": 448,
+      "games": 1344,
+      "mean_gain": 2.232142857142857,
+      "by_matchup": {
+        "head_to_head": -44.642857142857146,
+        "same_opponents": 49.107142857142854
+      },
+      "lower_995": -122.76785714285714,
+      "changed_seeds": 191,
+      "pass_gate": false
+    },
+    "report_sha256": "4bb9bdeee1eacbe872d18b9dd4d4bb32f76eb2fe37c21708f3b33bec57e4a2dd",
+    "journal": "field-rule-v79.jsonl.gz",
+    "journal_sha256": "001eb064314d3c78ccd710582a1a818a73a71e577697359e80c5bbe74f1895af"
+  },
+  "field-rule-v83": {
+    "candidate": "kuansong_2026_11_27_v83",
+    "incumbent": "kuansong_2026_11_25_v59",
+    "size": 2,
+    "head_finish_order": {
+      "ahead": 208,
+      "behind": 176
+    },
+    "matched_opponents": [
+      {
+        "opponents": [
+          "kuansong_11_23"
+        ],
+        "maps": 38,
+        "mean_gain": 157.89473684210526,
+        "improved_maps": 14,
+        "worse_maps": 9,
+        "other_lineups_mean": 19.48051948051948
+      },
+      {
+        "opponents": [
+          "kuansong_2026_11_25_v53"
+        ],
+        "maps": 38,
+        "mean_gain": -26.31578947368421,
+        "improved_maps": 9,
+        "worse_maps": 9,
+        "other_lineups_mean": 64.93506493506493
+      },
+      {
+        "opponents": [
+          "kuansong_2026_11_25_v54"
+        ],
+        "maps": 38,
+        "mean_gain": 78.94736842105263,
+        "improved_maps": 11,
+        "worse_maps": 10,
+        "other_lineups_mean": 38.96103896103896
+      },
+      {
+        "opponents": [
+          "kuansong_field_earlier_sparring"
+        ],
+        "maps": 39,
+        "mean_gain": -25.641025641025642,
+        "improved_maps": 3,
+        "worse_maps": 4,
+        "other_lineups_mean": 65.359477124183
+      },
+      {
+        "opponents": [
+          "kuansong_field_sparring"
+        ],
+        "maps": 39,
+        "mean_gain": 51.282051282051285,
+        "improved_maps": 5,
+        "worse_maps": 3,
+        "other_lineups_mean": 45.751633986928105
+      }
+    ],
+    "report": {
+      "seeds": 384,
+      "games": 1152,
+      "mean_gain": 106.77083333333333,
+      "by_matchup": {
+        "head_to_head": 166.66666666666666,
+        "same_opponents": 46.875
+      },
+      "lower_995": -44.270833333333336,
+      "changed_seeds": 169,
+      "pass_gate": false
+    },
+    "report_sha256": "f71704c45da5157e448f38d3077f5d9e9b7139a3de2978f5737616fd37f11716",
+    "journal": "field-rule-v83.jsonl.gz",
+    "journal_sha256": "10be56091c55878e63eeccb41cabf4d54295bd45e348ae7971eda0350439917a"
   }
 }

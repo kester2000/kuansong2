@@ -1,0 +1,1973 @@
+{
+  "multiplayer_object_sha256": "eb98d58e71c547d5fb8d941fc2ac8be1d2bcfbfbd40e7ac95d46a260c456025b",
+  "tables": {
+    "3": {
+      "games": 72,
+      "maps": 12,
+      "direct": [
+        {
+          "seed": 88800300,
+          "original_mean": -2580,
+          "paired_mean": 0
+        },
+        {
+          "seed": 88800302,
+          "original_mean": -2046.3333333333333,
+          "paired_mean": 0
+        },
+        {
+          "seed": 88800304,
+          "original_mean": 89.33333333333333,
+          "paired_mean": 0
+        },
+        {
+          "seed": 88800306,
+          "original_mean": 2420.3333333333335,
+          "paired_mean": 0
+        },
+        {
+          "seed": 88800308,
+          "original_mean": -1223,
+          "paired_mean": 0
+        },
+        {
+          "seed": 88800310,
+          "original_mean": 2494.3333333333335,
+          "paired_mean": 0
+        }
+      ],
+      "all_paired_gain": 0,
+      "rounds": [
+        {
+          "seed": 88800300,
+          "direct": true,
+          "gain": 0,
+          "games": [
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v59",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": -84,
+                "2": 265,
+                "3": -86
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_27_v72",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": -84,
+                "2": 265,
+                "3": -86
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "greedy_walk",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": 293,
+                "2": 30,
+                "3": -68
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "greedy_walk",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": 293,
+                "2": 30,
+                "3": -68
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": 16,
+                "2": -82,
+                "3": 138
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": 16,
+                "2": -82,
+                "3": 138
+              }
+            }
+          ]
+        },
+        {
+          "seed": 88800301,
+          "direct": false,
+          "gain": 0,
+          "games": [
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "greedy_walk",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": 20,
+                "2": 52,
+                "3": 0
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "greedy_walk",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": 20,
+                "2": 52,
+                "3": 0
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "stop_baseline",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": 5,
+                "2": 0,
+                "3": 14
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "stop_baseline",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": 5,
+                "2": 0,
+                "3": 14
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "kuansong_2026_11_27_v72",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": 0,
+                "2": 303,
+                "3": -92
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "kuansong_2026_11_25_v59",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": 0,
+                "2": 303,
+                "3": -92
+              }
+            }
+          ]
+        },
+        {
+          "seed": 88800302,
+          "direct": true,
+          "gain": 0,
+          "games": [
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v59",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": 28,
+                "2": 42,
+                "3": 0
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_27_v72",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": 28,
+                "2": 42,
+                "3": 0
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "stop_baseline",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": 162,
+                "2": 0,
+                "3": -33
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "stop_baseline",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": 162,
+                "2": 0,
+                "3": -33
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": 0,
+                "2": -83,
+                "3": 134
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": 0,
+                "2": -83,
+                "3": 134
+              }
+            }
+          ]
+        },
+        {
+          "seed": 88800303,
+          "direct": false,
+          "gain": 0,
+          "games": [
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "stop_baseline",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": 92,
+                "2": 0,
+                "3": 31
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "stop_baseline",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": 92,
+                "2": 0,
+                "3": 31
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "greedy_walk",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": 0,
+                "2": 18,
+                "3": 164
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "greedy_walk",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": 0,
+                "2": 18,
+                "3": 164
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "kuansong_2026_11_27_v72",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": 6,
+                "2": 8,
+                "3": 0
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "kuansong_2026_11_25_v59",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": 6,
+                "2": 8,
+                "3": 0
+              }
+            }
+          ]
+        },
+        {
+          "seed": 88800304,
+          "direct": true,
+          "gain": 0,
+          "games": [
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v59",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": 51,
+                "2": 183,
+                "3": -90
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_27_v72",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": 51,
+                "2": 183,
+                "3": -90
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "greedy_walk",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": 64,
+                "2": 17,
+                "3": 55
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "greedy_walk",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": 64,
+                "2": 17,
+                "3": 55
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": -82,
+                "2": 354,
+                "3": -56
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": -82,
+                "2": 354,
+                "3": -56
+              }
+            }
+          ]
+        },
+        {
+          "seed": 88800305,
+          "direct": false,
+          "gain": 0,
+          "games": [
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "greedy_walk",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": 50,
+                "2": 8,
+                "3": 0
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "greedy_walk",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": 50,
+                "2": 8,
+                "3": 0
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "stop_baseline",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": -84,
+                "2": 0,
+                "3": 241
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "stop_baseline",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": -84,
+                "2": 0,
+                "3": 241
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "kuansong_2026_11_27_v72",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": 0,
+                "2": 8,
+                "3": 6
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "kuansong_2026_11_25_v59",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": 0,
+                "2": 8,
+                "3": 6
+              }
+            }
+          ]
+        },
+        {
+          "seed": 88800306,
+          "direct": true,
+          "gain": 0,
+          "games": [
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v59",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": 190,
+                "2": -70,
+                "3": 0
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_27_v72",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": 190,
+                "2": -70,
+                "3": 0
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "stop_baseline",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": -64,
+                "2": 0,
+                "3": 246
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "stop_baseline",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": -64,
+                "2": 0,
+                "3": 246
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": -100,
+                "2": 288,
+                "3": -68
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": -100,
+                "2": 288,
+                "3": -68
+              }
+            }
+          ]
+        },
+        {
+          "seed": 88800307,
+          "direct": false,
+          "gain": 0,
+          "games": [
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "stop_baseline",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": 51,
+                "2": 0,
+                "3": 42
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "stop_baseline",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": 51,
+                "2": 0,
+                "3": 42
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "greedy_walk",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": -100,
+                "2": -92,
+                "3": 265
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "greedy_walk",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": -100,
+                "2": -92,
+                "3": 265
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "kuansong_2026_11_27_v72",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": 127,
+                "2": -46,
+                "3": 0
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "kuansong_2026_11_25_v59",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": 127,
+                "2": -46,
+                "3": 0
+              }
+            }
+          ]
+        },
+        {
+          "seed": 88800308,
+          "direct": true,
+          "gain": 0,
+          "games": [
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v59",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": 179,
+                "2": 174,
+                "3": -94
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_27_v72",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": 179,
+                "2": 174,
+                "3": -94
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "greedy_walk",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": 254,
+                "2": -90,
+                "3": 25
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "greedy_walk",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": 254,
+                "2": -90,
+                "3": 25
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": 18,
+                "2": 60,
+                "3": 179
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": 18,
+                "2": 60,
+                "3": 179
+              }
+            }
+          ]
+        },
+        {
+          "seed": 88800309,
+          "direct": false,
+          "gain": 0,
+          "games": [
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "greedy_walk",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": 327,
+                "2": -94,
+                "3": 0
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "greedy_walk",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": 327,
+                "2": -94,
+                "3": 0
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "stop_baseline",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": 16,
+                "2": 0,
+                "3": 206
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "stop_baseline",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": 16,
+                "2": 0,
+                "3": 206
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "kuansong_2026_11_27_v72",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": 0,
+                "2": 46,
+                "3": 8
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "kuansong_2026_11_25_v59",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": 0,
+                "2": 46,
+                "3": 8
+              }
+            }
+          ]
+        },
+        {
+          "seed": 88800310,
+          "direct": true,
+          "gain": 0,
+          "games": [
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v59",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": 299,
+                "2": -77,
+                "3": 0
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_27_v72",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": 299,
+                "2": -77,
+                "3": 0
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "stop_baseline",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": -71,
+                "2": 0,
+                "3": 292
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "stop_baseline",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": -71,
+                "2": 0,
+                "3": 292
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": 0,
+                "2": 336,
+                "3": -78
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": 0,
+                "2": 336,
+                "3": -78
+              }
+            }
+          ]
+        },
+        {
+          "seed": 88800311,
+          "direct": false,
+          "gain": 0,
+          "games": [
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "stop_baseline",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": 255,
+                "2": 0,
+                "3": -86
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "stop_baseline",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": 255,
+                "2": 0,
+                "3": -86
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "greedy_walk",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": 0,
+                "2": 4,
+                "3": 26
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "greedy_walk",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": 0,
+                "2": 4,
+                "3": 26
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "kuansong_2026_11_27_v72",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": -86,
+                "2": 216,
+                "3": 0
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "kuansong_2026_11_25_v59",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": -86,
+                "2": 216,
+                "3": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "4": {
+      "games": 64,
+      "maps": 8,
+      "direct": [
+        {
+          "seed": 88800400,
+          "original_mean": 315.75,
+          "paired_mean": 0
+        },
+        {
+          "seed": 88800402,
+          "original_mean": 719.5,
+          "paired_mean": 0
+        },
+        {
+          "seed": 88800404,
+          "original_mean": -1173.75,
+          "paired_mean": 0
+        },
+        {
+          "seed": 88800406,
+          "original_mean": 423.75,
+          "paired_mean": 0
+        }
+      ],
+      "all_paired_gain": 0,
+      "rounds": [
+        {
+          "seed": 88800400,
+          "direct": true,
+          "gain": 0,
+          "games": [
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v59",
+                "greedy_walk",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": 180,
+                "2": 63,
+                "3": 61,
+                "4": 0
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_27_v72",
+                "greedy_walk",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": 180,
+                "2": 63,
+                "3": 61,
+                "4": 0
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "greedy_walk",
+                "stop_baseline",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": -79,
+                "2": 129,
+                "3": 0,
+                "4": 29
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "greedy_walk",
+                "stop_baseline",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": -79,
+                "2": 129,
+                "3": 0,
+                "4": 29
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "stop_baseline",
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": -93,
+                "2": 0,
+                "3": -55,
+                "4": 306
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "stop_baseline",
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": -93,
+                "2": 0,
+                "3": -55,
+                "4": 306
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v59",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": -100,
+                "2": 150,
+                "3": 160,
+                "4": 10
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_27_v72",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": -100,
+                "2": 150,
+                "3": 160,
+                "4": 10
+              }
+            }
+          ]
+        },
+        {
+          "seed": 88800401,
+          "direct": false,
+          "gain": 0,
+          "games": [
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "greedy_walk",
+                "stop_baseline",
+                "kuansong_2026_11_25_v53"
+              ],
+              "raw": {
+                "1": 181,
+                "2": -91,
+                "3": 0,
+                "4": 23
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "greedy_walk",
+                "stop_baseline",
+                "kuansong_2026_11_25_v53"
+              ],
+              "raw": {
+                "1": 181,
+                "2": -91,
+                "3": 0,
+                "4": 23
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "stop_baseline",
+                "kuansong_2026_11_25_v53",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": -84,
+                "2": 0,
+                "3": 279,
+                "4": -63
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "stop_baseline",
+                "kuansong_2026_11_25_v53",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": -84,
+                "2": 0,
+                "3": 279,
+                "4": -63
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "kuansong_2026_11_25_v53",
+                "kuansong_2026_11_27_v72",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": 0,
+                "2": 288,
+                "3": -60,
+                "4": 16
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "kuansong_2026_11_25_v53",
+                "kuansong_2026_11_25_v59",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": 0,
+                "2": 288,
+                "3": -60,
+                "4": 16
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v53",
+                "kuansong_2026_11_27_v72",
+                "greedy_walk",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": -47,
+                "2": 355,
+                "3": -85,
+                "4": -100
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v53",
+                "kuansong_2026_11_25_v59",
+                "greedy_walk",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": -47,
+                "2": 355,
+                "3": -85,
+                "4": -100
+              }
+            }
+          ]
+        },
+        {
+          "seed": 88800402,
+          "direct": true,
+          "gain": 0,
+          "games": [
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v59",
+                "stop_baseline",
+                "kuansong_2026_11_25_v53"
+              ],
+              "raw": {
+                "1": 172,
+                "2": 234,
+                "3": -100,
+                "4": 206
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_27_v72",
+                "stop_baseline",
+                "kuansong_2026_11_25_v53"
+              ],
+              "raw": {
+                "1": 172,
+                "2": 234,
+                "3": -100,
+                "4": 206
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "stop_baseline",
+                "kuansong_2026_11_25_v53",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": -69,
+                "2": 0,
+                "3": 293,
+                "4": -77
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "stop_baseline",
+                "kuansong_2026_11_25_v53",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": -69,
+                "2": 0,
+                "3": 293,
+                "4": -77
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "kuansong_2026_11_25_v53",
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": 0,
+                "2": 203,
+                "3": 39,
+                "4": -73
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "kuansong_2026_11_25_v53",
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": 0,
+                "2": 203,
+                "3": 39,
+                "4": -73
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v53",
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v59",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": 227,
+                "2": 180,
+                "3": -69,
+                "4": 0
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v53",
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_27_v72",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": 227,
+                "2": 180,
+                "3": -69,
+                "4": 0
+              }
+            }
+          ]
+        },
+        {
+          "seed": 88800403,
+          "direct": false,
+          "gain": 0,
+          "games": [
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "stop_baseline",
+                "kuansong_2026_11_25_v53",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": 174,
+                "2": 0,
+                "3": -74,
+                "4": 109
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "stop_baseline",
+                "kuansong_2026_11_25_v53",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": 174,
+                "2": 0,
+                "3": -74,
+                "4": 109
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "kuansong_2026_11_25_v53",
+                "greedy_walk",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": 0,
+                "2": 142,
+                "3": 33,
+                "4": 166
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "kuansong_2026_11_25_v53",
+                "greedy_walk",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": 0,
+                "2": 142,
+                "3": 33,
+                "4": 166
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v53",
+                "greedy_walk",
+                "kuansong_2026_11_27_v72",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": 355,
+                "2": -98,
+                "3": 29,
+                "4": 0
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v53",
+                "greedy_walk",
+                "kuansong_2026_11_25_v59",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": 355,
+                "2": -98,
+                "3": 29,
+                "4": 0
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "kuansong_2026_11_27_v72",
+                "stop_baseline",
+                "kuansong_2026_11_25_v53"
+              ],
+              "raw": {
+                "1": -85,
+                "2": 298,
+                "3": -100,
+                "4": 166
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "kuansong_2026_11_25_v59",
+                "stop_baseline",
+                "kuansong_2026_11_25_v53"
+              ],
+              "raw": {
+                "1": -85,
+                "2": 298,
+                "3": -100,
+                "4": 166
+              }
+            }
+          ]
+        },
+        {
+          "seed": 88800404,
+          "direct": true,
+          "gain": 0,
+          "games": [
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_25_v53",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": 160,
+                "2": 259,
+                "3": -53,
+                "4": -87
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v53",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": 160,
+                "2": 259,
+                "3": -53,
+                "4": -87
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_25_v53",
+                "greedy_walk",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": 283,
+                "2": -79,
+                "3": -96,
+                "4": 33
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v53",
+                "greedy_walk",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": 283,
+                "2": -79,
+                "3": -96,
+                "4": 33
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v53",
+                "greedy_walk",
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": 251,
+                "2": -92,
+                "3": 51,
+                "4": -14
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v53",
+                "greedy_walk",
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": 251,
+                "2": -92,
+                "3": 51,
+                "4": -14
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_25_v53"
+              ],
+              "raw": {
+                "1": -89,
+                "2": -65,
+                "3": 351,
+                "4": -71
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v53"
+              ],
+              "raw": {
+                "1": -89,
+                "2": -65,
+                "3": 351,
+                "4": -71
+              }
+            }
+          ]
+        },
+        {
+          "seed": 88800405,
+          "direct": false,
+          "gain": 0,
+          "games": [
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v53",
+                "greedy_walk",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": 59,
+                "2": 163,
+                "3": -84,
+                "4": 0
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_25_v53",
+                "greedy_walk",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": 59,
+                "2": 163,
+                "3": -84,
+                "4": 0
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v53",
+                "greedy_walk",
+                "stop_baseline",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": 194,
+                "2": 14,
+                "3": 0,
+                "4": 35
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v53",
+                "greedy_walk",
+                "stop_baseline",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": 194,
+                "2": 14,
+                "3": 0,
+                "4": 35
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "stop_baseline",
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v53"
+              ],
+              "raw": {
+                "1": 19,
+                "2": -100,
+                "3": 184,
+                "4": 148
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "stop_baseline",
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_25_v53"
+              ],
+              "raw": {
+                "1": 19,
+                "2": -100,
+                "3": 184,
+                "4": 148
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v53",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": 0,
+                "2": 197,
+                "3": 54,
+                "4": 28
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_25_v53",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": 0,
+                "2": 197,
+                "3": 54,
+                "4": 28
+              }
+            }
+          ]
+        },
+        {
+          "seed": 88800406,
+          "direct": true,
+          "gain": 0,
+          "games": [
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v59",
+                "greedy_walk",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": 171,
+                "2": 246,
+                "3": -84,
+                "4": 0
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_27_v72",
+                "greedy_walk",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": 171,
+                "2": 246,
+                "3": -84,
+                "4": 0
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "greedy_walk",
+                "stop_baseline",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": 227,
+                "2": -87,
+                "3": 0,
+                "4": 64
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "greedy_walk",
+                "stop_baseline",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": 227,
+                "2": -87,
+                "3": 0,
+                "4": 64
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "stop_baseline",
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": -93,
+                "2": 0,
+                "3": 236,
+                "4": 164
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "stop_baseline",
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": -93,
+                "2": 0,
+                "3": 236,
+                "4": 164
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "kuansong_2026_11_27_v72",
+                "kuansong_2026_11_25_v59",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": 0,
+                "2": 243,
+                "3": -94,
+                "4": 38
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "kuansong_2026_11_25_v59",
+                "kuansong_2026_11_27_v72",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": 0,
+                "2": 243,
+                "3": -94,
+                "4": 38
+              }
+            }
+          ]
+        },
+        {
+          "seed": 88800407,
+          "direct": false,
+          "gain": 0,
+          "games": [
+            {
+              "order": [
+                "kuansong_2026_11_27_v72",
+                "greedy_walk",
+                "stop_baseline",
+                "kuansong_2026_11_25_v53"
+              ],
+              "raw": {
+                "1": -88,
+                "2": 12,
+                "3": 130,
+                "4": 12
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v59",
+                "greedy_walk",
+                "stop_baseline",
+                "kuansong_2026_11_25_v53"
+              ],
+              "raw": {
+                "1": -88,
+                "2": 12,
+                "3": 130,
+                "4": 12
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "stop_baseline",
+                "kuansong_2026_11_25_v53",
+                "kuansong_2026_11_27_v72"
+              ],
+              "raw": {
+                "1": 42,
+                "2": 0,
+                "3": 279,
+                "4": -86
+              }
+            },
+            {
+              "order": [
+                "greedy_walk",
+                "stop_baseline",
+                "kuansong_2026_11_25_v53",
+                "kuansong_2026_11_25_v59"
+              ],
+              "raw": {
+                "1": 42,
+                "2": 0,
+                "3": 279,
+                "4": -86
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "kuansong_2026_11_25_v53",
+                "kuansong_2026_11_27_v72",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": -100,
+                "2": 324,
+                "3": 174,
+                "4": -86
+              }
+            },
+            {
+              "order": [
+                "stop_baseline",
+                "kuansong_2026_11_25_v53",
+                "kuansong_2026_11_25_v59",
+                "greedy_walk"
+              ],
+              "raw": {
+                "1": -100,
+                "2": 324,
+                "3": 174,
+                "4": -86
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v53",
+                "kuansong_2026_11_27_v72",
+                "greedy_walk",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": 236,
+                "2": 172,
+                "3": 20,
+                "4": 0
+              }
+            },
+            {
+              "order": [
+                "kuansong_2026_11_25_v53",
+                "kuansong_2026_11_25_v59",
+                "greedy_walk",
+                "stop_baseline"
+              ],
+              "raw": {
+                "1": 236,
+                "2": 172,
+                "3": 20,
+                "4": 0
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
