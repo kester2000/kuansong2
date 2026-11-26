@@ -155,7 +155,11 @@ json respond(json input) {
         addSounds(analysis);
         return {{"mapOnly",true},{"analysis",move(analysis)}};
     }
-    json result=frozenDecision(originalInput(input));
+    auto tacticalInput=originalInput(input);
+#ifdef KUANSONG_REFEREE_SCORE
+    tacticalInput["compare_finish"]=input.value("compare_finish",false);
+#endif
+    json result=frozenDecision(tacticalInput);
     auto analysis=explain(record,pool,ensemble,result.at("knowledge"));
     addSounds(analysis);
     analysis["calculation"]=result.at("calculation");

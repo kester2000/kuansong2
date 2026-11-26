@@ -141,10 +141,29 @@ struct Ensemble {
         s.pos[0]=w.startPos[0];s.pos[1]=w.startPos[1];
         Board board(pool,layout,s);
         int doors=0,coins[2]{};bool madeSound[2]{};
+#ifdef KUANSONG_RIVAL_INTENT
+        bool firstRivalStep=true,knowsWalls=rec.fromStart;
+        double logLikelihood=0.;
+#ifdef KUANSONG_RIVAL_BEARING
+        int projectedSound=-1;
+#endif
+#endif
         for(auto& e:rec.events){
             int a=e.actor,p=s.pos[a],d=e.arg;
             if(e.kind==CAPTURE){if(p!=s.pos[a^1])return false;continue;}
-            if(e.kind==ENDTURN){if(e.arg!=2 && p==s.pos[a^1])return false;continue;}
+            if(e.kind==ENDTURN){
+                if(e.arg!=2 && p==s.pos[a^1])return false;
+#ifdef KUANSONG_RIVAL_INTENT
+                if(a==1){
+                    firstRivalStep=true;
+                    knowsWalls=e.arg==0;
+#ifdef KUANSONG_RIVAL_BEARING
+                    projectedSound=-1;
+#endif
+                }
+#endif
+                continue;
+            }
             if(e.kind==BUTTON_TOTAL){if(doors!=e.arg)return false;continue;}
             if(e.kind==ROUND){
                 if((e.arg>=0&&doors!=e.arg)||(e.tone>=0&&coins[0]!=e.tone)||(e.bearing>=0&&coins[1]!=e.bearing))return false;
@@ -157,6 +176,27 @@ struct Ensemble {
                 continue;
             }
             bool emerge=s.phase[a]==1;
+#ifdef KUANSONG_RIVAL_INTENT
+            if(a==1 && firstRivalStep && !s.phase[a]){
+                array<double,4> preference{1.,1.,1.,1.};
+                for(int j=0;j<4;++j){
+                    // Private wall reports describe the edge, including hedges,
+                    // whereas actually traversing it also depends on momentum.
+                    if(knowsWalls && !pool.pass(board.edge[p][j],true))preference[j]=.12;
+#ifdef KUANSONG_RIVAL_BEARING
+                    if(projectedSound>=0){
+                        const int code=directionCode(p,projectedSound);
+                        const int toward=dr[j]*(code/3-1)+dc[j]*(code%3-1);
+                        preference[j]*=toward>0?1.9:toward<0?.72:1.;
+                    }
+#endif
+                }
+                // A mixture leaves room for exploration, bluffs and mistakes.
+                const double probability=.45+.55*4*preference[d]/accumulate(preference.begin(),preference.end(),0.);
+                logLikelihood+=log(probability);
+            }
+            if(a==1)firstRivalStep=false;
+#endif
             if(s.phase[a]){
                 if(e.tone<0)return false;
                 if(--s.phase[a]){if(e.tone!=QUIET&&e.tone!=MASKED)return false;continue;}
@@ -175,6 +215,16 @@ struct Ensemble {
             if(rec.fromStart && ((e.flags&2)&&!madeSound[a]))return false;
             madeSound[a]|=emitted;
             s.pos[a]=p;
+#ifdef KUANSONG_RIVAL_BEARING
+            if(a==0){
+                if(emerge)projectedSound=-1;
+                else if(projectedSound>=0)projectedSound=step(projectedSound,d);
+                if(e.flags&2){
+                    const int listener=s.pos[1],code=directionCode(listener,p);
+                    projectedSound=coord(listener/9+2*(code/3-1),listener%9+2*(code%3-1));
+                }
+            }
+#endif
             if(e.bearing>=0 && directionCode(s.pos[0],p)!=e.bearing)return false;
             if(g==3&&!emerge)s.phase[a]=2;
             s.parity[z]^=bit;
@@ -191,6 +241,9 @@ struct Ensemble {
         }
         if(s.pos[0]!=w.pos[0]||s.pos[1]!=w.pos[1]||s.phase[0]!=w.phase[0]||s.phase[1]!=w.phase[1])return false;
         if(rec.fromStart){State empty;Board initial(pool,layout,empty);SpawnGraph graph(initial);spawnWeight=graph.likelihood(w.startPos[rec.pid],w.startPos[rec.pid^1]);}
+#ifdef KUANSONG_RIVAL_INTENT
+        if(rec.fromStart)spawnWeight*=exp(clamp(logLikelihood,-1.5,1.5));
+#endif
         return true;
     }
     void generate(){

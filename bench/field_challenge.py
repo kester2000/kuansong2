@@ -1,0 +1,100 @@
+"""Compare a frozen challenger and the live seat policy on fresh, paired referee seeds."""
+import argparse
+import fcntl
+import json
+import random
+import statistics
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from bench.adaptive_round import write
+from bench.selection import binary_hash
+from bench.zero_sum import zero_sum_scores
+from relay.session import run
+
+
+def challenge(candidate, incumbent, rivals, size, seed, count, jobs, output):
+    if size < 2 or size > 8 or len(rivals) < size - 1 or count < 2 or jobs < 1:
+        raise ValueError("invalid field challenge configuration")
+    binaries = [path.resolve(strict=True) for path in [candidate, incumbent, *rivals]]
+    candidate, incumbent, *rivals = binaries
+    hashes = {str(path): binary_hash(path) for path in binaries}
+    if len(set(hashes.values())) != len(binaries):
+        raise ValueError("require distinct strategy binaries")
+    referee = Path("build/linux/kuansong_cli").resolve(strict=True)
+    renderer = Path("bench/public_sheet_renderer.py").resolve(strict=True)
+    env = [referee, referee.parent/"plugins/long_night/libgame.so", renderer,
+           referee.parent/"libbot_core.so", referee.parent/"match_game_runner"]
+    env_keys = ["referee_sha256","plugin_sha256","public_sheet_renderer_sha256","core_sha256","game_runner_sha256"]
+    inputs = dict(players=hashes, candidate=str(candidate), incumbent=str(incumbent),
+                  rivals=list(map(str,rivals)), size=size, first_seed=seed, seeds=count,
+                  environment={key:binary_hash(path) for key,path in zip(env_keys,env)})
+    output.mkdir(parents=True,exist_ok=True)
+    lock = (output/"challenge.lock").open("a")
+    fcntl.flock(lock,fcntl.LOCK_EX | fcntl.LOCK_NB)
+    manifest = output/"manifest.json"
+    if manifest.exists() and json.loads(manifest.read_text()) != inputs:
+        raise ValueError("changed inputs for a frozen holdout")
+    write(manifest,inputs)
+    def evaluate(i):
+        board_seed = seed+i
+        record = output/f"{board_seed}.json"
+        if record.exists():
+            return json.loads(record.read_text())
+        direct = i % 2 == 0
+        offset = i//2 % len(rivals)
+        fixed = (rivals[offset:]+rivals[:offset])[:size-1]
+        games = []
+        gain = []
+        def play(lineup, slot):
+            order=lineup[slot:]+lineup[:slot]
+            with tempfile.TemporaryDirectory(prefix="field-gate-") as scratch:
+                result=run(referee,order,board_seed,Path(scratch)/"game",120,renderer,record_trace=False)
+            if result["status"]!="settled" or result["faults"]:
+                raise RuntimeError(f"unsettled holdout {board_seed}: {result.get('error',result['faults'])}")
+            if any(result[k]!=v for k,v in inputs["environment"].items()):
+                raise ValueError("referee or renderer changed within holdout")
+            for host,path in enumerate(order,1):
+                if result["strategies"][str(host)]["sha256"]!=hashes[str(path)]:
+                    raise ValueError("strategy changed within holdout")
+            scores=zero_sum_scores(result["scores"])
+            games.append(dict(order=[p.name for p in order],raw=result["scores"]))
+            return {p:scores[str(host)] for host,p in enumerate(order,1)}
+        for slot in range(size):
+            if direct:
+                points=play([candidate,incumbent,*fixed[:size-2]],slot)
+                gain.append(points[candidate]-points[incumbent])
+            else:
+                trial=play([candidate,*fixed],slot)[candidate]
+                base=play([incumbent,*fixed],slot)[incumbent]
+                gain.append(trial-base)
+        row=dict(seed=board_seed, direct=direct, gain=statistics.mean(gain), games=games)
+        write(record,row)
+        return row
+    with ThreadPoolExecutor(jobs) as pool:
+        rows=list(pool.map(evaluate,range(count)))
+    diffs=[r["gain"] for r in rows]
+    mean=statistics.mean(diffs)
+    groups={name:statistics.mean(r["gain"] for r in rows if r["direct"]==direct)
+            for direct,name in [(True,"head_to_head"),(False,"same_opponents")]}
+    # Resample entire seat rotations within their scheduled matchup type.
+    rng=random.Random(seed)
+    strata=[[r["gain"] for r in rows if r["direct"]==d] for d in [True,False]]
+    means=sorted(sum(sum(rng.choices(s,k=len(s))) for s in strata)/len(rows) for _ in range(10000))
+    low=means[49]  # One-sided 99.5% bootstrap lower bound for this challenge.
+    report=dict(seeds=count,games=sum(len(r["games"]) for r in rows),mean_gain=mean,
+                by_matchup=groups,lower_995=low,changed_seeds=sum(d!=0 for d in diffs),
+                pass_gate=low>0 and min(groups.values())>=0,inputs=inputs)
+    write(output/"report.json",report)
+    print(json.dumps({k:v for k,v in report.items() if k!="inputs"}),flush=True)
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    for name in ["candidate","incumbent","output"]:
+        p.add_argument(name,type=Path)
+    p.add_argument("--rivals",type=Path,nargs="+",required=True)
+    for name in ["size","seed","count","jobs"]:
+        p.add_argument("--"+name,type=int,required=True)
+    challenge(**vars(p.parse_args()))

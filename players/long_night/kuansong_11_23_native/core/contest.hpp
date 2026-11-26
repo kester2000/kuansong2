@@ -108,9 +108,13 @@ struct MatchSearch {
                         int sqbit=1<<loc(q),z=slot(q);
                         if(s.board.item[q]==1 && !((s.w.seen[0][z]|s.w.seen[1][z])&sqbit))y.bonus+=30;
                         if(!s.nodes[x.node%s.baseCount].phase && !(s.w.scored[0][z]&sqbit)){
+#ifdef KUANSONG_REFEREE_SCORE
+                            y.bonus+=1+!(s.w.scored[1][z]&sqbit);
+#else
                             y.bonus+=int(explorationScore(m.baseTiles+y.newTiles+1)-explorationScore(m.baseTiles+y.newTiles));
                             ++y.newTiles;
                             if(!s.w.scored[0][z]&&!(y.blocks&(1<<z)))y.bonus+=s.w.scored[1][z]?2:5;
+#endif
                         }
                         y.blocks|=1<<z;y.mark(q);
                     }

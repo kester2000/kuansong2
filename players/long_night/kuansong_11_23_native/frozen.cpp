@@ -1,5 +1,9 @@
 #define night frozen_entry
+#ifdef KUANSONG_CORE_PLANNER
+#include "core/narration.hpp"
+#else
 #include "frozen/include/narration.hpp"
+#endif
 #undef night
 #include "numbered-sounds.hpp"
 #include <iostream>
@@ -22,6 +26,22 @@ json frozenDecision(const json& input) {
     auto beforeScout=decision;
     Scout scout(policy);
     if(record.round==1) decision=scout.adjust(decision);
+#ifdef KUANSONG_REFEREE_SCORE
+    if(input.value("compare_finish",false) && record.round>1 && record.fromStart &&
+       !record.recovery && ensemble.valid>=12 && record.requests<10) {
+        const auto& controller=policy.duel.base;
+        const int best=controller.goalDir;
+        const auto& finish=controller.finish.value;
+        // Attempt one move and replan on its receipt. A lead makes an
+        // uncertain race less attractive, especially against a stationary rival.
+        const double floor=.23+.20*controller.leadChance;
+        if(best<4 && finish[best]>floor && finish[best]>finish[decision.action]+.13 &&
+           !(record.pid==1 && controller.belief.enemyStayed && controller.leadChance>.8)) {
+            decision.action=best;
+            decision.reason="相容地图中有多条当回合抵达猎物或逃生舱的路线，先试共享的第一步，再按实际回执选择后续。";
+        }
+    }
+#endif
 
     auto response=narrate(record,ensemble,planner,policy,decision);
     auto memory=record.save();

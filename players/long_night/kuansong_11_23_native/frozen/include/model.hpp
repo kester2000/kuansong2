@@ -46,6 +46,9 @@ struct State {
     int doorSteps[9][9]{};
     array<int,9> scored[2]{},claimed[2]{};
     int firstBlocks[2]{};
+#ifdef KUANSONG_REFEREE_SCORE
+    int firstCells[2]{};
+#endif
 };
 struct Pool {
     vector<const Diagram*> block;
@@ -170,7 +173,14 @@ struct Pool {
         if(a==0 && e.bearing==-2)w.revealed.sound(dest,w.pos[1]);
         if(a==0 && (e.tone==WET||e.tone==GRASS||e.tone==BERRY))w.revealed.everSound=true;
         if(!((w.seen[0][s]|w.seen[1][s])&bit)){w.roundNew[a][s]|=bit;w.claimed[a][s]|=bit;}
-        if(!emerge){if(!(w.scored[0][s]|w.scored[1][s]))w.firstBlocks[a]|=1<<s;w.scored[a][s]|=bit;}
+        if(!emerge){
+            const int visited=w.scored[0][s]|w.scored[1][s];
+            if(!visited)w.firstBlocks[a]|=1<<s;
+#ifdef KUANSONG_REFEREE_SCORE
+            if(!(visited&bit))++w.firstCells[a];
+#endif
+            w.scored[a][s]|=bit;
+        }
         w.seen[a][s]|=bit;w.parity[s]^=bit;
         w.doorSteps[s][l]++;
         auto add=[&](Mask m,int phase){

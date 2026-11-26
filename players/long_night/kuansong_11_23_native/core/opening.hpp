@@ -43,7 +43,11 @@ struct Scout {
                 // square matters far less once we already hold that advantage.
                 double reward=0;
                 if(!virtualStep&&!repeats&&!(s.w.scored[0][z]&bit))reward+=before<6?.075:.024;
+#ifdef KUANSONG_REFEREE_SCORE
+                if(!virtualStep&&!repeats&&!((s.w.scored[0][z]|s.w.scored[1][z])&bit))reward+=.023;
+#else
                 if(!virtualStep&&!s.w.scored[0][z]&&!repeats)reward+=.023;
+#endif
                 if(!virtualStep&&!repeats && s.board.item[q]==1 && !((s.w.seen[0][z]|s.w.seen[1][z])&bit))reward+=.22;
                 reward-=.015+.012*(r.requests+depth);
                 if(sounded)reward-=disclosed?.30:.065;

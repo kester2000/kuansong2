@@ -215,6 +215,12 @@ json decide(const json& view, std::optional<Checkpoint>& checkpoint) {
 #ifdef KUANSONG_SETTLEMENT_STEP
     input["compare_settlement_step"] = step <= 12;
 #endif
+#ifdef KUANSONG_TRY_FINISH
+    input["compare_finish"]=true;
+#endif
+#ifdef KUANSONG_FRESH_POSTERIOR
+    input.erase("previous_memory");
+#endif
     json result = respond(std::move(input));
     auto action = result.at("action").get<std::string>();
     if (action != "停止" && action.size() > std::size_t(13 - step) * 3) {

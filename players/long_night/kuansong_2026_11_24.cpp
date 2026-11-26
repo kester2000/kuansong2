@@ -152,7 +152,7 @@ struct State {
 #ifdef KUANSONG_OBSERVED_STOPS
     reviewed_duel::StopHistory stop_history;
 #endif
-#ifdef KUANSONG_DISCLOSED_HANDOVER
+#if defined(KUANSONG_DISCLOSED_HANDOVER) || defined(KUANSONG_FIELD_LISTENER)
     std::array<int,2> audible_positions{-1,-1};
 #endif
 
@@ -170,6 +170,9 @@ struct State {
     }
     void reset(){
         board={};position=40;last=-1;motions.clear();own_steps.clear();conflicts=0;turn_visits={};at_birth=false;
+#ifdef KUANSONG_FIELD_LISTENER
+        audible_positions={-1,-1};
+#endif
 #ifdef KUANSONG_SOUND_BEARINGS
         last_audible=-1;
 #endif
@@ -321,7 +324,7 @@ State read(const json& v,Passage passage={},int last_own_step=-1) {
             ended_by_capture.erase(m.actor);
             if(m.actor==state.self){
                 state.last=-1;state.turn_visits={};++state.turn_visits[state.position];
-#ifdef KUANSONG_DISCLOSED_HANDOVER
+#if defined(KUANSONG_DISCLOSED_HANDOVER) || defined(KUANSONG_FIELD_LISTENER)
                 state.audible_positions={-1,-1};
 #endif
 #ifdef KUANSONG_SOUND_BEARINGS
@@ -387,7 +390,7 @@ State read(const json& v,Passage passage={},int last_own_step=-1) {
                             state.last=d;
                         }
                         state.own_steps.push_back({state.position,terrain,hit,d,last_round[actor],step});
-#ifdef KUANSONG_DISCLOSED_HANDOVER
+#if defined(KUANSONG_DISCLOSED_HANDOVER) || defined(KUANSONG_FIELD_LISTENER)
                         if(!hit && part.find("请其他玩家留意私信声响信息")!=part.npos)
                             state.audible_positions={state.audible_positions[1],state.position};
 #endif
@@ -1592,6 +1595,44 @@ std::optional<json> disclosed_handover(const State& s,const json& view,const std
 }
 #endif
 
+#ifdef KUANSONG_FIELD_LISTENER
+Grid disclosed_reach(const State& s,const Map& map,const Grid& hunter) {
+    Grid risk{};
+    if(s.count<3 || s.round<2 || s.audible_positions.back()<0)return risk;
+    for(int listener=0;listener<81;++listener){
+        if(hunter[listener]<.003)continue;
+        int alternatives=0;
+        // A stationary listener knows each public displacement. Count the
+        // translations of our route that give them exactly the same bearings.
+        for(int dy=0;dy<9;++dy)for(int dx=0;dx<9;++dx){
+            bool matches=true;
+            for(int sound:s.audible_positions)if(sound>=0){
+                const int shifted=9*wrap(sound/9+dy)+wrap(sound%9+dx);
+                if(bearing(listener,shifted)!=bearing(listener,sound)){matches=false;break;}
+            }
+            alternatives+=matches;
+        }
+        const double identified=1./alternatives;
+        Grid reach{};
+        reach[listener]=1.;
+        for(int step=0;step<4;++step){
+            Grid next=reach;
+            for(int from=0;from<81;++from)if(reach[from]>0.){
+                const double continuation=from==listener?1.:
+                    1.-std::min(1.,map[from].stop_probability()+map[from].portal+map[from].pod);
+                for(int d=0;d<4;++d){
+                    const int to=move(from,d);
+                    next[to]=std::max(next[to],reach[from]*continuation*map[from].pass[d]*.85);
+                }
+            }
+            reach=next;
+        }
+        for(int p=0;p<81;++p)risk[p]+=hunter[listener]*identified*reach[p];
+    }
+    return risk;
+}
+#endif
+
 struct Search {
     const State& s;
     const Map& map;
@@ -1608,6 +1649,9 @@ struct Search {
 
     Search(const State& state,const Map& belief):s(state),map(belief){
         auto prey=locate(s,map,s.target),predator=locate(s,map,s.hunter);
+#ifdef KUANSONG_FIELD_LISTENER
+        const Grid listener_risk=disclosed_reach(s,map,predator);
+#endif
 #ifdef KUANSONG_SOUND_BEARINGS
         if(!s.own_steps.empty() && s.own_steps.back().round==s.round)next_step=s.own_steps.back().number+1;
 #endif
@@ -1628,6 +1672,13 @@ struct Search {
             end[p]=(s.round>1?153:8)*prey[p]-(s.round>1?52:4)*danger;
             gain[p]=fresh*(4.8+36*map[p].coin)+185*pod-2.2*map[p].loud
                     -std::min(12,s.turn_visits[p]*3)-.8;
+#ifdef KUANSONG_FIELD_LISTENER
+            end[p]-=200.*listener_risk[p]*(1.-prey[p])*(hunter_next?1.:.75);
+#ifdef KUANSONG_FIELD_TRAP
+            // A hidden trap can end our turn where the listener expects us.
+            gain[p]-=100.*listener_risk[p]*map[p].stop_probability()*(1.-prey[p]);
+#endif
+#endif
 #ifdef KUANSONG_SOUND_BEARINGS
             audible_cost[p]=map[p].loud*bearing_disclosure(s,predator,p);
 #endif

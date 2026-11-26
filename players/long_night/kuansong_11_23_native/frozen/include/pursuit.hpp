@@ -102,7 +102,11 @@ inline int score(const State& w,const Board& b,int actor){
         blocks+=3*bool(w.firstBlocks[actor]&(1<<s));
         for(int l=0;l<9;++l)if(b.item[place(s,l)]==1 && (w.claimed[actor][s]&(1<<l)))++coins;
     }
+#ifdef KUANSONG_REFEREE_SCORE
+    return tiles+w.firstCells[actor]+30*coins;
+#else
     return int(explorationScore(tiles))+blocks+30*coins;
+#endif
 }
 struct Controller {
     const Planner& pl;
