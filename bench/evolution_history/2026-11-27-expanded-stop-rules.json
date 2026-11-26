@@ -97,5 +97,34 @@
       "capture_by_numbered_summary": true,
       "final_reason": "survivors"
     }
-  ]
+  ],
+  "zero_move_with_timeout": {
+    "day": "2026-11-24",
+    "round": 1,
+    "first": "timeout",
+    "second": "voluntary",
+    "moves": [
+      0,
+      0
+    ],
+    "terminal": "all_stop",
+    "receipts": [
+      {
+        "seq": 12,
+        "seat": 0,
+        "summary": "(超时)"
+      },
+      {
+        "seq": 15,
+        "seat": 1,
+        "summary": "(停止)"
+      },
+      {
+        "seq": 16,
+        "cues": [
+          "均主动停止"
+        ]
+      }
+    ]
+  }
 }

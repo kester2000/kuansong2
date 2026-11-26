@@ -63,6 +63,8 @@ python3 -m bench.standings results/three-seat-comparison
 
 双人实战出现过双方都走过再主动停步后继续下一回合的情况。用 `python3 -m bench.field_stop_fixture` 从已编译参考裁判生成独立对照实例，再为同一双人候选另选一批地图，给复验命令加上 `--referee build/field-stop-referee/kuansong_cli`。使用 `python3 -m bench.field_release build <当前路由报告> <新发布目录> <原裁判通过的验证目录> --duel-check <对照裁判通过的验证目录>` 构建路由。用 `python3 -m bench.archive_field <本次实验目录> <归档目录>` 逐局重算并保存原始比分。[实战假设和验证记录](bench/evolution_history/2026-11-27-field-report.md)
 
+在已有实战配置的主机上，`python3 -m review.public_duels 开始日期 截止日期 --pages 440 --include-participant` 按北京时间读取已参赛群的公开裁判历史。截止日期当天不计入样本。标准输出是匿名行动、官方轨迹和分页覆盖情况。省略 `--include-participant` 可只导出宽松未参赛的双人局。`python3 -m review.peer_balanced 公开记录.json 评估.json --cutoff 分界日期` 按模式、日期和对手进行验证，得到方向权重及预测分。`python3 -m bench.verify_turn_weights 评估.json --longitudinal` 可核对长期模型的 45 个编译概率。
+
 ## QQ 实战
 
 群内发送 `#宽松 帮助` 查看指令。常用操作为 `#宽松 加入`、`#宽松 退出` 和 `#宽松 战绩`。管理员、指令别名、单机限制与回复设置见[开发文档](docs/development.md#10-群指令兼容)。
