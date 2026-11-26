@@ -38,6 +38,9 @@ struct ContestMap {
         int distance=s.enemyDistance[p];
         double reach=distance>11?.025:exp(-(.125-.040*knowledge)*distance);
         double danger=(.10+.87*pin)*reach;
+#ifdef KUANSONG_FIELD_HUNTER
+        danger=s.rivalRisk(p,pin);
+#endif
         if(r.pid==0&&r.round==1)danger=0;
         if(r.pid==1&&r.round==20)return lead>0?.996f:lead<0?.004f:.5f;
         double scoreFactor=tanh(lead/20.);

@@ -1,6 +1,9 @@
 #pragma once
 #include "plan.hpp"
 #include <memory>
+#ifdef KUANSONG_FIELD_HUNTER
+#include "../../field-turn-prior.hpp"
+#endif
 namespace night {
 // A reachable state records momentum only where a hedge can use it. Buttons with the
 // same set of controlled edges share a switch bit. Portal phases need no momentum.
@@ -13,6 +16,10 @@ struct Scenario {
     int ids[81][5]{},gates[81][3]{},doorMask[81][4]{},button[81]{};
     vector<array<int,4>> go;
     vector<int> enemyDistance;
+#ifdef KUANSONG_FIELD_HUNTER
+    array<float,81> rivalVisits{},rivalEnds{};
+    int rivalRange=11;
+#endif
     vector<array<float,12>> value;
     array<float,81> endValue{},novelty{},leak{};
     vector<unsigned char> trap;
@@ -22,6 +29,16 @@ struct Scenario {
         enemyPos(w.pos[1]),origin(w.pos[0]),weight(sample.weight*pl.scale){
         setupSwitches();setupGraph();
         start=node(origin,w.phase[0],pl.rec.dash);
+#ifdef KUANSONG_FIELD_HUNTER
+#ifdef KUANSONG_RIVAL_LONG_PATH
+        int steps=0;
+        for(const auto& e:pl.rec.events)if(e.actor==1){
+            if(e.kind==MOVE && e.tone>=0)++steps;
+            if(e.kind==ENDTURN){if(steps>=4)rivalRange=16;steps=0;}
+        }
+#endif
+        simulateRival();
+#endif
         calcDanger();
         utilities(pl);
     }
@@ -82,12 +99,58 @@ struct Scenario {
         }
     }
     int position(int n)const{return nodes[n%baseCount].p;}
+#ifdef KUANSONG_FIELD_HUNTER
+    void simulateRival(){
+        // The five columns remember the last direction, including a fresh
+        // turn. A portal, a wall or an active trap changes the next state.
+        vector<array<float,5>> mass(go.size()),next(go.size());
+        mass[node(enemyPos,w.phase[1],-1)][4]=1.;
+        rivalVisits[enemyPos]=1.;
+        const int horizon=rivalRange==16?12:8;
+        for(int stepNo=0;stepNo<horizon;++stepNo){
+            fill(next.begin(),next.end(),array<float,5>{});
+            for(int i=0;i<int(go.size());++i)for(int last=0;last<5;++last){
+                const double current=mass[i][last];
+                if(current<.00001)continue;
+                auto odds=field_turns::direction_weights(last,stepNo);
+                // A new wall report may make a blind opening collision less
+                // likely. Later steps retain the chance of an unknown wall.
+                if(!stepNo)for(int d=0;d<4;++d)if(go[i][d]<0)odds[d]*=.15;
+                const double unit=current/accumulate(odds.begin(),odds.end(),0.);
+                const int from=position(i);
+                rivalEnds[from]+=unit*odds[4];
+                for(int d=0;d<4;++d){
+                    const double part=unit*odds[d];
+                    const int to=go[i][d];
+                    if(to<0){rivalEnds[from]+=part;continue;}
+                    int p=position(to);
+                    rivalVisits[p]+=part;
+                    if(board.ground[p]==4)continue;
+                    if(trap[to] || stepNo+1==horizon)rivalEnds[p]+=part;
+                    else next[to][d]+=part;
+                }
+            }
+            mass.swap(next);
+        }
+    }
+    double rivalRisk(int p,double pin)const{
+        const double passed=clamp(double(rivalVisits[p]),0.,1.);
+        const double blind=.15*passed+.85*min(1.,double(rivalEnds[p]));
+        const double guided=enemyDistance[p]>rivalRange?0.:exp(-.10*enemyDistance[p]);
+        return (1.-pin)*blind+pin*(.18*passed+.82*guided);
+    }
+#endif
     void calcDanger(){
         vector<int> dist(go.size(),99),queue;
         int source=node(enemyPos,w.phase[1],-1);dist[source]=0;queue.push_back(source);
         enemyDistance.assign(81,99);enemyDistance[enemyPos]=0;
         for(size_t i=0;i<queue.size();++i){
-            int u=queue[i];if(dist[u]>=11)continue;
+            int u=queue[i];
+#ifdef KUANSONG_FIELD_HUNTER
+            if(dist[u]>=rivalRange)continue;
+#else
+            if(dist[u]>=11)continue;
+#endif
             for(int v:go[u])if(v>=0&&dist[v]==99){
                 dist[v]=dist[u]+1;int p=position(v);enemyDistance[p]=min(enemyDistance[p],dist[v]);
                 if(board.ground[p]!=4&&!trap[v])queue.push_back(v);
@@ -106,6 +169,9 @@ struct Scenario {
             double pin=w.revealed.riskEstimate(p,enemyPos);
             double danger=r>11?.04:exp(-.080*r);
             double risk=danger*(.13+.87*pin);
+#ifdef KUANSONG_FIELD_HUNTER
+            risk=rivalRisk(p,pin);
+#endif
             double newPin=w.revealed.everSound?w.revealed.riskEstimate(p,enemyPos,true):pin;
             leak[p]=float((23+34*danger)*(newPin-pin)+2*(1-pin));
             if(protectedNext)risk*=.28;

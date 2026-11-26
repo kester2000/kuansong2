@@ -172,8 +172,27 @@ json respond(json input) {
     const bool together=record.round>1 && complete && all_of(ensemble.states.begin(),ensemble.states.end(),
         [](const State& s){return s.phase[0]==0 && s.phase[1]==0 && s.pos[0]==s.pos[1];});
     Planner mapPlanner(pool,record,ensemble);
-    auto route=input.value("allow_batch",false) && !together?mapPlanner.confirmedRoute():pair<string,bool>{};
+    const int turnBudget=input.value("extended_turn",false)?24:12;
+    auto route=input.value("allow_batch",false) && !together?mapPlanner.confirmedRoute(turnBudget):pair<string,bool>{};
     const auto& legal=input.at("legal_actions");
+#ifdef KUANSONG_LONG_TURN
+    if(input.value("rolling_finish",false) && !together && route.first.empty() &&
+       record.round>1 && record.requests>=7 && record.requests<turnBudget &&
+       ensemble.valid>=24 && record.fromStart && !record.recovery) {
+        BeliefSearch belief(mapPlanner);
+        EndSearch finish(belief);
+        finish.horizon=min(11,turnBudget-record.requests);
+        finish.run();
+        int best=int(max_element(finish.value.begin(),finish.value.end())-finish.value.begin());
+        const auto incumbent=result.at("action").get<string>();
+        const auto action=find(labels.begin(),labels.end(),incumbent);
+        if(best<4 && action!=labels.end() && finish.value[best]>.35 &&
+           finish.value[best]>finish.value[action-labels.begin()]+.14){
+            result["action"]=labels[best];
+            result["reason"]="当回合仍有行动时间，多张相容图的逃生或捕捉路线共享这一步，走后再核对回执。";
+        }
+    }
+#endif
     if(together && find(legal.begin(),legal.end(),"停止")!=legal.end()){
         result["action"]="停止";
         result["reason"]="所有相容状态中双方都在当前格，停止即可点杀。";
@@ -181,7 +200,7 @@ json respond(json input) {
     }else if(!route.first.empty() && find(legal.begin(),legal.end(),route.first.substr(0,3))!=legal.end()){
         string reason=route.second?"所有相容状态中，该路线抵达逃生舱。":"所有相容状态中，该路线抵达对手所在格。";
         if(!route.second){
-            const auto wall=mapPlanner.captureEndingWall(route.first);
+            const auto wall=mapPlanner.captureEndingWall(route.first,turnBudget);
             if(!wall.empty()){
                 route.first+=wall;
                 reason+="末方向有确定的墙，撞墙即在目标格结束行动并点杀。";

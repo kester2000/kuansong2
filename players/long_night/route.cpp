@@ -9,6 +9,9 @@
 #include <unistd.h>
 
 extern const char duel_start[], duel_end[], trio_start[], trio_end[], multi_start[], multi_end[];
+#ifdef KUANSONG_EXACT_SEATS
+void exact_policy(int, const char*&, const char*&);
+#endif
 extern char** environ;
 
 int count_players(const std::string& line) {
@@ -46,6 +49,9 @@ int main() {
         const int count = count_players(request);
         const char* begin = count == 2 ? duel_start : count == 3 ? trio_start : multi_start;
         const char* end = count == 2 ? duel_end : count == 3 ? trio_end : multi_end;
+#ifdef KUANSONG_EXACT_SEATS
+        exact_policy(count,begin,end);
+#endif
         int binary = memfd_create("kuansong-strategy", MFD_CLOEXEC);
         int input[2], output[2];
         if (binary < 0 || !write_all(binary, {begin, static_cast<size_t>(end-begin)})

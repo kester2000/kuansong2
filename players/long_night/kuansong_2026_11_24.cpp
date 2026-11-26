@@ -13,6 +13,9 @@
 #include <string>
 #include <vector>
 #include <nlohmann/json.hpp>
+#ifdef KUANSONG_FIELD_SPARRING
+#include "field-turn-prior.hpp"
+#endif
 #include "kuansong_old/catalog.hpp"
 #include "kuansong_11_23_native/numbered-sounds.hpp"
 #ifdef KUANSONG_OBSERVED_STOPS
@@ -134,6 +137,9 @@ struct State {
     std::array<Seen,81> board{};
     std::set<int> out;
     std::map<int,PublicScore> scores;
+#ifdef KUANSONG_TABLE_LEDGER
+    std::map<int,int> public_bonus;
+#endif
     std::set<int> voluntary;
 #ifdef KUANSONG_FUTURE_STOPS
     std::map<int,int> past_turns,past_stops;
@@ -141,6 +147,9 @@ struct State {
     bool score_continuous=true;
     std::vector<Motion> motions;
     std::vector<SelfStep> own_steps;
+#ifdef KUANSONG_TEMPO_RACE
+    int last_rival_steps=0;
+#endif
     int conflicts=0;
     bool heartbeat=false;
 #ifdef KUANSONG_SOUND_BEARINGS
@@ -322,6 +331,9 @@ State read(const json& v,Passage passage={},int last_own_step=-1) {
         if(t.find("在公屏选择方向")!=t.npos){
             last_round[m.actor]=m.round;
             ended_by_capture.erase(m.actor);
+#ifdef KUANSONG_TEMPO_RACE
+            if(m.actor>=0 && m.actor!=state.self)state.last_rival_steps=0;
+#endif
             if(m.actor==state.self){
                 state.last=-1;state.turn_visits={};++state.turn_visits[state.position];
 #if defined(KUANSONG_DISCLOSED_HANDOVER) || defined(KUANSONG_FIELD_LISTENER)
@@ -406,6 +418,9 @@ State read(const json& v,Passage passage={},int last_own_step=-1) {
                             }
                         }
                     }else{
+#ifdef KUANSONG_TEMPO_RACE
+                        if(!hit)++state.last_rival_steps;
+#endif
                         auto it=sounds.find({last_round[actor],actor,step});
                         state.motions.push_back({actor,state.position,d,hit,terrain,it==sounds.end()?-1:it->second,false});
                     }
@@ -428,9 +443,26 @@ State read(const json& v,Passage passage={},int last_own_step=-1) {
         }
         if(!protected_turn){
             for(const auto& [id,seat]:seats){
+#ifdef KUANSONG_TABLE_LEDGER
+                if(t.find("@"+id+" 被捕捉！")!=t.npos && !state.out.contains(seat) &&
+                   m.actor>=0 && m.actor!=seat){
+                    state.public_bonus[m.actor]+=100;
+                    state.public_bonus[seat]-=100;
+                    if(t.find("抢夺了")!=t.npos){
+                        const int taken=number(t,"持有的 ",state.scores[seat].coins);
+                        state.scores[m.actor].coins+=taken;
+                        state.scores[seat].coins=0;
+                    }
+                }
+#endif
                 if(t.find("@"+id+" 被捕捉！")!=t.npos || t.find("@"+id+" 退出游戏")!=t.npos)state.out.insert(seat);
             }
-            if(actor>=0 && t.find("已抵达【逃生舱】！")!=t.npos && state.out.insert(actor).second)++state.escaped;
+            if(actor>=0 && t.find("已抵达【逃生舱】！")!=t.npos && state.out.insert(actor).second){
+#ifdef KUANSONG_TABLE_LEDGER
+                state.public_bonus[actor]+=150+50*std::min(2,state.escaped);
+#endif
+                ++state.escaped;
+            }
             const bool ended=t.find("您选择主动停止行动")!=t.npos||t.find("移动时碰撞【墙壁】")!=t.npos;
             if(ended && !ended_by_capture.contains(actor)){
                 int excluded=actor==state.self?state.neighbor(target_stride):-1;
@@ -918,7 +950,65 @@ bool heart_masks(const State& s,int step) {
 #ifdef KUANSONG_SCORE_STAKES
 struct ScoreStakes {double catch_gain=.72,exit_gain=.70,caught_cost=.72;};
 
+#ifdef KUANSONG_TABLE_LEDGER
+ScoreStakes ledger_stakes(const State& s){
+    using Table=std::array<double,8>;
+    Table raw{};
+    std::bitset<8> live;
+    for(int i=0;i<s.count;++i){
+        raw[i]=s.score_estimate(i);
+        if(auto bonus=s.public_bonus.find(i);bonus!=s.public_bonus.end())raw[i]+=bonus->second;
+        live[i]=!s.out.contains(i);
+    }
+    auto utility=[&](const Table& scores){
+        const double total=std::accumulate(scores.begin(),scores.begin()+s.count,0.);
+        double spread=0.;
+        for(int i=0;i<s.count;++i)spread+=std::abs(s.count*scores[i]-total);
+        return 2.*(s.count*scores[s.self]-total)/(spread+s.count*(12.+30./(1.+.25*s.round)));
+    };
+    auto after=[&](Table scores,std::bitset<8> remaining,int escaped){
+        double now=utility(scores);
+#ifdef KUANSONG_NEXT_ESCAPE
+        if(remaining.count()>1 && escaped<s.exits){
+            const int reward=150+50*std::min(2,escaped);
+            double forecast=0.;
+            for(int i=0;i<s.count;++i)if(remaining[i]){
+                scores[i]+=reward;
+                forecast+=utility(scores);
+                scores[i]-=reward;
+            }
+            now=.45*now+.55*forecast/remaining.count();
+        }
+#endif
+        return now;
+    };
+    auto balance=[&](int seat){
+        auto it=s.scores.find(seat);
+        return it==s.scores.end()?0.:30.*it->second.coins;
+    };
+    const double base=after(raw,live,s.escaped);
+    auto caught=[&](int hunter,int prey){
+        auto points=raw;
+        auto remaining=live;
+        const double swing=100.+balance(prey);
+        points[hunter]+=swing;points[prey]-=swing;
+        remaining.reset(prey);
+        return after(points,remaining,s.escaped);
+    };
+    auto escaped=raw;
+    escaped[s.self]+=150+50*std::min(2,s.escaped);
+    auto survivors=live;
+    survivors.reset(s.self);
+    return {caught(s.self,s.target)-base, after(escaped,survivors,s.escaped+1)-base,
+            base-caught(s.hunter,s.self)};
+}
+#endif
+
 ScoreStakes score_stakes(const State& s) {
+#ifdef KUANSONG_TABLE_LEDGER
+    if(s.count>=4 && s.count<=8 && s.self>=0 && s.target>=0 && s.hunter>=0)
+        return ledger_stakes(s);
+#endif
     if(!s.score_continuous || !s.out.empty() || s.self<0 || s.target<0 || s.hunter<0)return {};
     auto coins=[&](int seat) {
         auto it=s.scores.find(seat);
@@ -1886,6 +1976,32 @@ json decide(const json& v,bool avoid_early_settlement=false){
     if(*std::max_element(scores.begin(),scores.begin()+4)<=-999)scores[4]+=2;
     if(avoid_early_settlement && search.end[here]<55.)scores[4]-=2000.;
     int selected=v.value("step",0)>=28?4:int(std::max_element(scores.begin(),scores.end())-scores.begin());
+#ifdef KUANSONG_FIELD_SPARRING
+    if(v.value("step",0)<28 && s.count==2){
+        // Directional preferences estimated on Nov 24-25. These are only an
+        // ingredient of the sparring opponent, alongside visible tactics.
+        const int n=v.value("step",0);
+        const auto prior=field_turns::direction_weights(s.last,n);
+        const auto prey=locate(s,map,s.target);
+        if(s.round>1 && prey[here]>.62)selected=4;
+        else {
+            std::array<double,5> weights{};
+            const double best=*std::max_element(scores.begin(),scores.end());
+            for(int d=0;d<5;++d){
+                double legal=d==4?1.:map[here].pass[d];
+                weights[d]=prior[d]*(.05+.95*legal)*std::exp(std::clamp((scores[d]-best)/35.,-4.,0.));
+            }
+            uint32_t salt=2166136261u;
+            for(char c:pool.dump())salt=(salt^static_cast<unsigned char>(c))*16777619u;
+            for(const auto& m:s.motions)salt=(salt^uint32_t(1+m.direction+4*m.hit))*16777619u;
+            for(const auto& m:s.own_steps)salt=(salt^uint32_t(1+m.direction+4*m.hit))*16777619u;
+            salt^=uint32_t(n+36*s.round+1307*s.self);
+            salt^=salt>>16;salt*=0x7feb352du;salt^=salt>>15;salt*=0x846ca68bu;salt^=salt>>16;
+            double draw=(double(salt)+.5)/4294967296.*std::accumulate(weights.begin(),weights.end(),0.);
+            for(int d=0;d<5;++d)if((draw-=weights[d])<=0.){selected=d;break;}
+        }
+    }
+#endif
 #ifdef KUANSONG_FUTURE_STOPS
     if(!avoid_early_settlement)if(auto choice=future_stops(s,map,v,selected))return *choice;
 #endif
@@ -2015,6 +2131,28 @@ std::optional<nlohmann::json> settlement_choice(const nlohmann::json& view,const
 #ifdef KUANSONG_DISCLOSED_HANDOVER
     if(!margin && reason.find("所有相容状态")==reason.npos)
         if(auto choice=disclosed_handover(state,view,action))return choice;
+#endif
+#ifdef KUANSONG_FRONTIER_RACE
+    if(!margin && state.count==2 && view.value("step",0)<11 &&
+       reason.find("所有相容状态")==reason.npos && reason.find("点杀")==reason.npos &&
+       reason.find("重合")==reason.npos){
+        bool race=state.round==1 && state.self==0;
+#ifdef KUANSONG_TEMPO_RACE
+        race=state.round==1 || state.last_rival_steps>=4;
+#endif
+        if(race){
+            // Use the reachable unexplored frontier and the current pod map.
+            // Replan after each receipt; round-one capture protection applies
+            // to both seats and does not protect them from a rival escaping.
+            auto frontier=decide(view);
+            if(frontier.at("action")!=action){
+                frontier["trace"]["expected"]=state.round==1?
+                    "首轮按可通行路线比较新格、金币和逃生舱机会，收到地形回执后再选择方向。":
+                    "对手上一回合进行了长距离移动，按当前可达的猎物和逃生舱重新比较走法。";
+                return frontier;
+            }
+        }
+    }
 #endif
 #ifdef KUANSONG_FUTURE_STOPS
     if(!margin && (action=="停止" || action.size()==3) && reason.find("所有相容状态")==reason.npos &&

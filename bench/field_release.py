@@ -1,0 +1,136 @@
+"""Recompute a field challenge from raw referee scores and build a verified lane router."""
+import argparse
+import re
+import statistics
+from pathlib import Path
+
+from bench.adaptive_round import read, write
+from bench.field_challenge import summarize
+from bench.selection import binary_hash
+from bench.strategy_router import build
+from bench.zero_sum import zero_sum_scores
+from runtime.process.player import decide, player
+
+
+def audit(directory):
+    inputs = read(directory / "manifest.json")
+    candidate = Path(inputs["candidate"]).name
+    incumbent = Path(inputs["incumbent"]).name
+    rivals = [Path(path).name for path in inputs["rivals"]]
+    size = inputs["size"]
+    rows = []
+    for index in range(inputs["seeds"]):
+        seed = inputs["first_seed"] + index
+        row = read(directory / f"{seed}.json")
+        direct = index % 2 == 0
+        offset = index // 2 % len(rivals)
+        fixed = (rivals[offset:] + rivals[:offset])[:size-1]
+        lineups = [[candidate, incumbent, *fixed[:size-2]]] if direct else [
+            [candidate, *fixed], [incumbent, *fixed]]
+        if row["seed"] != seed or row["direct"] != direct or len(row["games"]) != size*len(lineups):
+            raise ValueError(f"incomplete or incorrect rotations at {seed}")
+        differences = []
+        for seat in range(size):
+            scores = {}
+            for i, lineup in enumerate(lineups):
+                game = row["games"][seat*len(lineups)+i]
+                order = lineup[seat:] + lineup[:seat]
+                raw = game["raw"]
+                if game["order"] != order or set(raw) != {str(k+1) for k in range(size)}:
+                    raise ValueError(f"unexpected seat or score at {seed}")
+                points = zero_sum_scores(raw)
+                scores.update({name:points[str(j)] for j,name in enumerate(order,1)
+                               if name in (candidate,incumbent)})
+            differences.append(scores[candidate] - scores[incumbent])
+        if statistics.mean(differences) != row["gain"]:
+            raise ValueError(f"incorrect stored gain at {seed}")
+        rows.append(row)
+    report = summarize(inputs,rows)
+    if report != read(directory/"report.json"):
+        raise ValueError("report differs from the raw seed journals")
+    return report
+
+
+def release(previous, output, gates):
+    if not re.fullmatch(r"round-[0-9]{2}",output.name):
+        raise ValueError("expected a numbered release directory")
+    baseline = read(previous)
+    previous_router = baseline["winner"]
+    if binary_hash(Path(previous_router["path"])) != previous_router["sha256"]:
+        raise ValueError("previous router digest changed")
+    lanes = {size:dict(baseline["lanes"][size]["winner"]) for size in ("2","3","4")}
+    exact = dict(baseline.get("exact_seats",{}))
+    approvals = {}
+    for directory in gates:
+        result = audit(directory)
+        inputs = result["inputs"]
+        size = str(inputs["size"])
+        if not result["pass_gate"] or not 2 <= int(size) <= 8 or size in approvals:
+            raise ValueError("this gate cannot authorize the requested lane")
+        current = lanes[size] if int(size)<4 else exact.get(size,lanes["4"])
+        if inputs["players"][inputs["incumbent"]] != current["sha256"]:
+            raise ValueError("the tested incumbent differs from the live lane")
+        candidate = Path(inputs["candidate"])
+        sha = binary_hash(candidate)
+        if sha != inputs["players"][str(candidate)]:
+            raise ValueError("tested candidate digest changed")
+        updated = dict(name=candidate.name,path=candidate.relative_to(Path.cwd()).as_posix(),sha256=sha)
+        if int(size)<4:
+            lanes[size] = updated
+        else:
+            exact[size] = updated
+        approvals[size] = dict(report=(directory/"report.json").as_posix(),
+                               sha256=binary_hash(directory/"report.json"))
+    for lane in [*lanes.values(),*exact.values()]:
+        if binary_hash(Path(lane["path"])) != lane["sha256"]:
+            raise ValueError("route input digest mismatch")
+    output.mkdir(parents=True,exist_ok=True)
+    executable = output / ("kuansong_20261124_lanes_" + output.name)
+    build(executable, [Path(lanes[s]["path"]) for s in ("2","3","4")],
+          {int(s):Path(lane["path"]) for s,lane in exact.items()})
+    verify_routes(executable,lanes,exact)
+    release_report = dict(previous_sha256=previous_router["sha256"], approvals=approvals,
+                          lanes={size:dict(winner=entry) for size,entry in lanes.items()},exact_seats=exact,
+                          winner=dict(name=executable.name,path=executable.as_posix(),sha256=binary_hash(executable)))
+    write(output/"report.json",release_report)
+    return release_report
+
+
+def verify_routes(router, lanes, exact):
+    for size in range(2,9):
+        winner=exact.get(str(size),lanes[str(min(size,4))])
+        exits=size//2
+        observations=[{"event_id":1,"scope":"public","parts":[
+            {"text":f"本局游戏人数为 {size} 人，逃生舱数量为 {exits} 个。"}]}]
+        for seat in range(size):
+            observations.append({"event_id":len(observations)+1,"scope":"public","parts":[
+                {"text":f"[{seat}号："},{"mention":str(seat)},{"text":"]"}]})
+        observations.extend([
+            {"event_id":size+2,"scope":"private","parts":[
+                {"text":"【开局】您所在位置的四周墙壁信息，按照 上下左右 顺序分别是：\n空空空空"}]},
+            {"event_id":size+3,"scope":"public","parts":[
+                {"text":"请 [0号："},{"mention":"0"},{"text":"] 在公屏选择方向移动"}]}])
+        view=dict(version=1,game="long_night",seat="0",event_id=size+3,can_act=True,
+                  walls="空空空空",step=0,round=1,exits=exits,target_position=size-1,
+                  pool_confidence="high",block_pool=["2","4","5","6","8","9","10","12","13","24","45","46","E1","E4","E5","E6"],
+                  observations=observations)
+        with player(router.resolve()) as routed,player(Path(winner["path"]).resolve()) as direct:
+            if decide(routed,view)!=decide(direct,view):
+                raise ValueError(f"router differs from the approved {size}-seat binary")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command",required=True)
+    check = sub.add_parser("audit")
+    check.add_argument("gate",type=Path)
+    package = sub.add_parser("build")
+    package.add_argument("previous",type=Path)
+    package.add_argument("output",type=Path)
+    package.add_argument("gates",nargs="+",type=Path)
+    args = parser.parse_args()
+    if args.command == "audit":
+        result = audit(args.gate)
+        print({k:v for k,v in result.items() if k!="inputs"})
+    else:
+        print(release(args.previous,args.output,args.gates)["winner"])

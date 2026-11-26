@@ -74,20 +74,27 @@ def challenge(candidate, incumbent, rivals, size, seed, count, jobs, output):
         return row
     with ThreadPoolExecutor(jobs) as pool:
         rows=list(pool.map(evaluate,range(count)))
+    report = summarize(inputs, rows)
+    write(output/"report.json",report)
+    print(json.dumps({k:v for k,v in report.items() if k!="inputs"}),flush=True)
+
+
+def summarize(inputs, rows):
+    count = inputs["seeds"]
+    if len(rows) != count:
+        raise ValueError("incomplete seed rotations")
     diffs=[r["gain"] for r in rows]
     mean=statistics.mean(diffs)
     groups={name:statistics.mean(r["gain"] for r in rows if r["direct"]==direct)
             for direct,name in [(True,"head_to_head"),(False,"same_opponents")]}
     # Resample entire seat rotations within their scheduled matchup type.
-    rng=random.Random(seed)
+    rng=random.Random(inputs["first_seed"])
     strata=[[r["gain"] for r in rows if r["direct"]==d] for d in [True,False]]
     means=sorted(sum(sum(rng.choices(s,k=len(s))) for s in strata)/len(rows) for _ in range(10000))
     low=means[49]  # One-sided 99.5% bootstrap lower bound for this challenge.
-    report=dict(seeds=count,games=sum(len(r["games"]) for r in rows),mean_gain=mean,
+    return dict(seeds=count,games=sum(len(r["games"]) for r in rows),mean_gain=mean,
                 by_matchup=groups,lower_995=low,changed_seeds=sum(d!=0 for d in diffs),
                 pass_gate=low>0 and min(groups.values())>=0,inputs=inputs)
-    write(output/"report.json",report)
-    print(json.dumps({k:v for k,v in report.items() if k!="inputs"}),flush=True)
 
 
 if __name__=="__main__":

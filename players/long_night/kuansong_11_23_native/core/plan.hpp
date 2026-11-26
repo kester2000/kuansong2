@@ -33,8 +33,8 @@ struct Planner {
     }
     // Use the full compatible state domains to prove a route. Samples only
     // nominate exit candidates. Each edge must remain passable in every state.
-    pair<string,bool> confirmedRoute()const{
-        const int remaining=12-rec.requests;
+    pair<string,bool> confirmedRoute(int turnBudget=12)const{
+        const int remaining=turnBudget-rec.requests;
         if(remaining<1 || !rec.fromStart || rec.recovery || worlds.pruned ||
            !worlds.valid || worlds.states.empty())return {};
         const auto& states=worlds.states;
@@ -110,9 +110,9 @@ struct Planner {
     }
     // A wall at the target can end a point-capture in the same group command.
     // Test every possible layout after the walked tiles (including a final button).
-    string captureEndingWall(const string& route)const{
+    string captureEndingWall(const string& route,int turnBudget=12)const{
         const int moves=int(route.size()/3);
-        if(!moves || rec.requests+moves>=12)return {};
+        if(!moves || rec.requests+moves>=turnBudget)return {};
         array<bool,4> canEnd{true,true,true,true};
         for(const auto& w:worlds.states){
             State after=w;

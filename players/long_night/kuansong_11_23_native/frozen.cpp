@@ -67,7 +67,11 @@ json frozenDecision(const json& input) {
 #endif
     if(record.round==1)stages.push_back({{"name","首轮探索规则"},{"action",labels[decision.action]},{"reason",decision.reason}});
     if(forcedStop){
+#ifdef KUANSONG_LONG_TURN
+        response["reason"]="本席达到本次策略设置的单回合步数预算，结束行动。";
+#else
         response["reason"]="裁判已确认本席本回合的 12 步移动，第 13 次请求只能停止。";
+#endif
         stages.push_back({{"name","本步合法动作"},{"action",action},{"reason",response["reason"]}});
     }
     json rows=json::array();

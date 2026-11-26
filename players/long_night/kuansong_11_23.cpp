@@ -145,6 +145,9 @@ json response(const json& view, const std::string& action, json scores, const st
 }
 
 json decide(const json& view, std::optional<Checkpoint>& checkpoint) {
+#ifdef KUANSONG_FIELD_SPARRING
+    return arena_decision(view);
+#endif
 #ifdef KUANSONG_ARENA
     // Only invoke the frozen duel solver for a confirmed original two-seat game.
     bool duel = false;
@@ -164,11 +167,16 @@ json decide(const json& view, std::optional<Checkpoint>& checkpoint) {
     const auto& pool = view.at("block_pool");
     const int round = view.at("round");
     const int step = view.at("step").get<int>() + 1;
+#ifdef KUANSONG_LONG_TURN
+    constexpr int turnBudget=24;
+#else
+    constexpr int turnBudget=12;
+#endif
     auto observations = read_observations(view);
     const auto seats = player_numbers(observations);
     const auto seat_id = view.at("seat").get<std::string>();
     const auto seat_position = seats.find(seat_id);
-    if (seat_position == seats.end() || round < 1 || step > 13 ||
+    if (seat_position == seats.end() || round < 1 || step > turnBudget+1 ||
         view.at("exits") != 1 || !ready_pool(pool)) {
         return response(view, "停止", json::array(), "座位、区块池或回合信息不足，结束本次行动。");
     }
@@ -199,7 +207,7 @@ json decide(const json& view, std::optional<Checkpoint>& checkpoint) {
                {"allow_batch", true}, {"over", false}, {"round", round}, {"turn_id", turn},
                {"mode", "幻变"}, {"player_count", 2}, {"cursor", prefix.size() + 1},
                {"public_messages", std::move(public_messages)}, {"private_messages", std::move(private_messages)},
-               {"legal_actions", step == 13 ? json::array({"停止"}) : json(actions)},
+               {"legal_actions", step > turnBudget ? json::array({"停止"}) : json(actions)},
                {"memory", {{"pool", pool}, {"turn", turn}, {"requests", step - 1}}}};
     if (checkpoint && (checkpoint->round < round || (checkpoint->round == round && checkpoint->step < step)) &&
         checkpoint->prefix.size() <= prefix.size() &&
@@ -221,10 +229,16 @@ json decide(const json& view, std::optional<Checkpoint>& checkpoint) {
 #ifdef KUANSONG_FRESH_POSTERIOR
     input.erase("previous_memory");
 #endif
+#ifdef KUANSONG_LONG_TURN
+    input["extended_turn"]=true;
+#ifdef KUANSONG_ROLLING_FINISH
+    input["rolling_finish"]=true;
+#endif
+#endif
     json result = respond(std::move(input));
     auto action = result.at("action").get<std::string>();
-    if (action != "停止" && action.size() > std::size_t(13 - step) * 3) {
-        action = step == 13 ? "停止" : action.substr(0, 3);
+    if (action != "停止" && action.size() > std::size_t(turnBudget+1 - step) * 3) {
+        action = step > turnBudget ? "停止" : action.substr(0, 3);
     }
 #ifdef KUANSONG_ARENA
     if (step<=12) {

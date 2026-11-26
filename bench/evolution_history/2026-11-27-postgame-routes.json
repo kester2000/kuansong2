@@ -1,0 +1,155 @@
+{
+  "1568": {
+    "verified": true,
+    "rival_captures": [],
+    "bearing_predictions": []
+  },
+  "1800": {
+    "verified": true,
+    "rival_captures": [],
+    "bearing_predictions": []
+  },
+  "2265": {
+    "verified": true,
+    "rival_captures": [],
+    "bearing_predictions": []
+  },
+  "2286": {
+    "verified": true,
+    "rival_captures": [
+      {
+        "round": 6,
+        "successful_steps": 11,
+        "starting_toroidal_distance": 6
+      }
+    ],
+    "bearing_predictions": [
+      {
+        "round": 4,
+        "toward": false,
+        "log_gain_vs_uniform": -0.28463328960242235
+      },
+      {
+        "round": 6,
+        "toward": false,
+        "log_gain_vs_uniform": -0.28463328960242235
+      }
+    ]
+  },
+  "2380": {
+    "verified": true,
+    "rival_captures": [],
+    "bearing_predictions": []
+  },
+  "2414": {
+    "verified": true,
+    "rival_captures": [
+      {
+        "round": 3,
+        "successful_steps": 3,
+        "starting_toroidal_distance": 3
+      }
+    ],
+    "bearing_predictions": [
+      {
+        "round": 3,
+        "toward": true,
+        "log_gain_vs_uniform": 0.221309809969068
+      }
+    ]
+  },
+  "2479": {
+    "verified": true,
+    "rival_captures": [],
+    "bearing_predictions": []
+  },
+  "2533": {
+    "verified": true,
+    "rival_captures": [
+      {
+        "round": 3,
+        "successful_steps": 8,
+        "starting_toroidal_distance": 8
+      }
+    ],
+    "bearing_predictions": []
+  },
+  "2591": {
+    "verified": true,
+    "rival_captures": [
+      {
+        "round": 2,
+        "successful_steps": 7,
+        "starting_toroidal_distance": 4
+      }
+    ],
+    "bearing_predictions": []
+  },
+  "2639": {
+    "verified": true,
+    "rival_captures": [
+      {
+        "round": 3,
+        "successful_steps": 1,
+        "starting_toroidal_distance": 1
+      }
+    ],
+    "bearing_predictions": [
+      {
+        "round": 3,
+        "toward": true,
+        "log_gain_vs_uniform": 0.3036257228489168
+      }
+    ]
+  },
+  "2834": {
+    "verified": true,
+    "rival_captures": [],
+    "bearing_predictions": []
+  },
+  "2891": {
+    "verified": true,
+    "rival_captures": [
+      {
+        "round": 5,
+        "successful_steps": 7,
+        "starting_toroidal_distance": 4
+      }
+    ],
+    "bearing_predictions": []
+  },
+  "3148": {
+    "verified": true,
+    "rival_captures": [
+      {
+        "round": 2,
+        "successful_steps": 16,
+        "starting_toroidal_distance": 6
+      }
+    ],
+    "bearing_predictions": [
+      {
+        "round": 2,
+        "toward": false,
+        "log_gain_vs_uniform": -0.28463328960242235
+      }
+    ]
+  },
+  "3214": {
+    "verified": true,
+    "rival_captures": [
+      {
+        "round": 3,
+        "successful_steps": 6,
+        "starting_toroidal_distance": 4
+      }
+    ],
+    "bearing_predictions": [
+      {
+        "round": 3,
+        "toward": false,
+        "log_gain_vs_uniform": -0.07667536765896765
+      }
+    ]
+  }
+}
