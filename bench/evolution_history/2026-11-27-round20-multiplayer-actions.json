@@ -1,0 +1,83 @@
+{
+  "3": {
+    "games": 6,
+    "decisions": 137,
+    "groups": {
+      "5c572b59cfc46d6998dfcfb8fd90166435effdbf464e4fb8dd25352d429fd701": [
+        "kuansong_2026_11_25_v59",
+        "kuansong_2026_11_25_v60",
+        "kuansong_2026_11_27_v70",
+        "kuansong_2026_11_27_v72"
+      ]
+    },
+    "different_actions": {
+      "kuansong_2026_11_25_v59": {},
+      "kuansong_2026_11_25_v60": {
+        "kuansong_2026_11_25_v59": 0
+      },
+      "kuansong_2026_11_27_v70": {
+        "kuansong_2026_11_25_v59": 0,
+        "kuansong_2026_11_25_v60": 0
+      },
+      "kuansong_2026_11_27_v72": {
+        "kuansong_2026_11_25_v59": 0,
+        "kuansong_2026_11_25_v60": 0,
+        "kuansong_2026_11_27_v70": 0
+      }
+    }
+  },
+  "4": {
+    "games": 2,
+    "decisions": 39,
+    "groups": {
+      "1c7dc368f477cb769f2cc41accfe5fe544ad9620db62d70d09ea012cbe582abe": [
+        "kuansong_2026_11_25_v59",
+        "kuansong_2026_11_25_v60",
+        "kuansong_2026_11_27_v70",
+        "kuansong_2026_11_27_v72"
+      ]
+    },
+    "different_actions": {
+      "kuansong_2026_11_25_v59": {},
+      "kuansong_2026_11_25_v60": {
+        "kuansong_2026_11_25_v59": 0
+      },
+      "kuansong_2026_11_27_v70": {
+        "kuansong_2026_11_25_v59": 0,
+        "kuansong_2026_11_25_v60": 0
+      },
+      "kuansong_2026_11_27_v72": {
+        "kuansong_2026_11_25_v59": 0,
+        "kuansong_2026_11_25_v60": 0,
+        "kuansong_2026_11_27_v70": 0
+      }
+    }
+  },
+  "5": {
+    "games": 1,
+    "decisions": 11,
+    "groups": {
+      "a0706d1ff1c3d91ebf986aa3fc5b98afac7394e20fe20b3c546a65adab42b140": [
+        "kuansong_2026_11_25_v59",
+        "kuansong_2026_11_25_v60",
+        "kuansong_2026_11_27_v70",
+        "kuansong_2026_11_27_v72"
+      ]
+    },
+    "different_actions": {
+      "kuansong_2026_11_25_v59": {},
+      "kuansong_2026_11_25_v60": {
+        "kuansong_2026_11_25_v59": 0
+      },
+      "kuansong_2026_11_27_v70": {
+        "kuansong_2026_11_25_v59": 0,
+        "kuansong_2026_11_25_v60": 0
+      },
+      "kuansong_2026_11_27_v72": {
+        "kuansong_2026_11_25_v59": 0,
+        "kuansong_2026_11_25_v60": 0,
+        "kuansong_2026_11_27_v70": 0
+      }
+    }
+  }
+}

@@ -18,6 +18,9 @@ def audit(directory):
     incumbent = Path(inputs["incumbent"]).name
     rivals = [Path(path).name for path in inputs["rivals"]]
     size = inputs["size"]
+    swap_seats = inputs.get("seat_order") == "swap_candidate_incumbent"
+    if "seat_order" in inputs and (not swap_seats or size < 3):
+        raise ValueError("unknown direct seat rotation")
     rows = []
     for index in range(inputs["seeds"]):
         seed = inputs["first_seed"] + index
@@ -27,6 +30,8 @@ def audit(directory):
         fixed = (rivals[offset:] + rivals[:offset])[:size-1]
         lineups = [[candidate, incumbent, *fixed[:size-2]]] if direct else [
             [candidate, *fixed], [incumbent, *fixed]]
+        if direct and swap_seats:
+            lineups.append([incumbent, candidate, *fixed[:size-2]])
         if row["seed"] != seed or row["direct"] != direct or len(row["games"]) != size*len(lineups):
             raise ValueError(f"incomplete or incorrect rotations at {seed}")
         differences = []
@@ -41,7 +46,10 @@ def audit(directory):
                 points = zero_sum_scores(raw)
                 scores.update({name:points[str(j)] for j,name in enumerate(order,1)
                                if name in (candidate,incumbent)})
-            differences.append(scores[candidate] - scores[incumbent])
+                if direct:
+                    differences.append(scores[candidate] - scores[incumbent])
+            if not direct:
+                differences.append(scores[candidate] - scores[incumbent])
         if statistics.mean(differences) != row["gain"]:
             raise ValueError(f"incorrect stored gain at {seed}")
         rows.append(row)
@@ -67,6 +75,8 @@ def release(previous, output, gates, duel_check=None):
         size = str(inputs["size"])
         if not result["pass_gate"] or not 2 <= int(size) <= 8 or size in approvals:
             raise ValueError("this gate cannot authorize the requested lane")
+        if int(size)>2 and inputs.get("seat_order") != "swap_candidate_incumbent":
+            raise ValueError("multiplayer promotion requires exchanging both policies with the same other seats")
         current = lanes[size] if int(size)<4 else exact.get(size,lanes["4"])
         if inputs["players"][inputs["incumbent"]] != current["sha256"]:
             raise ValueError("the tested incumbent differs from the live lane")
