@@ -1884,6 +1884,49 @@ json decide(const json& v,bool avoid_early_settlement=false){
 
 #ifdef KUANSONG_ARENA
 nlohmann::json arena_decision(const nlohmann::json& view){return decide(view);}
+#ifdef KUANSONG_WALL_DEPARTURE
+std::optional<json> reconsider_opening_wall(const json& view,const json& incumbent) {
+    if(view.value("step",0)!=0 || view.value("round",0)<2 || !view.contains("walls") || !view.at("walls").is_string())return {};
+    const auto action=incumbent.at("action").get<std::string>();
+    auto it=std::find(names.begin(),names.begin()+4,action);
+    if(it==names.begin()+4)return {};
+    const int dir=int(it-names.begin());
+    const auto walls=view.at("walls").get<std::string>();
+    if(walls.size()!=12 || walls.compare(3*dir,3,"墙")!=0)return {};
+    const auto reason=incumbent.at("trace").at("expected").get<std::string>();
+    if(reason.find("所有相容状态")!=reason.npos || reason.find("点杀")!=reason.npos)return {};
+    const auto s=read(view);
+    if(s.count!=2 || s.self<0 || s.target<0 || s.own_steps.empty())return {};
+    const auto& last=s.own_steps.back();
+    bool just_hit=last.hit && last.position==s.position && last.round==s.round-1;
+#ifdef KUANSONG_EARLY_DEPARTURE
+    if(!just_hit && reason.find("探")==reason.npos)return {};
+#else
+    if(!just_hit || last.number!=1)return {};
+#endif
+    const auto map=infer(s,view.value("block_pool",json::array()));
+    const auto rival=locate(s,map,s.target);
+    if(rival[s.position]>.20)return {};
+    auto gain=[&](int p) {
+        const double fresh=!s.board[p].visits;
+        return fresh*(1.+12.*map[p].coin+31.*map[p].pod)+5.*rival[p]-.7*map[p].loud;
+    };
+    int chosen=-1;
+    double best=.15;
+    for(int d=0;d<4;++d) {
+        if(walls.compare(3*d,3,"空")!=0 || map[s.position].pass[d]<.55)continue;
+        const int q=move(s.position,d);
+        double onward=0.;
+        for(int n=0;n<4;++n)if(n!=(d^1))
+            onward=std::max(onward,map[q].pass[n]*gain(move(q,n)));
+        const double reach=map[s.position].pass[d];
+        const double score=reach*(gain(q)+.65*(1.-map[q].stop_probability())*onward)-(1.-reach)*2.;
+        if(score>best){best=score;chosen=d;}
+    }
+    if(chosen<0)return {};
+    return tactical_action(view,chosen,best,"本回合起步时已知前方有墙，比较相邻通路及再走一步的探索、逃生与捕捉机会。");
+}
+#endif
 std::optional<nlohmann::json> settlement_choice(const nlohmann::json& view,const std::string& action,
                                                 const std::string& reason,double sample_equity,int settlement_step){
 #ifdef KUANSONG_OBSERVED_STOPS

@@ -16,6 +16,9 @@ using nlohmann::json;
 json respond(json input);
 #ifdef KUANSONG_ARENA
 json arena_decision(const json& view);
+#ifdef KUANSONG_WALL_DEPARTURE
+std::optional<json> reconsider_opening_wall(const json& view,const json& incumbent);
+#endif
 std::optional<json> settlement_choice(const json& view,const std::string& action,const std::string& reason,
                                       double sample_equity,int settlement_step);
 #endif
@@ -246,7 +249,15 @@ int main() {
     std::string line;
     while (std::getline(std::cin, line)) {
         try {
-            std::cout << decide(json::parse(line), memory).dump() << std::endl;
+            const auto view = json::parse(line);
+            auto decision = decide(view, memory);
+#ifdef KUANSONG_WALL_DEPARTURE
+            if (auto alternate = reconsider_opening_wall(view,decision)) {
+                decision = std::move(*alternate);
+                memory.reset();
+            }
+#endif
+            std::cout << decision.dump() << std::endl;
         } catch (const std::exception& error) {
             std::cerr << error.what() << '\n';
             return 1;
