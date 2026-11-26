@@ -51,7 +51,7 @@ def audit(directory):
     return report
 
 
-def release(previous, output, gates):
+def release(previous, output, gates, duel_check=None):
     if not re.fullmatch(r"round-[0-9]{2}",output.name):
         raise ValueError("expected a numbered release directory")
     baseline = read(previous)
@@ -70,6 +70,8 @@ def release(previous, output, gates):
         current = lanes[size] if int(size)<4 else exact.get(size,lanes["4"])
         if inputs["players"][inputs["incumbent"]] != current["sha256"]:
             raise ValueError("the tested incumbent differs from the live lane")
+        if inputs["environment"]["plugin_sha256"] != binary_hash(Path("build/linux/plugins/long_night/libgame.so")):
+            raise ValueError("the promotion gate must use the pinned reference judge")
         candidate = Path(inputs["candidate"])
         sha = binary_hash(candidate)
         if sha != inputs["players"][str(candidate)]:
@@ -81,6 +83,24 @@ def release(previous, output, gates):
             exact[size] = updated
         approvals[size] = dict(report=(directory/"report.json").as_posix(),
                                sha256=binary_hash(directory/"report.json"))
+        if size == "2":
+            if duel_check is None:
+                raise ValueError("the online walked-stop difference requires a duel cross-check")
+            checked = audit(duel_check)
+            other = checked["inputs"]
+            if not checked["pass_gate"] or any(other[k] != inputs[k] for k in ("candidate","incumbent","size")):
+                raise ValueError("online-rule cross-check did not verify this exact duel")
+            if not all(other["players"][other[k]] == inputs["players"][inputs[k]] for k in ("candidate","incumbent")):
+                raise ValueError("cross-check used different strategies")
+            expected = dict(inputs["environment"])
+            expected["plugin_sha256"] = binary_hash(Path("build/field-stop-referee/plugins/long_night/libgame.so"))
+            if other["environment"] != expected or expected == inputs["environment"]:
+                raise ValueError("unexpected sensitivity judge")
+            a, b = inputs["first_seed"], other["first_seed"]
+            if a < b + other["seeds"] and b < a + inputs["seeds"]:
+                raise ValueError("overlapping verification maps")
+            approvals[size]["walked_stop_check"] = dict(report=(duel_check/"report.json").as_posix(),
+                                                        sha256=binary_hash(duel_check/"report.json"))
     for lane in [*lanes.values(),*exact.values()]:
         if binary_hash(Path(lane["path"])) != lane["sha256"]:
             raise ValueError("route input digest mismatch")
@@ -128,9 +148,10 @@ if __name__ == "__main__":
     package.add_argument("previous",type=Path)
     package.add_argument("output",type=Path)
     package.add_argument("gates",nargs="+",type=Path)
+    package.add_argument("--duel-check",type=Path)
     args = parser.parse_args()
     if args.command == "audit":
         result = audit(args.gate)
         print({k:v for k,v in result.items() if k!="inputs"})
     else:
-        print(release(args.previous,args.output,args.gates)["winner"])
+        print(release(args.previous,args.output,args.gates,args.duel_check)["winner"])

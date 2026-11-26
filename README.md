@@ -61,6 +61,8 @@ python3 -m bench.standings results/three-seat-comparison
 
 晋级复验使用 `python3 -m bench.field_challenge <候选程序> <该人数线上程序> <结果目录> --rivals <对手程序…> --size <人数> --seed <新种子起点> --count <地图数> --jobs <并行数>`。开赛锁定候选、对手、裁判和种子，一半地图让两个版本同桌，另一半让两者分别坐到同一组对手的相同座位。每张图轮遍所有座位。按地图、分对阵类型重采样，以平均零和分增量的单侧 99.5% 下界大于零、两类对阵的平均增量均不为负作为该次通过条件。每次复验使用未参与选版的地图并记录全部尝试。该界限描述单次比较。发布只替换通过复验的人数赛道，保留程序摘要、逐局计分和生产回执。
 
+双人实战出现过双方都走过再主动停步后继续下一回合的情况。用 `python3 -m bench.field_stop_fixture` 从已编译参考裁判生成独立对照实例，再为同一双人候选另选一批地图，给复验命令加上 `--referee build/field-stop-referee/kuansong_cli`。使用 `python3 -m bench.field_release build <当前路由报告> <新发布目录> <原裁判通过的验证目录> --duel-check <对照裁判通过的验证目录>` 构建路由。用 `python3 -m bench.archive_field <本次实验目录> <归档目录>` 逐局重算并保存原始比分。[实战假设和验证记录](bench/evolution_history/2026-11-27-field-report.md)
+
 ## QQ 实战
 
 群内发送 `#宽松 帮助` 查看指令。常用操作为 `#宽松 加入`、`#宽松 退出` 和 `#宽松 战绩`。管理员、指令别名、单机限制与回复设置见[开发文档](docs/development.md#10-群指令兼容)。

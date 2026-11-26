@@ -116,6 +116,22 @@ struct Scenario {
                 // A new wall report may make a blind opening collision less
                 // likely. Later steps retain the chance of an unknown wall.
                 if(!stepNo)for(int d=0;d<4;++d)if(go[i][d]<0)odds[d]*=.15;
+#ifdef KUANSONG_RIVAL_NEW_CELLS
+                // Field junctions compare successful directions only. Keep the
+                // original probability of hitting a wall or ending this turn.
+                double openWeight=0,adjustedWeight=0;
+                auto adjusted=odds;
+                for(int d=0;d<4;++d)if(go[i][d]>=0){
+                    int q=position(go[i][d]);
+                    bool seenBefore=w.seen[1][slot(q)]&(1<<loc(q));
+                    bool backtracks=last<4 && d==(last^1);
+                    if(!seenBefore && !backtracks && q!=position(i))adjusted[d]*=2.;
+                    openWeight+=odds[d];
+                    adjustedWeight+=adjusted[d];
+                }
+                if(adjustedWeight>0)for(int d=0;d<4;++d)if(go[i][d]>=0)
+                    odds[d]=adjusted[d]*openWeight/adjustedWeight;
+#endif
                 const double unit=current/accumulate(odds.begin(),odds.end(),0.);
                 const int from=position(i);
                 rivalEnds[from]+=unit*odds[4];

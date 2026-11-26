@@ -198,11 +198,19 @@ struct State {
         auto it=scores.find(seat);
         return it==scores.end()?0.:it->second.estimate();
     }
+#ifdef KUANSONG_OBSERVED_STOPS
+    bool duel_stops_can_continue() const {
+#ifdef KUANSONG_FIELD_WALKED_STOPS
+        if(last>=0 && stop_history.first_walked_and_stopped())return true;
+#endif
+        return stop_history.continued_after_same_stops(last>=0);
+    }
+#endif
     std::optional<double> settlement_margin() const {
         if(!score_continuous || !out.empty() || count<2 || self!=count-1 ||
            int(voluntary.size())!=count-1 || voluntary.contains(self))return {};
 #ifdef KUANSONG_OBSERVED_STOPS
-        if(count==2 && stop_history.continued_after_same_stops(last>=0))return {};
+        if(count==2 && duel_stops_can_continue())return {};
 #endif
         double opponent=0;
         for(int seat=0;seat<count;++seat)if(seat!=self)opponent=std::max(opponent,score_estimate(seat));
@@ -1099,7 +1107,7 @@ std::optional<json> payout_choice(const State& s,const Map& map,const json& view
 std::optional<json> wall_stop(const State& s,const json& view) {
     if(s.count!=2 || s.self<0 || !s.out.empty() || !s.score_continuous)return {};
 #ifdef KUANSONG_OBSERVED_STOPS
-    if(s.self==1 && s.stop_history.continued_after_same_stops(s.last>=0))return {};
+    if(s.self==1 && s.duel_stops_can_continue())return {};
 #endif
     double lead=s.score_estimate(s.self)-s.score_estimate(1-s.self);
     if(s.self==0) {

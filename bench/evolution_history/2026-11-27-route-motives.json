@@ -1,0 +1,71 @@
+{
+  "early": {
+    "toward_exit": {
+      "games": 5,
+      "junctions": 40,
+      "chosen": 20,
+      "expected": 17.85583343121658,
+      "mean_log_gain": -0.018475959116659346
+    },
+    "toward_opponent": {
+      "games": 4,
+      "junctions": 37,
+      "chosen": 19,
+      "expected": 19.223437614632424,
+      "mean_log_gain": -0.05634869486335843
+    },
+    "unvisited": {
+      "games": 4,
+      "junctions": 39,
+      "chosen": 26,
+      "expected": 23.94168098006324,
+      "mean_log_gain": -0.00454350748968666
+    }
+  },
+  "later_other": {
+    "toward_exit": {
+      "games": 5,
+      "junctions": 45,
+      "chosen": 25,
+      "expected": 22.908991698876235,
+      "mean_log_gain": -0.020750160023381845
+    },
+    "toward_opponent": {
+      "games": 5,
+      "junctions": 41,
+      "chosen": 28,
+      "expected": 21.13804393649738,
+      "mean_log_gain": 0.06403601492809949
+    },
+    "unvisited": {
+      "games": 5,
+      "junctions": 43,
+      "chosen": 37,
+      "expected": 30.64091566391488,
+      "mean_log_gain": 0.06287300225711907
+    }
+  },
+  "reviewed_cases": {
+    "toward_exit": {
+      "games": 2,
+      "junctions": 19,
+      "chosen": 11,
+      "expected": 9.301189798318248,
+      "mean_log_gain": 0.009356508395725426
+    },
+    "toward_opponent": {
+      "games": 2,
+      "junctions": 19,
+      "chosen": 9,
+      "expected": 8.15468044434894,
+      "mean_log_gain": -0.021489332689932302
+    },
+    "unvisited": {
+      "games": 2,
+      "junctions": 22,
+      "chosen": 19,
+      "expected": 14.24073448604942,
+      "mean_log_gain": 0.10545292778736015
+    }
+  }
+}

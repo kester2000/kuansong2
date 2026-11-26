@@ -14,7 +14,8 @@ from bench.zero_sum import zero_sum_scores
 from relay.session import run
 
 
-def challenge(candidate, incumbent, rivals, size, seed, count, jobs, output):
+def challenge(candidate, incumbent, rivals, size, seed, count, jobs, output,
+              referee=Path("build/linux/kuansong_cli")):
     if size < 2 or size > 8 or len(rivals) < size - 1 or count < 2 or jobs < 1:
         raise ValueError("invalid field challenge configuration")
     binaries = [path.resolve(strict=True) for path in [candidate, incumbent, *rivals]]
@@ -22,7 +23,9 @@ def challenge(candidate, incumbent, rivals, size, seed, count, jobs, output):
     hashes = {str(path): binary_hash(path) for path in binaries}
     if len(set(hashes.values())) != len(binaries):
         raise ValueError("require distinct strategy binaries")
-    referee = Path("build/linux/kuansong_cli").resolve(strict=True)
+    referee = referee.absolute()
+    if not referee.is_file():
+        raise ValueError("missing referee")
     renderer = Path("bench/public_sheet_renderer.py").resolve(strict=True)
     env = [referee, referee.parent/"plugins/long_night/libgame.so", renderer,
            referee.parent/"libbot_core.so", referee.parent/"match_game_runner"]
@@ -102,6 +105,7 @@ if __name__=="__main__":
     for name in ["candidate","incumbent","output"]:
         p.add_argument(name,type=Path)
     p.add_argument("--rivals",type=Path,nargs="+",required=True)
+    p.add_argument("--referee", type=Path, default=Path("build/linux/kuansong_cli"))
     for name in ["size","seed","count","jobs"]:
         p.add_argument("--"+name,type=int,required=True)
     challenge(**vars(p.parse_args()))

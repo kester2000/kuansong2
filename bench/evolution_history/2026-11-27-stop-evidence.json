@@ -1,0 +1,309 @@
+{
+  "observed_duels": 30,
+  "explicit_both_stopped": [
+    {
+      "game": 676,
+      "round": 1,
+      "first": {
+        "stop": true,
+        "steps": 2,
+        "seq": 686
+      },
+      "second": {
+        "stop": true,
+        "steps": 3,
+        "seq": 692
+      },
+      "continued": true
+    },
+    {
+      "game": 772,
+      "round": 1,
+      "first": {
+        "stop": true,
+        "steps": 3,
+        "seq": 783
+      },
+      "second": {
+        "stop": true,
+        "steps": 4,
+        "seq": 790
+      },
+      "continued": true
+    },
+    {
+      "game": 1616,
+      "round": 2,
+      "first": {
+        "stop": true,
+        "steps": 2,
+        "seq": 1640
+      },
+      "second": {
+        "stop": true,
+        "steps": 12,
+        "seq": 1656
+      },
+      "continued": true
+    },
+    {
+      "game": 2286,
+      "round": 3,
+      "first": {
+        "stop": true,
+        "steps": 2,
+        "seq": 2321
+      },
+      "second": {
+        "stop": true,
+        "steps": 2,
+        "seq": 2326
+      },
+      "continued": true
+    },
+    {
+      "game": 2286,
+      "round": 4,
+      "first": {
+        "stop": true,
+        "steps": 1,
+        "seq": 2334
+      },
+      "second": {
+        "stop": true,
+        "steps": 1,
+        "seq": 2338
+      },
+      "continued": true
+    },
+    {
+      "game": 2286,
+      "round": 5,
+      "first": {
+        "stop": true,
+        "steps": 3,
+        "seq": 2347
+      },
+      "second": {
+        "stop": true,
+        "steps": 3,
+        "seq": 2353
+      },
+      "continued": true
+    }
+  ],
+  "original_probe": [
+    {
+      "seed": 271120,
+      "opening": [
+        [
+          "上",
+          "停止"
+        ],
+        [
+          "上",
+          "停止"
+        ]
+      ],
+      "rounds": [
+        1
+      ],
+      "plugin": "839d6a5883febff4797d1a976421f3935407aba761e40e5299699b0c79495387"
+    },
+    {
+      "seed": 271121,
+      "opening": [
+        [
+          "下",
+          "停止"
+        ],
+        [
+          "下",
+          "停止"
+        ]
+      ],
+      "rounds": [
+        1
+      ],
+      "plugin": "839d6a5883febff4797d1a976421f3935407aba761e40e5299699b0c79495387"
+    },
+    {
+      "seed": 271122,
+      "opening": [
+        [
+          "上",
+          "停止"
+        ],
+        [
+          "上",
+          "停止"
+        ]
+      ],
+      "rounds": [
+        1
+      ],
+      "plugin": "839d6a5883febff4797d1a976421f3935407aba761e40e5299699b0c79495387"
+    },
+    {
+      "seed": 271123,
+      "opening": [
+        [
+          "下",
+          "停止"
+        ],
+        [
+          "上",
+          "停止"
+        ]
+      ],
+      "rounds": [
+        1
+      ],
+      "plugin": "839d6a5883febff4797d1a976421f3935407aba761e40e5299699b0c79495387"
+    },
+    {
+      "seed": 271124,
+      "opening": [
+        [
+          "上",
+          "停止"
+        ],
+        [
+          "上",
+          "停止"
+        ]
+      ],
+      "rounds": [
+        1
+      ],
+      "plugin": "839d6a5883febff4797d1a976421f3935407aba761e40e5299699b0c79495387"
+    },
+    {
+      "seed": 271125,
+      "opening": [
+        [
+          "上",
+          "停止"
+        ],
+        [
+          "上",
+          "停止"
+        ]
+      ],
+      "rounds": [
+        1
+      ],
+      "plugin": "839d6a5883febff4797d1a976421f3935407aba761e40e5299699b0c79495387"
+    }
+  ],
+  "changed_probe": [
+    {
+      "seed": 271120,
+      "opening": [
+        [
+          "上",
+          "停止"
+        ],
+        [
+          "上",
+          "停止"
+        ]
+      ],
+      "rounds": [
+        1,
+        2
+      ],
+      "plugin": "d53bb6bcd8efc629408943dd8d6ca9552f4f1ef0ac5b21624666396265b25fd6"
+    },
+    {
+      "seed": 271121,
+      "opening": [
+        [
+          "下",
+          "停止"
+        ],
+        [
+          "下",
+          "停止"
+        ]
+      ],
+      "rounds": [
+        1,
+        2
+      ],
+      "plugin": "d53bb6bcd8efc629408943dd8d6ca9552f4f1ef0ac5b21624666396265b25fd6"
+    },
+    {
+      "seed": 271122,
+      "opening": [
+        [
+          "上",
+          "停止"
+        ],
+        [
+          "上",
+          "停止"
+        ]
+      ],
+      "rounds": [
+        1,
+        2
+      ],
+      "plugin": "d53bb6bcd8efc629408943dd8d6ca9552f4f1ef0ac5b21624666396265b25fd6"
+    },
+    {
+      "seed": 271123,
+      "opening": [
+        [
+          "下",
+          "停止"
+        ],
+        [
+          "上",
+          "停止"
+        ]
+      ],
+      "rounds": [
+        1,
+        2
+      ],
+      "plugin": "d53bb6bcd8efc629408943dd8d6ca9552f4f1ef0ac5b21624666396265b25fd6"
+    },
+    {
+      "seed": 271124,
+      "opening": [
+        [
+          "上",
+          "停止"
+        ],
+        [
+          "上",
+          "停止"
+        ]
+      ],
+      "rounds": [
+        1,
+        2
+      ],
+      "plugin": "d53bb6bcd8efc629408943dd8d6ca9552f4f1ef0ac5b21624666396265b25fd6"
+    },
+    {
+      "seed": 271125,
+      "opening": [
+        [
+          "上",
+          "停止"
+        ],
+        [
+          "上",
+          "停止"
+        ]
+      ],
+      "rounds": [
+        1,
+        2
+      ],
+      "plugin": "d53bb6bcd8efc629408943dd8d6ca9552f4f1ef0ac5b21624666396265b25fd6"
+    }
+  ]
+}
