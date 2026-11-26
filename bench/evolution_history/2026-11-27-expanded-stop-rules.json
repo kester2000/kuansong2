@@ -1,0 +1,101 @@
+{
+  "resolved_same_mode_games": 84,
+  "double_voluntary_stops": [
+    {
+      "day": "2026-11-21",
+      "sample_id": 59,
+      "round": 3,
+      "walked": [
+        46,
+        15
+      ],
+      "continued": false,
+      "capture_by_numbered_summary": true,
+      "final_reason": "survivors"
+    },
+    {
+      "day": "2026-11-24",
+      "sample_id": 65,
+      "round": 1,
+      "walked": [
+        2,
+        3
+      ],
+      "continued": true,
+      "capture_by_numbered_summary": false,
+      "final_reason": "survivors"
+    },
+    {
+      "day": "2026-11-24",
+      "sample_id": 67,
+      "round": 1,
+      "walked": [
+        3,
+        4
+      ],
+      "continued": true,
+      "capture_by_numbered_summary": false,
+      "final_reason": "survivors"
+    },
+    {
+      "day": "2026-11-24",
+      "sample_id": 77,
+      "round": 2,
+      "walked": [
+        2,
+        12
+      ],
+      "continued": true,
+      "capture_by_numbered_summary": false,
+      "final_reason": "survivors"
+    },
+    {
+      "day": "2026-11-25",
+      "sample_id": 80,
+      "round": 3,
+      "walked": [
+        2,
+        2
+      ],
+      "continued": true,
+      "capture_by_numbered_summary": false,
+      "final_reason": "survivors"
+    },
+    {
+      "day": "2026-11-25",
+      "sample_id": 80,
+      "round": 4,
+      "walked": [
+        1,
+        1
+      ],
+      "continued": true,
+      "capture_by_numbered_summary": false,
+      "final_reason": "survivors"
+    },
+    {
+      "day": "2026-11-25",
+      "sample_id": 80,
+      "round": 5,
+      "walked": [
+        3,
+        3
+      ],
+      "continued": true,
+      "capture_by_numbered_summary": false,
+      "final_reason": "survivors"
+    },
+    {
+      "day": "2026-11-26",
+      "sample_id": 89,
+      "round": 2,
+      "walked": [
+        4,
+        16
+      ],
+      "continued": false,
+      "capture_by_numbered_summary": true,
+      "final_reason": "survivors"
+    }
+  ]
+}

@@ -191,7 +191,12 @@ add_field_brain(kuansong_field_exploring_rival KUANSONG_CORE_PLANNER KUANSONG_RE
     KUANSONG_FIELD_HUNTER KUANSONG_RIVAL_LONG_PATH KUANSONG_RIVAL_NEW_CELLS)
 add_evolution_strategy(kuansong_2026_11_27_v81 10555396 kuansong_field_hunter_76)
 add_evolution_strategy(kuansong_2026_11_27_v82 10555396 kuansong_field_exploring_rival)
-foreach(version IN ITEMS 81 82)
+add_field_brain(kuansong_field_earlier_rivals KUANSONG_CORE_PLANNER KUANSONG_REFEREE_SCORE
+    KUANSONG_FIELD_HUNTER KUANSONG_RIVAL_LONG_PATH KUANSONG_RIVAL_NEW_CELLS KUANSONG_LONGITUDINAL_PRIOR)
+add_evolution_strategy(kuansong_2026_11_27_v83 10555396 kuansong_field_earlier_rivals)
+add_evolution_strategy(kuansong_field_earlier_sparring 10555396)
+target_compile_definitions(kuansong_field_earlier_sparring PRIVATE KUANSONG_FIELD_SPARRING KUANSONG_LONGITUDINAL_PRIOR)
+foreach(version IN ITEMS 81 82 83)
     set(target kuansong_2026_11_27_v${version})
     target_sources(${target} PRIVATE long_night/kuansong_2026_11_25.cpp)
     target_compile_definitions(${target} PRIVATE KUANSONG_FRESH_POSTERIOR KUANSONG_TRY_FINISH

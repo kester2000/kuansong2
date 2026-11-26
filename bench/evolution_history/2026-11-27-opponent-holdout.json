@@ -1,0 +1,41 @@
+{
+  "all_duels": 30,
+  "matched_duels": 29,
+  "training_players": 6,
+  "test_players": 2,
+  "overlap_players": 2,
+  "prior_effective_choices": 12,
+  "early_leave_opponent_out": {
+    "games": 21,
+    "players": 6,
+    "choices": 313,
+    "adaptive_gain": 0.00195860648838952,
+    "mean_game_gain": 0.0008060015677994706,
+    "mean_player_gain": 0.002100803503099996,
+    "positive_games": 10,
+    "positive_players": 4,
+    "fixed_vs_uniform": 0.18347785040424677
+  },
+  "later": {
+    "games": 6,
+    "players": 2,
+    "choices": 76,
+    "adaptive_gain": 0.0013496505836403147,
+    "mean_game_gain": 0.0011769788397578073,
+    "mean_player_gain": -0.0010432501998891848,
+    "positive_games": 4,
+    "positive_players": 1,
+    "fixed_vs_uniform": 0.20120730293173802
+  },
+  "later_leave_opponent_out": {
+    "games": 6,
+    "players": 2,
+    "choices": 76,
+    "adaptive_gain": -0.004220056182584519,
+    "mean_game_gain": -0.0039744323340394,
+    "mean_player_gain": -0.005562259891204908,
+    "positive_games": 3,
+    "positive_players": 0,
+    "fixed_vs_uniform": 0.21507247700128307
+  }
+}

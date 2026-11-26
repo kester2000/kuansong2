@@ -1,0 +1,392 @@
+{
+  "games": 14,
+  "checked": {
+    "validated": 159,
+    "unknown_edge": 2
+  },
+  "baseline": "kuansong_2026_11_25_v59",
+  "totals": {
+    "kuansong_2026_11_25_v59": {
+      "prefixes": 161,
+      "moves": 126,
+      "comparable": 159,
+      "wall": 21,
+      "lands_on_rival": 3,
+      "wall_capture": 1,
+      "stop": 7,
+      "unknown": 2,
+      "stop_capture": 1
+    },
+    "kuansong_2026_11_27_v82": {
+      "prefixes": 161,
+      "wall": 17,
+      "different_action": 22,
+      "comparable": 159,
+      "introduces_wall": 2,
+      "moves": 133,
+      "avoids_baseline_wall": 7,
+      "lands_on_rival": 3,
+      "wall_capture": 1,
+      "stop": 5,
+      "unknown": 1,
+      "stop_capture": 1
+    },
+    "kuansong_2026_11_27_v83": {
+      "prefixes": 161,
+      "wall": 17,
+      "different_action": 22,
+      "comparable": 159,
+      "introduces_wall": 2,
+      "moves": 133,
+      "avoids_baseline_wall": 7,
+      "lands_on_rival": 3,
+      "wall_capture": 1,
+      "stop": 5,
+      "unknown": 1,
+      "stop_capture": 1
+    }
+  },
+  "per_game": {
+    "1568": {
+      "kuansong_2026_11_25_v59": {
+        "prefixes": 16,
+        "moves": 14,
+        "comparable": 16,
+        "wall": 2
+      },
+      "kuansong_2026_11_27_v82": {
+        "prefixes": 16,
+        "wall": 2,
+        "different_action": 2,
+        "comparable": 16,
+        "introduces_wall": 1,
+        "moves": 14,
+        "avoids_baseline_wall": 1
+      },
+      "kuansong_2026_11_27_v83": {
+        "prefixes": 16,
+        "wall": 2,
+        "different_action": 2,
+        "comparable": 16,
+        "introduces_wall": 1,
+        "moves": 14,
+        "avoids_baseline_wall": 1
+      }
+    },
+    "1800": {
+      "kuansong_2026_11_25_v59": {
+        "prefixes": 14,
+        "moves": 10,
+        "comparable": 14,
+        "wall": 2,
+        "lands_on_rival": 1,
+        "wall_capture": 1
+      },
+      "kuansong_2026_11_27_v82": {
+        "prefixes": 14,
+        "moves": 11,
+        "comparable": 14,
+        "wall": 1,
+        "different_action": 2,
+        "avoids_baseline_wall": 1,
+        "lands_on_rival": 1,
+        "wall_capture": 1
+      },
+      "kuansong_2026_11_27_v83": {
+        "prefixes": 14,
+        "moves": 11,
+        "comparable": 14,
+        "wall": 1,
+        "different_action": 2,
+        "avoids_baseline_wall": 1,
+        "lands_on_rival": 1,
+        "wall_capture": 1
+      }
+    },
+    "2265": {
+      "kuansong_2026_11_25_v59": {
+        "prefixes": 6,
+        "moves": 6,
+        "comparable": 6
+      },
+      "kuansong_2026_11_27_v82": {
+        "prefixes": 6,
+        "moves": 6,
+        "comparable": 6
+      },
+      "kuansong_2026_11_27_v83": {
+        "prefixes": 6,
+        "moves": 6,
+        "comparable": 6
+      }
+    },
+    "2286": {
+      "kuansong_2026_11_25_v59": {
+        "prefixes": 14,
+        "moves": 12,
+        "comparable": 14,
+        "wall": 1,
+        "stop": 1
+      },
+      "kuansong_2026_11_27_v82": {
+        "prefixes": 14,
+        "moves": 12,
+        "comparable": 14,
+        "wall": 1,
+        "stop": 1,
+        "different_action": 3
+      },
+      "kuansong_2026_11_27_v83": {
+        "prefixes": 14,
+        "moves": 12,
+        "comparable": 14,
+        "wall": 1,
+        "stop": 1,
+        "different_action": 3
+      }
+    },
+    "2380": {
+      "kuansong_2026_11_25_v59": {
+        "prefixes": 10,
+        "moves": 9,
+        "comparable": 10,
+        "wall": 1
+      },
+      "kuansong_2026_11_27_v82": {
+        "prefixes": 10,
+        "moves": 9,
+        "comparable": 10,
+        "wall": 1
+      },
+      "kuansong_2026_11_27_v83": {
+        "prefixes": 10,
+        "moves": 9,
+        "comparable": 10,
+        "wall": 1
+      }
+    },
+    "2414": {
+      "kuansong_2026_11_25_v59": {
+        "prefixes": 14,
+        "moves": 12,
+        "comparable": 14,
+        "wall": 1,
+        "stop": 1
+      },
+      "kuansong_2026_11_27_v82": {
+        "prefixes": 14,
+        "moves": 13,
+        "comparable": 14,
+        "different_action": 2,
+        "avoids_baseline_wall": 1,
+        "stop": 1
+      },
+      "kuansong_2026_11_27_v83": {
+        "prefixes": 14,
+        "moves": 13,
+        "comparable": 14,
+        "different_action": 2,
+        "avoids_baseline_wall": 1,
+        "stop": 1
+      }
+    },
+    "2479": {
+      "kuansong_2026_11_25_v59": {
+        "prefixes": 8,
+        "moves": 5,
+        "comparable": 8,
+        "wall": 3
+      },
+      "kuansong_2026_11_27_v82": {
+        "prefixes": 8,
+        "moves": 5,
+        "comparable": 8,
+        "wall": 3,
+        "different_action": 1
+      },
+      "kuansong_2026_11_27_v83": {
+        "prefixes": 8,
+        "moves": 5,
+        "comparable": 8,
+        "wall": 3,
+        "different_action": 1
+      }
+    },
+    "2533": {
+      "kuansong_2026_11_25_v59": {
+        "prefixes": 7,
+        "moves": 5,
+        "comparable": 7,
+        "wall": 1,
+        "stop": 1
+      },
+      "kuansong_2026_11_27_v82": {
+        "prefixes": 7,
+        "moves": 5,
+        "comparable": 7,
+        "wall": 1,
+        "stop": 1
+      },
+      "kuansong_2026_11_27_v83": {
+        "prefixes": 7,
+        "moves": 5,
+        "comparable": 7,
+        "wall": 1,
+        "stop": 1
+      }
+    },
+    "2591": {
+      "kuansong_2026_11_25_v59": {
+        "prefixes": 9,
+        "moves": 7,
+        "comparable": 9,
+        "wall": 2
+      },
+      "kuansong_2026_11_27_v82": {
+        "prefixes": 9,
+        "moves": 8,
+        "comparable": 9,
+        "different_action": 1,
+        "avoids_baseline_wall": 1,
+        "wall": 1
+      },
+      "kuansong_2026_11_27_v83": {
+        "prefixes": 9,
+        "moves": 8,
+        "comparable": 9,
+        "different_action": 1,
+        "avoids_baseline_wall": 1,
+        "wall": 1
+      }
+    },
+    "2639": {
+      "kuansong_2026_11_25_v59": {
+        "prefixes": 15,
+        "moves": 13,
+        "comparable": 15,
+        "stop": 2
+      },
+      "kuansong_2026_11_27_v82": {
+        "prefixes": 15,
+        "moves": 13,
+        "comparable": 15,
+        "wall": 1,
+        "different_action": 2,
+        "introduces_wall": 1,
+        "stop": 1
+      },
+      "kuansong_2026_11_27_v83": {
+        "prefixes": 15,
+        "moves": 13,
+        "comparable": 15,
+        "wall": 1,
+        "different_action": 2,
+        "introduces_wall": 1,
+        "stop": 1
+      }
+    },
+    "2834": {
+      "kuansong_2026_11_25_v59": {
+        "prefixes": 19,
+        "moves": 13,
+        "comparable": 17,
+        "unknown": 2,
+        "wall": 1,
+        "lands_on_rival": 2,
+        "stop_capture": 1
+      },
+      "kuansong_2026_11_27_v82": {
+        "prefixes": 19,
+        "moves": 13,
+        "comparable": 17,
+        "different_action": 2,
+        "wall": 2,
+        "unknown": 1,
+        "lands_on_rival": 2,
+        "stop_capture": 1
+      },
+      "kuansong_2026_11_27_v83": {
+        "prefixes": 19,
+        "moves": 13,
+        "comparable": 17,
+        "different_action": 2,
+        "wall": 2,
+        "unknown": 1,
+        "lands_on_rival": 2,
+        "stop_capture": 1
+      }
+    },
+    "2891": {
+      "kuansong_2026_11_25_v59": {
+        "prefixes": 8,
+        "moves": 3,
+        "comparable": 8,
+        "wall": 5
+      },
+      "kuansong_2026_11_27_v82": {
+        "prefixes": 8,
+        "moves": 6,
+        "comparable": 8,
+        "wall": 2,
+        "different_action": 3,
+        "avoids_baseline_wall": 3
+      },
+      "kuansong_2026_11_27_v83": {
+        "prefixes": 8,
+        "moves": 6,
+        "comparable": 8,
+        "wall": 2,
+        "different_action": 3,
+        "avoids_baseline_wall": 3
+      }
+    },
+    "3148": {
+      "kuansong_2026_11_25_v59": {
+        "prefixes": 11,
+        "moves": 9,
+        "comparable": 11,
+        "wall": 1,
+        "stop": 1
+      },
+      "kuansong_2026_11_27_v82": {
+        "prefixes": 11,
+        "moves": 9,
+        "comparable": 11,
+        "different_action": 3,
+        "wall": 1,
+        "stop": 1
+      },
+      "kuansong_2026_11_27_v83": {
+        "prefixes": 11,
+        "moves": 9,
+        "comparable": 11,
+        "different_action": 3,
+        "wall": 1,
+        "stop": 1
+      }
+    },
+    "3214": {
+      "kuansong_2026_11_25_v59": {
+        "prefixes": 10,
+        "moves": 8,
+        "comparable": 10,
+        "stop": 1,
+        "wall": 1
+      },
+      "kuansong_2026_11_27_v82": {
+        "prefixes": 10,
+        "moves": 9,
+        "comparable": 10,
+        "different_action": 1,
+        "wall": 1
+      },
+      "kuansong_2026_11_27_v83": {
+        "prefixes": 10,
+        "moves": 9,
+        "comparable": 10,
+        "different_action": 1,
+        "wall": 1
+      }
+    }
+  }
+}

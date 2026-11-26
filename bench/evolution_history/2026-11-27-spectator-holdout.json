@@ -1,0 +1,39 @@
+{
+  "group_coverage": [
+    {
+      "pages": 3,
+      "reached_start": true,
+      "duels": 3,
+      "our_seat": 3,
+      "unresolved": 0
+    },
+    {
+      "pages": 80,
+      "reached_start": true,
+      "duels": 30,
+      "our_seat": 29,
+      "unresolved": 0
+    }
+  ],
+  "independent_duels": [
+    {
+      "day": "2026-11-25",
+      "mode": "幻变",
+      "turns": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "checked_turns": 5,
+          "choices": 27,
+          "mean_gain": -0.04586960083277779
+        },
+        {
+          "seat": 1,
+          "checked_turns": 4,
+          "choices": 32,
+          "mean_gain": -0.13070733594487993
+        }
+      ]
+    }
+  ]
+}

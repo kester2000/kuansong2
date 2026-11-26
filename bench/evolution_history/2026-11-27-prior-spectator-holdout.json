@@ -1,0 +1,96 @@
+{
+  "group_coverage": [
+    {
+      "pages": 18,
+      "reached_start": true,
+      "duels": 5,
+      "our_seat": 5,
+      "unresolved": 0
+    },
+    {
+      "pages": 240,
+      "reached_start": true,
+      "duels": 55,
+      "our_seat": 51,
+      "unresolved": 0
+    }
+  ],
+  "independent_duels": [
+    {
+      "day": "2026-11-10",
+      "mode": "经典",
+      "turns": 8,
+      "seats": [
+        {
+          "seat": 0,
+          "checked_turns": 3,
+          "choices": 16,
+          "mean_gain": 0.08267396677075199
+        },
+        {
+          "seat": 1,
+          "checked_turns": 2,
+          "choices": 9,
+          "mean_gain": 0.1381528439738873
+        }
+      ]
+    },
+    {
+      "day": "2026-11-11",
+      "mode": "经典",
+      "turns": 5,
+      "seats": [
+        {
+          "seat": 0,
+          "checked_turns": 3,
+          "choices": 18,
+          "mean_gain": -0.04600265337566006
+        },
+        {
+          "seat": 1,
+          "checked_turns": 2,
+          "choices": 7,
+          "mean_gain": 0.1498079519743007
+        }
+      ]
+    },
+    {
+      "day": "2026-11-12",
+      "mode": "幻变",
+      "turns": 9,
+      "seats": [
+        {
+          "seat": 0,
+          "checked_turns": 5,
+          "choices": 15,
+          "mean_gain": 0.05851202554568865
+        },
+        {
+          "seat": 1,
+          "checked_turns": 4,
+          "choices": 20,
+          "mean_gain": -0.1363023536885324
+        }
+      ]
+    },
+    {
+      "day": "2026-11-12",
+      "mode": "幻变",
+      "turns": 3,
+      "seats": [
+        {
+          "seat": 0,
+          "checked_turns": 1,
+          "choices": 3,
+          "mean_gain": -0.05898704189414037
+        },
+        {
+          "seat": 1,
+          "checked_turns": 1,
+          "choices": 19,
+          "mean_gain": -0.042154321872161137
+        }
+      ]
+    }
+  ]
+}

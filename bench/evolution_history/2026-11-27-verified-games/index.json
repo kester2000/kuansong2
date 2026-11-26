@@ -119,5 +119,30 @@
     "report_sha256": "6cd657ab79578d8796e7bd72f263fe43ed4bd369b170f1f474422ebfb03790c5",
     "journal": "round-18-trio.jsonl.gz",
     "journal_sha256": "fb79944659bd594962e7e9e453f52b979c586ad7d05786125ab0357e8de54373"
+  },
+  "round-19-duel": {
+    "candidate": "kuansong_2026_11_27_v70",
+    "incumbent": "kuansong_2026_11_25_v59",
+    "size": 2,
+    "head_finish_order": {
+      "behind": 165,
+      "ahead": 154,
+      "tied": 1
+    },
+    "report": {
+      "seeds": 320,
+      "games": 960,
+      "mean_gain": -56.25,
+      "by_matchup": {
+        "head_to_head": -68.75,
+        "same_opponents": -43.75
+      },
+      "lower_995": -192.1875,
+      "changed_seeds": 121,
+      "pass_gate": false
+    },
+    "report_sha256": "5154449e9adf811fb7ede02ecacf6c96e0d0ca270d3ae4ad449f73e2e7b9d82b",
+    "journal": "round-19-duel.jsonl.gz",
+    "journal_sha256": "517d44b7e0637042bceb7755df0c7b72194a4c7dd0828388599cebe059d067c6"
   }
 }

@@ -1,0 +1,193 @@
+{
+  "cutoff": "2026-11-24",
+  "earlier_games": 49,
+  "earlier_players": 6,
+  "earlier_choices": 621,
+  "earlier_counts": {
+    "opening": {
+      "上": 34,
+      "左": 24,
+      "右": 27,
+      "下": 28,
+      "停": 1
+    },
+    "after_one": {
+      "直": 37,
+      "侧": 64,
+      "返": 9
+    },
+    "later": {
+      "直": 166,
+      "侧": 160,
+      "返": 69,
+      "停": 2
+    }
+  },
+  "group_coverage": [
+    {
+      "pages": 18,
+      "reached_start": true,
+      "duels": 8,
+      "our_seat": 8,
+      "unresolved": 0
+    },
+    {
+      "pages": 240,
+      "reached_start": true,
+      "duels": 83,
+      "our_seat": 78,
+      "unresolved": 0
+    }
+  ],
+  "later_known": {
+    "games": 29,
+    "players": 6,
+    "decisions": 364,
+    "scores": {
+      "pooled_vs_marginal": {
+        "per_choice": 0.06948700085034785,
+        "per_player": 0.05648275174338682,
+        "positive_players": 5
+      },
+      "balanced_vs_marginal": {
+        "per_choice": 0.05942109359476417,
+        "per_player": 0.048287570913464375,
+        "positive_players": 5
+      },
+      "balanced_vs_pooled": {
+        "per_choice": -0.010065907255583696,
+        "per_player": -0.008195180829922459,
+        "positive_players": 2
+      }
+    }
+  },
+  "later_player_held_out": {
+    "games": 29,
+    "players": 6,
+    "decisions": 364,
+    "scores": {
+      "pooled_vs_marginal": {
+        "per_choice": 0.06850398354868277,
+        "per_player": 0.05742940258116175,
+        "positive_players": 5
+      },
+      "balanced_vs_marginal": {
+        "per_choice": 0.056452137421414146,
+        "per_player": 0.04682775422173368,
+        "positive_players": 5
+      },
+      "balanced_vs_pooled": {
+        "per_choice": -0.012051846127268617,
+        "per_player": -0.010601648359428078,
+        "positive_players": 1
+      }
+    }
+  },
+  "spectator_known": {
+    "games": 3,
+    "players": 3,
+    "decisions": 116,
+    "scores": {
+      "pooled_vs_marginal": {
+        "per_choice": 0.0038805455692707824,
+        "per_player": 0.0039882643180417275,
+        "positive_players": 1
+      },
+      "balanced_vs_marginal": {
+        "per_choice": 0.010022381172944142,
+        "per_player": 0.010578988379581765,
+        "positive_players": 2
+      },
+      "balanced_vs_pooled": {
+        "per_choice": 0.00614183560367333,
+        "per_player": 0.006590724061540008,
+        "positive_players": 2
+      }
+    }
+  },
+  "spectator_player_held_out": {
+    "games": 3,
+    "players": 3,
+    "decisions": 116,
+    "scores": {
+      "pooled_vs_marginal": {
+        "per_choice": 0.004790665771093155,
+        "per_player": 0.0031551948604010894,
+        "positive_players": 2
+      },
+      "balanced_vs_marginal": {
+        "per_choice": 0.00963363149826386,
+        "per_player": 0.007855245887208241,
+        "positive_players": 2
+      },
+      "balanced_vs_pooled": {
+        "per_choice": 0.004842965727170715,
+        "per_player": 0.004700051026807163,
+        "positive_players": 2
+      }
+    }
+  },
+  "pooled_probabilities": {
+    "opening": {
+      "上": 0.29411764705882354,
+      "下": 0.24369747899159663,
+      "左": 0.21008403361344538,
+      "右": 0.23529411764705882,
+      "停": 0.01680672268907563
+    },
+    "after_one": {
+      "直": 0.33043478260869563,
+      "返": 0.08695652173913043,
+      "侧": 0.28695652173913044,
+      "停": 0.008695652173913044
+    },
+    "later": {
+      "直": 0.4154228855721393,
+      "返": 0.17412935323383086,
+      "侧": 0.20149253731343283,
+      "停": 0.007462686567164179
+    }
+  },
+  "balanced_probabilities": {
+    "opening": {
+      "上": 0.30826804000952607,
+      "下": 0.24294599621225008,
+      "左": 0.20575199310493428,
+      "右": 0.22996328490910534,
+      "停": 0.013070685764184216
+    },
+    "after_one": {
+      "直": 0.3412892932016829,
+      "返": 0.09242961447521762,
+      "侧": 0.2808740352034729,
+      "停": 0.004533021916153659
+    },
+    "later": {
+      "直": 0.395787446350601,
+      "返": 0.18867304245283756,
+      "侧": 0.20502644599550912,
+      "停": 0.00548661920554325
+    }
+  },
+  "recent_spectator_seen_in_previous_training": 1,
+  "earlier_pooled_vs_previous": {
+    "spectator": {
+      "games": 3,
+      "players": 3,
+      "choices": 116,
+      "per_choice": 0.08811407863722288,
+      "per_player": 0.08259239526121082,
+      "positive_players": 3,
+      "positive_games": 3
+    },
+    "after_both_training_periods": {
+      "games": 8,
+      "players": 2,
+      "choices": 102,
+      "per_choice": 0.003234924814969143,
+      "per_player": 0.004977839573330068,
+      "positive_players": 1,
+      "positive_games": 5
+    }
+  }
+}
