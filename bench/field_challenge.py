@@ -53,9 +53,16 @@ def challenge(candidate, incumbent, rivals, size, seed, count, jobs, output,
         def play(lineup, slot):
             order=lineup[slot:]+lineup[:slot]
             with tempfile.TemporaryDirectory(prefix="field-gate-") as scratch:
-                result=run(referee,order,board_seed,Path(scratch)/"game",120,renderer,record_trace=False)
+                # This wall-clock watchdog covers the entire match. Each seat
+                # still has the normal live per-decision deadline.
+                result=run(referee,order,board_seed,Path(scratch)/"game",360,renderer,record_trace=False)
             if result["status"]!="settled" or result["faults"]:
-                raise RuntimeError(f"unsettled holdout {board_seed}: {result.get('error',result['faults'])}")
+                diagnostic = dict(seed=board_seed,order=[p.name for p in order],status=result["status"],
+                                  faults=result["faults"],error=result.get("error"),decisions=result["decisions"],
+                                  profile=result["profile"])
+                with (output/"failed-matches.jsonl").open("a",encoding="utf-8") as log:
+                    print(json.dumps(diagnostic,ensure_ascii=False),file=log)
+                raise RuntimeError(f"unsettled holdout {board_seed}: {diagnostic}")
             if any(result[k]!=v for k,v in inputs["environment"].items()):
                 raise ValueError("referee or renderer changed within holdout")
             for host,path in enumerate(order,1):

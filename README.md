@@ -65,6 +65,8 @@ python3 -m bench.standings results/three-seat-comparison
 
 在已有实战配置的主机上，`python3 -m review.public_duels 开始日期 截止日期 --pages 440 --include-participant` 按北京时间读取已参赛群的公开裁判历史。截止日期当天不计入样本。标准输出是匿名行动、官方轨迹和分页覆盖情况。省略 `--include-participant` 可只导出宽松未参赛的双人局。`python3 -m review.peer_balanced 公开记录.json 评估.json --cutoff 分界日期` 按模式、日期和对手进行验证，得到方向权重及预测分。`python3 -m bench.verify_turn_weights 评估.json --longitudinal` 可核对长期模型的 45 个编译概率。
 
+从发言推测意图时，记录当时已经给该席的线索，以及另一个可能解释同一动作的意图。先用赛后图和裁判轨迹复原行动，再在其他对局检验两种解释。比如 `python3 -m review.wall_memory 行动.json 棋盘标注.json 方向先验.json 输出.json` 能比较收到四面墙况后，对手下一回合避开阻挡的次数和原先方向模型的预测。复验结束后，`python3 -m review.paired_decision 复验目录 输出.json --all-changed-seats` 重跑同图、同对手、同座位下改变零和分的全部组合，核对原始分并找出第一次动作分歧。下一轮候选要同时能解释转胜和转败的路径，另留新地图检验它是否真有增益。
+
 ## QQ 实战
 
 群内发送 `#宽松 帮助` 查看指令。常用操作为 `#宽松 加入`、`#宽松 退出` 和 `#宽松 战绩`。管理员、指令别名、单机限制与回复设置见[开发文档](docs/development.md#10-群指令兼容)。

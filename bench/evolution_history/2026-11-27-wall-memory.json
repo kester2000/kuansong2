@@ -1,0 +1,126 @@
+{
+  "blocked_direction_multiplier": 0.25,
+  "rows": [
+    {
+      "role": "bot",
+      "period": "early",
+      "coincident": false,
+      "receipt": "fresh",
+      "games": 5,
+      "choices": 7,
+      "blocked_chosen": 0,
+      "same_edge_repeated": 0,
+      "baseline_expected": 2.828125,
+      "average_log_gain": 0.37403051657170827,
+      "games_improved": 5
+    },
+    {
+      "role": "bot",
+      "period": "early",
+      "coincident": false,
+      "receipt": "no_new_receipt",
+      "games": 1,
+      "choices": 2,
+      "blocked_chosen": 0,
+      "same_edge_repeated": 0,
+      "baseline_expected": 0.46875,
+      "average_log_gain": 0.19331931100349606,
+      "games_improved": 1
+    },
+    {
+      "role": "bot",
+      "period": "later_other",
+      "coincident": false,
+      "receipt": "fresh",
+      "games": 4,
+      "choices": 4,
+      "blocked_chosen": 0,
+      "same_edge_repeated": 0,
+      "baseline_expected": 1.3125,
+      "average_log_gain": 0.2840766172138463,
+      "games_improved": 4
+    },
+    {
+      "role": "bot",
+      "period": "later_other",
+      "coincident": false,
+      "receipt": "no_new_receipt",
+      "games": 1,
+      "choices": 1,
+      "blocked_chosen": 0,
+      "same_edge_repeated": 0,
+      "baseline_expected": 0.5,
+      "average_log_gain": 0.47000362924573563,
+      "games_improved": 1
+    },
+    {
+      "role": "bot",
+      "period": "reviewed",
+      "coincident": false,
+      "receipt": "fresh",
+      "games": 2,
+      "choices": 6,
+      "blocked_chosen": 4,
+      "same_edge_repeated": 3,
+      "baseline_expected": 4.21875,
+      "average_log_gain": -0.14500404920682552,
+      "games_improved": 1
+    },
+    {
+      "role": "opponent",
+      "period": "early",
+      "coincident": false,
+      "receipt": "fresh",
+      "games": 4,
+      "choices": 6,
+      "blocked_chosen": 0,
+      "same_edge_repeated": 0,
+      "baseline_expected": 2.859375,
+      "average_log_gain": 0.4625476361284329,
+      "games_improved": 4
+    },
+    {
+      "role": "opponent",
+      "period": "early",
+      "coincident": false,
+      "receipt": "no_new_receipt",
+      "games": 1,
+      "choices": 3,
+      "blocked_chosen": 0,
+      "same_edge_repeated": 0,
+      "baseline_expected": 0.5,
+      "average_log_gain": 0.14093193917545097,
+      "games_improved": 1
+    },
+    {
+      "role": "opponent",
+      "period": "later_other",
+      "coincident": false,
+      "receipt": "fresh",
+      "games": 4,
+      "choices": 7,
+      "blocked_chosen": 0,
+      "same_edge_repeated": 0,
+      "baseline_expected": 3.1875,
+      "average_log_gain": 0.42896721621517037,
+      "games_improved": 4
+    },
+    {
+      "role": "opponent",
+      "period": "reviewed",
+      "coincident": false,
+      "receipt": "fresh",
+      "games": 2,
+      "choices": 6,
+      "blocked_chosen": 0,
+      "same_edge_repeated": 0,
+      "baseline_expected": 2.59375,
+      "average_log_gain": 0.4013716927962174,
+      "games_improved": 2
+    }
+  ],
+  "excluded": {
+    "moved_or_in_transit": 3,
+    "incomplete_wall_labels": 2
+  }
+}

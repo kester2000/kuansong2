@@ -1,0 +1,200 @@
+{
+  "72720015-2": {
+    "seed": 72720015,
+    "seat": 2,
+    "opponents": [
+      "kuansong_2026_11_25_v53"
+    ],
+    "candidate_raw": {
+      "1": -88,
+      "2": 131
+    },
+    "incumbent_raw": {
+      "1": 122,
+      "2": -70
+    },
+    "zero_sum_seat_gain": 2000,
+    "round": 4,
+    "step": 10,
+    "candidate_action": "下",
+    "incumbent_action": "上",
+    "candidate_reason": "当回合仍有行动时间，多张相容图的逃生或捕捉路线共享这一步，走后再核对回执。",
+    "incumbent_reason": "向上探索。结合历史墙形和公开轨迹，约 50% 的候选允许该步，继续寻找得分位置。"
+  },
+  "72720079-1": {
+    "seed": 72720079,
+    "seat": 1,
+    "opponents": [
+      "kuansong_2026_11_25_v53"
+    ],
+    "candidate_raw": {
+      "1": 175,
+      "2": 14
+    },
+    "incumbent_raw": {
+      "1": 21,
+      "2": 170
+    },
+    "zero_sum_seat_gain": 2000,
+    "round": 4,
+    "step": 9,
+    "candidate_action": "上",
+    "incumbent_action": "右",
+    "candidate_reason": "当回合仍有行动时间，多张相容图的逃生或捕捉路线共享这一步，走后再核对回执。",
+    "incumbent_reason": "当前分差不足以放心结算，朝已知墙壁收步，在原格检查捕捉并保留下一回合。"
+  },
+  "72720111-2": {
+    "seed": 72720111,
+    "seat": 2,
+    "opponents": [
+      "kuansong_2026_11_25_v53"
+    ],
+    "candidate_raw": {
+      "1": -92,
+      "2": 120
+    },
+    "incumbent_raw": {
+      "1": 115,
+      "2": -88
+    },
+    "zero_sum_seat_gain": 2000,
+    "round": 2,
+    "step": 9,
+    "candidate_action": "上",
+    "incumbent_action": "停止",
+    "candidate_reason": "当回合仍有行动时间，多张相容图的逃生或捕捉路线共享这一步，走后再核对回执。",
+    "incumbent_reason": "双方的公开轨迹支持我方得分领先；当前当轮制胜机会有限，暂时收步。"
+  },
+  "72720123-1": {
+    "seed": 72720123,
+    "seat": 1,
+    "opponents": [
+      "kuansong_2026_11_25_v54"
+    ],
+    "candidate_raw": {
+      "1": 180,
+      "2": 10
+    },
+    "incumbent_raw": {
+      "1": -78,
+      "2": 119
+    },
+    "zero_sum_seat_gain": 2000,
+    "round": 3,
+    "step": 11,
+    "candidate_action": "上",
+    "incumbent_action": "停止",
+    "candidate_reason": "当回合仍有行动时间，多张相容图的逃生或捕捉路线共享这一步，走后再核对回执。",
+    "incumbent_reason": "本次已移动十一回，停在当前格结束行动。"
+  },
+  "72720139-2": {
+    "seed": 72720139,
+    "seat": 2,
+    "opponents": [
+      "kuansong_2026_11_25_v54"
+    ],
+    "candidate_raw": {
+      "1": -94,
+      "2": 155
+    },
+    "incumbent_raw": {
+      "1": 136,
+      "2": -74
+    },
+    "zero_sum_seat_gain": 2000,
+    "round": 3,
+    "step": 9,
+    "candidate_action": "左",
+    "incumbent_action": "下",
+    "candidate_reason": "当回合仍有行动时间，多张相容图的逃生或捕捉路线共享这一步，走后再核对回执。",
+    "incumbent_reason": "当前猎物为0号，向下推进并根据墙壁和声响更新判断。"
+  },
+  "72720223-1": {
+    "seed": 72720223,
+    "seat": 1,
+    "opponents": [
+      "kuansong_2026_11_25_v53"
+    ],
+    "candidate_raw": {
+      "1": -86,
+      "2": 118
+    },
+    "incumbent_raw": {
+      "1": 123,
+      "2": -78
+    },
+    "zero_sum_seat_gain": -2000,
+    "round": 2,
+    "step": 7,
+    "candidate_action": "左",
+    "incumbent_action": "停止",
+    "candidate_reason": "当回合仍有行动时间，多张相容图的逃生或捕捉路线共享这一步，走后再核对回执。",
+    "incumbent_reason": "双方的公开轨迹支持我方得分领先；当前当轮制胜机会有限，暂时收步。"
+  },
+  "72720257-1": {
+    "seed": 72720257,
+    "seat": 1,
+    "opponents": [
+      "kuansong_11_23"
+    ],
+    "candidate_raw": {
+      "1": 119,
+      "2": -90
+    },
+    "incumbent_raw": {
+      "1": -86,
+      "2": 117
+    },
+    "zero_sum_seat_gain": 2000,
+    "round": 2,
+    "step": 9,
+    "candidate_action": "上左下下右",
+    "incumbent_action": "停止",
+    "candidate_reason": "所有相容状态中，该路线抵达对手所在格。末方向有确定的墙，撞墙即在目标格结束行动并点杀。",
+    "incumbent_reason": "双方的公开轨迹支持我方得分领先；当前当轮制胜机会有限，暂时收步。"
+  },
+  "72720283-1": {
+    "seed": 72720283,
+    "seat": 1,
+    "opponents": [
+      "kuansong_2026_11_25_v54"
+    ],
+    "candidate_raw": {
+      "1": 121,
+      "2": -92
+    },
+    "incumbent_raw": {
+      "1": -78,
+      "2": 124
+    },
+    "zero_sum_seat_gain": 2000,
+    "round": 3,
+    "step": 10,
+    "candidate_action": "下",
+    "incumbent_action": "右",
+    "candidate_reason": "当回合仍有行动时间，多张相容图的逃生或捕捉路线共享这一步，走后再核对回执。",
+    "incumbent_reason": "向右探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。"
+  },
+  "72720319-1": {
+    "seed": 72720319,
+    "seat": 1,
+    "opponents": [
+      "kuansong_2026_11_25_v53"
+    ],
+    "candidate_raw": {
+      "1": 129,
+      "2": -84
+    },
+    "incumbent_raw": {
+      "1": -78,
+      "2": 122
+    },
+    "zero_sum_seat_gain": 2000,
+    "round": 3,
+    "step": 9,
+    "candidate_action": "左",
+    "incumbent_action": "下",
+    "candidate_reason": "当回合仍有行动时间，多张相容图的逃生或捕捉路线共享这一步，走后再核对回执。",
+    "incumbent_reason": "向下探边。约 100% 的候选会碰壁，新的四面提示可以区分这些候选。"
+  }
+}

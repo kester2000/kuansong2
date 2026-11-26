@@ -1,0 +1,46 @@
+{
+  "gain": {
+    "seed": 72720015,
+    "seat": 2,
+    "opponents": [
+      "kuansong_2026_11_25_v53"
+    ],
+    "candidate_raw": {
+      "1": -88,
+      "2": 131
+    },
+    "incumbent_raw": {
+      "1": 122,
+      "2": -70
+    },
+    "zero_sum_seat_gain": 2000,
+    "round": 4,
+    "step": 10,
+    "candidate_action": "下",
+    "incumbent_action": "上",
+    "candidate_reason": "当回合仍有行动时间，多张相容图的逃生或捕捉路线共享这一步，走后再核对回执。",
+    "incumbent_reason": "向上探索。结合历史墙形和公开轨迹，约 50% 的候选允许该步，继续寻找得分位置。"
+  },
+  "loss": {
+    "seed": 72720223,
+    "seat": 1,
+    "opponents": [
+      "kuansong_2026_11_25_v53"
+    ],
+    "candidate_raw": {
+      "1": -86,
+      "2": 118
+    },
+    "incumbent_raw": {
+      "1": 123,
+      "2": -78
+    },
+    "zero_sum_seat_gain": -2000,
+    "round": 2,
+    "step": 7,
+    "candidate_action": "左",
+    "incumbent_action": "停止",
+    "candidate_reason": "当回合仍有行动时间，多张相容图的逃生或捕捉路线共享这一步，走后再核对回执。",
+    "incumbent_reason": "双方的公开轨迹支持我方得分领先；当前当轮制胜机会有限，暂时收步。"
+  }
+}

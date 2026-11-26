@@ -144,5 +144,78 @@
     "report_sha256": "5154449e9adf811fb7ede02ecacf6c96e0d0ca270d3ae4ad449f73e2e7b9d82b",
     "journal": "round-19-duel.jsonl.gz",
     "journal_sha256": "517d44b7e0637042bceb7755df0c7b72194a4c7dd0828388599cebe059d067c6"
+  },
+  "round-20-duel": {
+    "candidate": "kuansong_2026_11_27_v72",
+    "incumbent": "kuansong_2026_11_25_v59",
+    "size": 2,
+    "head_finish_order": {
+      "ahead": 197,
+      "behind": 187
+    },
+    "report": {
+      "seeds": 384,
+      "games": 1152,
+      "mean_gain": 44.270833333333336,
+      "by_matchup": {
+        "head_to_head": 52.083333333333336,
+        "same_opponents": 36.458333333333336
+      },
+      "lower_995": 2.6041666666666665,
+      "changed_seeds": 18,
+      "pass_gate": true
+    },
+    "report_sha256": "ac276826eff1aaf883c78845649dace99ee0b47bed46c7f533551fbcabd8c493",
+    "journal": "round-20-duel.jsonl.gz",
+    "journal_sha256": "e99bfd96f5385f5bed19e79f4eae6f604099dc640bb968f400047ea0332924f5"
+  },
+  "round-21-duel": {
+    "candidate": "kuansong_2026_11_27_v74",
+    "incumbent": "kuansong_2026_11_25_v59",
+    "size": 2,
+    "head_finish_order": {
+      "behind": 179,
+      "ahead": 140,
+      "tied": 1
+    },
+    "report": {
+      "seeds": 320,
+      "games": 960,
+      "mean_gain": -150,
+      "by_matchup": {
+        "head_to_head": -243.75,
+        "same_opponents": -56.25
+      },
+      "lower_995": -301.5625,
+      "changed_seeds": 140,
+      "pass_gate": false
+    },
+    "report_sha256": "a1015f3f664e344e74f55a1dc9918f333bc2fba315754d620d65c2ff725f1778",
+    "journal": "round-21-duel.jsonl.gz",
+    "journal_sha256": "0e296f3cad50ff8d9828781d92cd0a59b913777a84e0daf7a05a1c712bdb90ee"
+  },
+  "ablation-v82-v81": {
+    "candidate": "kuansong_2026_11_27_v82",
+    "incumbent": "kuansong_2026_11_27_v81",
+    "size": 2,
+    "head_finish_order": {
+      "ahead": 96,
+      "behind": 96
+    },
+    "report": {
+      "seeds": 192,
+      "games": 576,
+      "mean_gain": 5.208333333333333,
+      "by_matchup": {
+        "head_to_head": 0,
+        "same_opponents": 10.416666666666666
+      },
+      "lower_995": -36.458333333333336,
+      "changed_seeds": 3,
+      "pass_gate": false
+    },
+    "report_sha256": "ff02d488f14e8e01aa67360fdd53300b23c506796039a397134240af789f0bf4",
+    "journal": "ablation-v82-v81.jsonl.gz",
+    "journal_sha256": "4ffbe58cbee7c72c4d7732197e79fd687adee71073947d799f2527405d288051"
   }
 }
