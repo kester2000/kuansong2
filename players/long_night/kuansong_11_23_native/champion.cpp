@@ -3,6 +3,9 @@
 #include <iostream>
 
 using namespace night;
+#ifdef KUANSONG_ISLAND
+#include "island.hpp"
+#endif
 json frozenDecision(const json& input);
 
 // The referee awards one point for a new square and another for its first
@@ -175,6 +178,35 @@ json respond(json input) {
     const int turnBudget=input.value("extended_turn",false)?24:12;
     auto route=input.value("allow_batch",false) && !together?mapPlanner.confirmedRoute(turnBudget):pair<string,bool>{};
     const auto& legal=input.at("legal_actions");
+#ifdef KUANSONG_ISLAND
+    array<double,5> islandFinish{};
+#endif
+#ifdef KUANSONG_ROUTE_AUDIT
+    json audit={{"round",record.round},{"requests",record.requests},{"valid",ensemble.valid},
+        {"from_start",record.fromStart},{"recovery",record.recovery},{"together",together},{"route",route.first},
+        {"base",result.at("action")},{"base_reason",result.at("reason")}};
+    array<double,4> audible{},visitedLoud{},warp{},open{};
+    double transit=0;
+    for(const auto& sample:ensemble.samples) {
+        const auto& w=ensemble.states[sample.state];
+        const double wt=sample.weight*mapPlanner.scale;
+        const int p=w.pos[0], ph=w.phase[0];
+        transit+=wt*(ph!=0);
+        for(int d=0;d<4;++d){
+            int q=step(p,d);
+            if(ph) q=ph==2?p:place(slot(p),pool.tile(sample.layout.id[slot(p)],p).portal);
+            else if(!Pool::pass(pool.wallType(w,sample.layout.id[slot(p)],sample.layout.id[slot(q)],p,d),record.dash==d))continue;
+            open[d]+=wt;
+            const int g=pool.tile(sample.layout.id[slot(q)],q).ground;
+            const bool loud=ph!=2 && (g==2 || g==3 || g==7);
+            audible[d]+=wt*loud;
+            visitedLoud[d]+=wt*(loud && (w.seen[0][slot(q)]&(1<<loc(q))));
+            warp[d]+=wt*(ph==0 && g==3);
+        }
+    }
+    audit["audible"]=audible;audit["visited_loud"]=visitedLoud;audit["portal_entry"]=warp;
+    audit["open"]=open;audit["in_transit"]=transit;
+#endif
 #ifdef KUANSONG_LONG_TURN
     if(input.value("rolling_finish",false) && !together && route.first.empty() &&
        record.round>1 && record.requests>=7 && record.requests<turnBudget &&
@@ -183,15 +215,24 @@ json respond(json input) {
         EndSearch finish(belief);
         finish.horizon=min(11,turnBudget-record.requests);
         finish.run();
+#ifdef KUANSONG_ISLAND
+        islandFinish=finish.value;
+#endif
         int best=int(max_element(finish.value.begin(),finish.value.end())-finish.value.begin());
         const auto incumbent=result.at("action").get<string>();
         const auto action=find(labels.begin(),labels.end(),incumbent);
+#ifdef KUANSONG_ROUTE_AUDIT
+        audit["finish_values"]=finish.value;
+#endif
         if(best<4 && action!=labels.end() && finish.value[best]>.35 &&
            finish.value[best]>finish.value[action-labels.begin()]+.14){
             result["action"]=labels[best];
             result["reason"]="当回合仍有行动时间，多张相容图的逃生或捕捉路线共享这一步，走后再核对回执。";
         }
     }
+#endif
+#ifdef KUANSONG_ISLAND
+    if(!together && route.first.empty()) islandDecision(mapPlanner,result,turnBudget,islandFinish);
 #endif
     if(together && find(legal.begin(),legal.end(),"停止")!=legal.end()){
         result["action"]="停止";
@@ -210,6 +251,10 @@ json respond(json input) {
         result["reason"]=reason;
         result["action"]=route.first;
     }
+#ifdef KUANSONG_ROUTE_AUDIT
+    audit["selected"]=result["action"];
+    std::cerr << audit.dump() << '\n';
+#endif
     result["analysis"]=move(analysis);
     if(input.value("estimate_settlement",false)) {
         int next=-1;

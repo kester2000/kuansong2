@@ -1,0 +1,2908 @@
+{
+  "cases": [
+    {
+      "origin": "4245",
+      "march_seventh": false,
+      "own_seat": 1,
+      "started": "2026-11-28T00:02:24+08:00",
+      "seconds": 334,
+      "own_score": 0,
+      "rival_score": 194,
+      "both_endpoints_verified": true,
+      "closing_round": 2,
+      "winner_seat": 0,
+      "ending": "escape",
+      "final_route": "左上右上下左下右右下上上上",
+      "final_wall": "",
+      "stop": false,
+      "own_decisions": 1,
+      "opponent_game_remarks": [],
+      "start": [
+        [
+          3,
+          5
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "end": [
+        [
+          7,
+          5
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "origin": "4286",
+      "march_seventh": false,
+      "own_seat": 1,
+      "started": "2026-11-28T00:10:17+08:00",
+      "seconds": 598,
+      "own_score": 149,
+      "rival_score": -62,
+      "both_endpoints_verified": true,
+      "closing_round": 5,
+      "winner_seat": 1,
+      "ending": "capture",
+      "final_route": "下下左上左下下左上左下",
+      "final_wall": "下",
+      "stop": false,
+      "own_decisions": 26,
+      "opponent_game_remarks": [
+        [
+          185,
+          "它逐个撞墙是什么意思"
+        ]
+      ],
+      "start": [
+        [
+          9,
+          7
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "end": [
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          6
+        ]
+      ]
+    },
+    {
+      "origin": "4385",
+      "march_seventh": false,
+      "own_seat": 0,
+      "started": "2026-11-28T00:24:23+08:00",
+      "seconds": 409,
+      "own_score": 143,
+      "rival_score": -58,
+      "both_endpoints_verified": true,
+      "closing_round": 2,
+      "winner_seat": 0,
+      "ending": "capture",
+      "final_route": "左下下左下下下上上左",
+      "final_wall": "上",
+      "stop": false,
+      "own_decisions": 14,
+      "opponent_game_remarks": [
+        [
+          42,
+          "撞明墙？"
+        ],
+        [
+          384,
+          "赌错了"
+        ]
+      ],
+      "start": [
+        [
+          3,
+          3
+        ],
+        [
+          8,
+          4
+        ]
+      ],
+      "end": [
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          2
+        ]
+      ]
+    },
+    {
+      "origin": "4445",
+      "march_seventh": false,
+      "own_seat": 1,
+      "started": "2026-11-28T00:33:57+08:00",
+      "seconds": 556,
+      "own_score": 158,
+      "rival_score": -64,
+      "both_endpoints_verified": true,
+      "closing_round": 4,
+      "winner_seat": 1,
+      "ending": "capture",
+      "final_route": "左左下上上下下下下左",
+      "final_wall": "上",
+      "stop": false,
+      "own_decisions": 15,
+      "opponent_game_remarks": [
+        [
+          111,
+          "我算过，E5要六步逃生"
+        ],
+        [
+          260,
+          "我也停止"
+        ],
+        [
+          274,
+          "停止正常"
+        ],
+        [
+          285,
+          "我这轮不逃生"
+        ]
+      ],
+      "start": [
+        [
+          1,
+          9
+        ],
+        [
+          9,
+          7
+        ]
+      ],
+      "end": [
+        [
+          5,
+          9
+        ],
+        [
+          5,
+          9
+        ]
+      ]
+    },
+    {
+      "origin": "4520",
+      "march_seventh": false,
+      "own_seat": 1,
+      "started": "2026-11-28T00:52:33+08:00",
+      "seconds": 731,
+      "own_score": 153,
+      "rival_score": -67,
+      "both_endpoints_verified": true,
+      "closing_round": 5,
+      "winner_seat": 1,
+      "ending": "capture",
+      "final_route": "右上右右上下下上上下",
+      "final_wall": "",
+      "stop": true,
+      "own_decisions": 24,
+      "opponent_game_remarks": [],
+      "start": [
+        [
+          8,
+          4
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "end": [
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          6
+        ]
+      ]
+    },
+    {
+      "origin": "4606",
+      "march_seventh": false,
+      "own_seat": 0,
+      "started": "2026-11-28T01:34:17+08:00",
+      "seconds": 669,
+      "own_score": 143,
+      "rival_score": -67,
+      "both_endpoints_verified": true,
+      "closing_round": 3,
+      "winner_seat": 0,
+      "ending": "capture",
+      "final_route": "左下下左右左左",
+      "final_wall": "上",
+      "stop": false,
+      "own_decisions": 18,
+      "opponent_game_remarks": [],
+      "start": [
+        [
+          9,
+          4
+        ],
+        [
+          3,
+          9
+        ]
+      ],
+      "end": [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "origin": "4670",
+      "march_seventh": false,
+      "own_seat": 0,
+      "started": "2026-11-28T01:48:33+08:00",
+      "seconds": 271,
+      "own_score": 137,
+      "rival_score": -60,
+      "both_endpoints_verified": true,
+      "closing_round": 3,
+      "winner_seat": 0,
+      "ending": "capture",
+      "final_route": "上上上右",
+      "final_wall": "下",
+      "stop": false,
+      "own_decisions": 10,
+      "opponent_game_remarks": [],
+      "start": [
+        [
+          7,
+          6
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "end": [
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          7
+        ]
+      ]
+    },
+    {
+      "origin": "4722",
+      "march_seventh": true,
+      "own_seat": 0,
+      "started": "2026-11-28T02:00:02+08:00",
+      "seconds": 2399,
+      "own_score": -51,
+      "rival_score": 133,
+      "both_endpoints_verified": true,
+      "closing_round": 4,
+      "winner_seat": 1,
+      "ending": "capture",
+      "final_route": "左右右左左右左",
+      "final_wall": "",
+      "stop": true,
+      "own_decisions": 22,
+      "opponent_game_remarks": [],
+      "start": [
+        [
+          8,
+          9
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "end": [
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          7
+        ]
+      ]
+    }
+  ],
+  "march_audit": [
+    {
+      "audible": [
+        0.0,
+        0.0,
+        0.2004946875190281,
+        0.12401409550763692
+      ],
+      "base": "右",
+      "base_reason": "向右试走。按开局墙形和已走路线，约 100% 的候选允许这一方向，争取探索分并控制发声。",
+      "from_start": true,
+      "in_transit": 0.0,
+      "open": [
+        0.0,
+        0.0,
+        1.000000000000001,
+        1.000000000000001
+      ],
+      "portal_entry": [
+        0.0,
+        0.0,
+        0.1843085054139746,
+        0.11335243179484177
+      ],
+      "recovery": 0,
+      "requests": 0,
+      "round": 1,
+      "route": "",
+      "selected": "右",
+      "together": false,
+      "valid": 160,
+      "visited_loud": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent": "右",
+      "replay": "右",
+      "original_reason": "向右试走。按开局墙形和已走路线，约 100% 的候选允许这一方向，争取探索分并控制发声。",
+      "base_trace_scores": [
+        {
+          "action": "上",
+          "score": -0.012000000000000018
+        },
+        {
+          "action": "下",
+          "score": -0.012000000000000018
+        },
+        {
+          "action": "左",
+          "score": 0.16870296667605
+        },
+        {
+          "action": "右",
+          "score": 0.1815337556742577
+        },
+        {
+          "action": "停止",
+          "score": 0.012
+        }
+      ]
+    },
+    {
+      "audible": [
+        0.11355617336040719,
+        0.03957439926092878,
+        0.0,
+        0.010084601970753174
+      ],
+      "base": "上",
+      "base_reason": "向上试走。按开局墙形和已走路线，约 90% 的候选允许这一方向，争取探索分并控制发声。",
+      "from_start": true,
+      "in_transit": 0.09506371795030505,
+      "open": [
+        0.9144604385393774,
+        0.9370769045240357,
+        0.9342992114296228,
+        0.7362331903722097
+      ],
+      "portal_entry": [
+        0.07516130971995838,
+        0.016205619651335577,
+        0.0,
+        0.010084601970753174
+      ],
+      "recovery": 0,
+      "requests": 1,
+      "round": 1,
+      "route": "",
+      "selected": "上",
+      "together": false,
+      "valid": 160,
+      "visited_loud": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent": "上",
+      "replay": "上",
+      "original_reason": "向上试走。按开局墙形和已走路线，约 90% 的候选允许这一方向，争取探索分并控制发声。",
+      "base_trace_scores": [
+        {
+          "action": "上",
+          "score": 0.06551395525147104
+        },
+        {
+          "action": "下",
+          "score": 0.05158850494867956
+        },
+        {
+          "action": "左",
+          "score": 0.005147852125158265
+        },
+        {
+          "action": "右",
+          "score": 0.06484064263022724
+        },
+        {
+          "action": "停止",
+          "score": 0.012
+        }
+      ]
+    },
+    {
+      "audible": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "base": "右",
+      "base_reason": "向右探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。",
+      "from_start": true,
+      "in_transit": 0.0,
+      "open": [
+        0.0,
+        0.0,
+        0.9999999999999999,
+        0.9999999999999999
+      ],
+      "portal_entry": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recovery": 0,
+      "requests": 0,
+      "round": 2,
+      "route": "",
+      "selected": "右",
+      "together": false,
+      "valid": 160,
+      "visited_loud": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent": "右",
+      "replay": "右",
+      "original_reason": "向右探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。",
+      "base_trace_scores": [
+        {
+          "action": "上",
+          "score": 0.5094059848765488
+        },
+        {
+          "action": "下",
+          "score": 0.5094059848765488
+        },
+        {
+          "action": "左",
+          "score": 0.6437085651022318
+        },
+        {
+          "action": "右",
+          "score": 0.6653500197008806
+        },
+        {
+          "action": "停止",
+          "score": 0.5314059848765488
+        }
+      ]
+    },
+    {
+      "audible": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "base": "右",
+      "base_reason": "向右探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。",
+      "from_start": true,
+      "in_transit": 0.0,
+      "open": [
+        0.9999999999999996,
+        0.9999999999999996,
+        0.9999999999999996,
+        0.9999999999999996
+      ],
+      "portal_entry": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recovery": 0,
+      "requests": 1,
+      "round": 2,
+      "route": "",
+      "selected": "右",
+      "together": false,
+      "valid": 160,
+      "visited_loud": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent": "右",
+      "replay": "右",
+      "original_reason": "向右探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。",
+      "base_trace_scores": [
+        {
+          "action": "上",
+          "score": 0.6328851629741823
+        },
+        {
+          "action": "下",
+          "score": 0.6459258965967692
+        },
+        {
+          "action": "左",
+          "score": 0.6353946856330812
+        },
+        {
+          "action": "右",
+          "score": 0.6570364436408214
+        },
+        {
+          "action": "停止",
+          "score": 0.5329557129352778
+        }
+      ]
+    },
+    {
+      "audible": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "base": "上",
+      "base_reason": "向上探边。约 100% 的候选会碰壁，新的四面提示可以区分这些候选。",
+      "from_start": true,
+      "in_transit": 0.0,
+      "open": [
+        0.0,
+        0.0,
+        0.9999999999999994,
+        0.8956136661375134
+      ],
+      "portal_entry": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recovery": 0,
+      "requests": 2,
+      "round": 2,
+      "route": "",
+      "selected": "上",
+      "together": false,
+      "valid": 160,
+      "visited_loud": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent": "上",
+      "replay": "上",
+      "original_reason": "向上探边。约 100% 的候选会碰壁，新的四面提示可以区分这些候选。",
+      "base_trace_scores": [
+        {
+          "action": "上",
+          "score": 0.5598383470332114
+        },
+        {
+          "action": "下",
+          "score": 0.5598383470332114
+        },
+        {
+          "action": "左",
+          "score": 0.5715707895759851
+        },
+        {
+          "action": "右",
+          "score": 0.6622457936105813
+        },
+        {
+          "action": "停止",
+          "score": 0.551641625721736
+        }
+      ]
+    },
+    {
+      "audible": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "base": "右",
+      "base_reason": "向右探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。",
+      "from_start": true,
+      "in_transit": 0.0,
+      "open": [
+        0.0,
+        0.0,
+        1.0000000000000007,
+        1.0000000000000007
+      ],
+      "portal_entry": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recovery": 0,
+      "requests": 0,
+      "round": 3,
+      "route": "",
+      "selected": "右",
+      "together": false,
+      "valid": 160,
+      "visited_loud": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent": "右",
+      "replay": "右",
+      "original_reason": "向右探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。",
+      "base_trace_scores": [
+        {
+          "action": "上",
+          "score": 0.4950196497253946
+        },
+        {
+          "action": "下",
+          "score": 0.4950196497253946
+        },
+        {
+          "action": "左",
+          "score": 0.6164037528193644
+        },
+        {
+          "action": "右",
+          "score": 0.6567519236014147
+        },
+        {
+          "action": "停止",
+          "score": 0.5170196497253946
+        }
+      ]
+    },
+    {
+      "audible": [
+        0.34505143052259324,
+        0.25616155009977926,
+        0.0,
+        0.0
+      ],
+      "base": "下",
+      "base_reason": "向下探索。结合历史墙形和公开轨迹，约 95% 的候选允许该步，继续寻找得分位置。",
+      "from_start": true,
+      "in_transit": 0.0,
+      "open": [
+        0.9784233640790082,
+        0.958783503349128,
+        0.9999999999999994,
+        0.4947936772743016
+      ],
+      "portal_entry": [
+        0.24413712835694265,
+        0.1009143021656506,
+        0.0,
+        0.0
+      ],
+      "recovery": 0,
+      "requests": 1,
+      "round": 3,
+      "route": "",
+      "selected": "下",
+      "together": false,
+      "valid": 160,
+      "visited_loud": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent": "下",
+      "replay": "下",
+      "original_reason": "向下探索。结合历史墙形和公开轨迹，约 95% 的候选允许该步，继续寻找得分位置。",
+      "base_trace_scores": [
+        {
+          "action": "上",
+          "score": 0.6552988267275411
+        },
+        {
+          "action": "下",
+          "score": 0.6653610379989623
+        },
+        {
+          "action": "左",
+          "score": 0.6381502388297092
+        },
+        {
+          "action": "右",
+          "score": 0.639022635916644
+        },
+        {
+          "action": "停止",
+          "score": 0.5759036861029762
+        }
+      ]
+    },
+    {
+      "audible": [
+        0.0,
+        0.2318584279598126,
+        0.0,
+        0.0
+      ],
+      "base": "停止",
+      "base_reason": "双方的公开轨迹支持我方得分领先；当前当轮制胜机会有限，暂时收步。",
+      "from_start": true,
+      "in_transit": 0.0,
+      "open": [
+        1.0000000000000004,
+        0.8151944376732965,
+        0.49697294648018375,
+        0.6394282577928554
+      ],
+      "portal_entry": [
+        0.0,
+        0.16184926448970632,
+        0.0,
+        0.0
+      ],
+      "recovery": 0,
+      "requests": 2,
+      "round": 3,
+      "route": "",
+      "selected": "停止",
+      "together": false,
+      "valid": 160,
+      "visited_loud": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent": "左",
+      "replay": "左",
+      "original_reason": "先手的分差容易被末席反超，沿短路线寻找可强制结束回合的墙或地形。",
+      "base_trace_scores": [
+        {
+          "action": "左",
+          "score": 0.9415854611091432
+        }
+      ]
+    },
+    {
+      "audible": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "base": "停止",
+      "base_reason": "双方的公开轨迹支持我方得分领先；当前当轮制胜机会有限，暂时收步。",
+      "from_start": true,
+      "in_transit": 0.0,
+      "open": [
+        0.0,
+        0.0,
+        1.0000000000000004,
+        1.0000000000000004
+      ],
+      "portal_entry": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recovery": 0,
+      "requests": 3,
+      "round": 3,
+      "route": "",
+      "selected": "停止",
+      "together": false,
+      "valid": 160,
+      "visited_loud": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent": "上",
+      "replay": "上",
+      "original_reason": "当前分差不足以放心结算，朝已知墙壁收步，在原格检查捕捉并保留下一回合。",
+      "base_trace_scores": [
+        {
+          "action": "上",
+          "score": 9.0
+        }
+      ]
+    },
+    {
+      "audible": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "base": "左",
+      "base_reason": "向左探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。",
+      "from_start": true,
+      "in_transit": 0.0,
+      "open": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "portal_entry": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recovery": 0,
+      "requests": 0,
+      "round": 4,
+      "route": "",
+      "selected": "左",
+      "together": false,
+      "valid": 160,
+      "visited_loud": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent": "左",
+      "replay": "左",
+      "original_reason": "向左探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。",
+      "base_trace_scores": [
+        {
+          "action": "上",
+          "score": 0.4950051154150125
+        },
+        {
+          "action": "下",
+          "score": 0.4950051154150125
+        },
+        {
+          "action": "左",
+          "score": 0.6742948220939455
+        },
+        {
+          "action": "右",
+          "score": 0.6522493060743277
+        },
+        {
+          "action": "停止",
+          "score": 0.4950051154150125
+        }
+      ]
+    },
+    {
+      "audible": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "base": "左",
+      "base_reason": "向左探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。",
+      "from_start": true,
+      "in_transit": 0.0,
+      "open": [
+        1.0,
+        0.6247305034028087,
+        1.0,
+        1.0
+      ],
+      "portal_entry": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recovery": 0,
+      "requests": 1,
+      "round": 4,
+      "route": "",
+      "selected": "左",
+      "together": false,
+      "valid": 160,
+      "visited_loud": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent": "左",
+      "replay": "左",
+      "original_reason": "向左探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。",
+      "base_trace_scores": [
+        {
+          "action": "上",
+          "score": 0.6690796889802336
+        },
+        {
+          "action": "下",
+          "score": 0.6178720011821379
+        },
+        {
+          "action": "左",
+          "score": 0.7089676576541554
+        },
+        {
+          "action": "右",
+          "score": 0.7003192039499438
+        },
+        {
+          "action": "停止",
+          "score": 0.504502567325057
+        }
+      ]
+    },
+    {
+      "audible": [
+        0.0,
+        0.0,
+        0.9999999999999994,
+        0.0
+      ],
+      "base": "左",
+      "base_reason": "向左探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。",
+      "from_start": true,
+      "in_transit": 0.0,
+      "open": [
+        0.0,
+        0.0,
+        0.9999999999999994,
+        0.9999999999999994
+      ],
+      "portal_entry": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recovery": 0,
+      "requests": 2,
+      "round": 4,
+      "route": "",
+      "selected": "左",
+      "together": false,
+      "valid": 160,
+      "visited_loud": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent": "左",
+      "replay": "左",
+      "original_reason": "向左探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。",
+      "base_trace_scores": [
+        {
+          "action": "上",
+          "score": 0.53120999348723
+        },
+        {
+          "action": "下",
+          "score": 0.53120999348723
+        },
+        {
+          "action": "左",
+          "score": 0.6810824176671083
+        },
+        {
+          "action": "右",
+          "score": 0.6753052799623497
+        },
+        {
+          "action": "停止",
+          "score": 0.5258908445510596
+        }
+      ]
+    },
+    {
+      "audible": [
+        0.0,
+        0.16179976512195954,
+        0.0,
+        0.0
+      ],
+      "base": "下",
+      "base_reason": "向下探索。结合历史墙形和公开轨迹，约 85% 的候选允许该步，继续寻找得分位置。",
+      "from_start": true,
+      "in_transit": 0.0,
+      "open": [
+        0.0,
+        0.8278310129407478,
+        0.0,
+        0.9999999999999994
+      ],
+      "portal_entry": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recovery": 0,
+      "requests": 3,
+      "round": 4,
+      "route": "",
+      "selected": "下",
+      "together": false,
+      "valid": 160,
+      "visited_loud": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent": "下",
+      "replay": "下",
+      "original_reason": "向下探索。结合历史墙形和公开轨迹，约 85% 的候选允许该步，继续寻找得分位置。",
+      "base_trace_scores": [
+        {
+          "action": "上",
+          "score": 0.4835880183925417
+        },
+        {
+          "action": "下",
+          "score": 0.6312985643296334
+        },
+        {
+          "action": "左",
+          "score": 0.4835880183925417
+        },
+        {
+          "action": "右",
+          "score": 0.6234371275293157
+        },
+        {
+          "action": "停止",
+          "score": 0.478826113630637
+        }
+      ]
+    },
+    {
+      "audible": [
+        0.9999999999999994,
+        0.0,
+        0.0,
+        0.25887080823241937
+      ],
+      "base": "下",
+      "base_reason": "向下探索。结合历史墙形和公开轨迹，约 95% 的候选允许该步，继续寻找得分位置。",
+      "from_start": true,
+      "in_transit": 0.0,
+      "open": [
+        0.9999999999999994,
+        0.936177130130157,
+        0.6336741800874678,
+        0.5076021502730681
+      ],
+      "portal_entry": [
+        0.0,
+        0.0,
+        0.0,
+        0.15481566977274247
+      ],
+      "recovery": 0,
+      "requests": 4,
+      "round": 4,
+      "route": "",
+      "selected": "下",
+      "together": false,
+      "valid": 160,
+      "visited_loud": [
+        0.9999999999999994,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent": "下",
+      "replay": "下",
+      "original_reason": "向下探索。结合历史墙形和公开轨迹，约 95% 的候选允许该步，继续寻找得分位置。",
+      "base_trace_scores": [
+        {
+          "action": "上",
+          "score": 0.5760100901510791
+        },
+        {
+          "action": "下",
+          "score": 0.5997838128957289
+        },
+        {
+          "action": "左",
+          "score": 0.5899419899289431
+        },
+        {
+          "action": "右",
+          "score": 0.5351601084916403
+        },
+        {
+          "action": "停止",
+          "score": 0.4748103959154224
+        }
+      ]
+    },
+    {
+      "audible": [
+        0.15554199535940283,
+        0.28352637789219887,
+        0.0,
+        0.0
+      ],
+      "base": "上",
+      "base_reason": "向上探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。",
+      "from_start": true,
+      "in_transit": 0.0,
+      "open": [
+        1.0000000000000002,
+        0.9215894384247781,
+        0.42668795108945284,
+        0.8398575350752726
+      ],
+      "portal_entry": [
+        0.0,
+        0.28352637789219887,
+        0.0,
+        0.0
+      ],
+      "recovery": 0,
+      "requests": 5,
+      "round": 4,
+      "route": "",
+      "selected": "上",
+      "together": false,
+      "valid": 160,
+      "visited_loud": [
+        0.15554199535940283,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent": "上",
+      "replay": "上",
+      "original_reason": "向上探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。",
+      "base_trace_scores": [
+        {
+          "action": "上",
+          "score": 0.5619767848869689
+        },
+        {
+          "action": "下",
+          "score": 0.5545158272446243
+        },
+        {
+          "action": "左",
+          "score": 0.5390147411752376
+        },
+        {
+          "action": "右",
+          "score": 0.5542070161583011
+        },
+        {
+          "action": "停止",
+          "score": 0.45104804525060604
+        }
+      ]
+    },
+    {
+      "audible": [
+        1.0,
+        0.0,
+        0.0,
+        0.28030755246899103
+      ],
+      "base": "下",
+      "base_reason": "向下探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。",
+      "from_start": true,
+      "in_transit": 0.0,
+      "open": [
+        1.0,
+        1.0,
+        0.5526755653741194,
+        0.4489038589357818
+      ],
+      "portal_entry": [
+        0.0,
+        0.0,
+        0.0,
+        0.2061699079252295
+      ],
+      "recovery": 0,
+      "requests": 6,
+      "round": 4,
+      "route": "",
+      "selected": "下",
+      "together": false,
+      "valid": 160,
+      "visited_loud": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent": "下",
+      "replay": "下",
+      "original_reason": "向下探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。",
+      "base_trace_scores": [
+        {
+          "action": "上",
+          "score": 0.5098257597601491
+        },
+        {
+          "action": "下",
+          "score": 0.5482122886481282
+        },
+        {
+          "action": "左",
+          "score": 0.5416469950414584
+        },
+        {
+          "action": "右",
+          "score": 0.5038629403444589
+        },
+        {
+          "action": "停止",
+          "score": 0.44973529260762896
+        }
+      ]
+    },
+    {
+      "audible": [
+        0.0,
+        0.1668948915306325,
+        0.0,
+        0.0
+      ],
+      "base": "下",
+      "base_reason": "向下探索。结合历史墙形和公开轨迹，约 95% 的候选允许该步，继续寻找得分位置。",
+      "finish_values": [
+        0.18686519292303838,
+        0.19356521962862885,
+        0.21784131210604918,
+        0.19632073919885284,
+        0.0
+      ],
+      "from_start": true,
+      "in_transit": 0.0,
+      "open": [
+        1.0000000000000004,
+        0.9182484113093207,
+        0.5030508700728963,
+        0.8787839023136443
+      ],
+      "portal_entry": [
+        0.0,
+        0.1668948915306325,
+        0.0,
+        0.0
+      ],
+      "recovery": 0,
+      "requests": 7,
+      "round": 4,
+      "route": "",
+      "selected": "下",
+      "together": false,
+      "valid": 160,
+      "visited_loud": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent": "下",
+      "replay": "下",
+      "original_reason": "向下探索。结合历史墙形和公开轨迹，约 95% 的候选允许该步，继续寻找得分位置。",
+      "base_trace_scores": [
+        {
+          "action": "上",
+          "score": 0.5092448238701224
+        },
+        {
+          "action": "下",
+          "score": 0.577677231345052
+        },
+        {
+          "action": "左",
+          "score": 0.4521777323438333
+        },
+        {
+          "action": "右",
+          "score": 0.5144845005680186
+        },
+        {
+          "action": "停止",
+          "score": 0.4346050074976508
+        }
+      ]
+    },
+    {
+      "audible": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "base": "上",
+      "base_reason": "向上移动。啪嗒声与后续脚步支持尚在亚空间的推测，先走向配对出口。",
+      "finish_values": [
+        0.38298756504012155,
+        0.38298756504012155,
+        0.38298756504012155,
+        0.38298756504012155,
+        0.0
+      ],
+      "from_start": true,
+      "in_transit": 0.9999999999999989,
+      "open": [
+        0.9999999999999989,
+        0.9999999999999989,
+        0.9999999999999989,
+        0.9999999999999989
+      ],
+      "portal_entry": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recovery": 0,
+      "requests": 8,
+      "round": 4,
+      "route": "",
+      "selected": "上",
+      "together": false,
+      "valid": 160,
+      "visited_loud": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent": "上",
+      "replay": "上",
+      "original_reason": "向上移动。啪嗒声与后续脚步支持尚在亚空间的推测，先走向配对出口。",
+      "base_trace_scores": [
+        {
+          "action": "上",
+          "score": 0.45861395413217626
+        },
+        {
+          "action": "下",
+          "score": 0.43661395413217624
+        },
+        {
+          "action": "左",
+          "score": 0.43661395413217624
+        },
+        {
+          "action": "右",
+          "score": 0.43661395413217624
+        },
+        {
+          "action": "停止",
+          "score": 0.32207854802251307
+        }
+      ]
+    },
+    {
+      "audible": [
+        1.0000000000000002,
+        1.0000000000000002,
+        1.0000000000000002,
+        1.0000000000000002
+      ],
+      "base": "上",
+      "base_reason": "向上移动。啪嗒声与后续脚步支持尚在亚空间的推测，先走向配对出口。",
+      "finish_values": [
+        0.38666302773208383,
+        0.38666302773208383,
+        0.38666302773208383,
+        0.38666302773208383,
+        0.0
+      ],
+      "from_start": true,
+      "in_transit": 1.0000000000000002,
+      "open": [
+        1.0000000000000002,
+        1.0000000000000002,
+        1.0000000000000002,
+        1.0000000000000002
+      ],
+      "portal_entry": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recovery": 0,
+      "requests": 9,
+      "round": 4,
+      "route": "",
+      "selected": "上",
+      "together": false,
+      "valid": 160,
+      "visited_loud": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent": "上",
+      "replay": "上",
+      "original_reason": "向上移动。啪嗒声与后续脚步支持尚在亚空间的推测，先走向配对出口。",
+      "base_trace_scores": [
+        {
+          "action": "上",
+          "score": 0.4626260630201521
+        },
+        {
+          "action": "下",
+          "score": 0.44062606302015206
+        },
+        {
+          "action": "左",
+          "score": 0.44062606302015206
+        },
+        {
+          "action": "右",
+          "score": 0.44062606302015206
+        },
+        {
+          "action": "停止",
+          "score": 0.32642706601056076
+        }
+      ]
+    },
+    {
+      "audible": [
+        0.9999999999999997,
+        0.0,
+        0.20449579941631293,
+        0.0
+      ],
+      "base": "右",
+      "base_reason": "向右探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。",
+      "finish_values": [
+        0.4084020295762974,
+        0.43138219023215457,
+        0.2603257900177405,
+        0.4084020295762974,
+        0.0
+      ],
+      "from_start": true,
+      "in_transit": 0.0,
+      "open": [
+        0.9999999999999997,
+        0.9999999999999997,
+        0.7081006767441733,
+        0.9999999999999997
+      ],
+      "portal_entry": [
+        0.0,
+        0.0,
+        0.07853997544209197,
+        0.0
+      ],
+      "recovery": 0,
+      "requests": 10,
+      "round": 4,
+      "route": "",
+      "selected": "右",
+      "together": false,
+      "valid": 160,
+      "visited_loud": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent": "右",
+      "replay": "右",
+      "original_reason": "向右探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。",
+      "base_trace_scores": [
+        {
+          "action": "上",
+          "score": 0.27037646188099407
+        },
+        {
+          "action": "下",
+          "score": 0.43117049315317924
+        },
+        {
+          "action": "左",
+          "score": 0.3383251511457799
+        },
+        {
+          "action": "右",
+          "score": 0.4604148282132678
+        },
+        {
+          "action": "停止",
+          "score": 0.34962767613071416
+        }
+      ]
+    },
+    {
+      "audible": [
+        0.0,
+        0.0,
+        0.9999999999999999,
+        0.0
+      ],
+      "base": "停止",
+      "base_reason": "本次已移动十一回，停在当前格结束行动。",
+      "finish_values": [
+        0.0,
+        0.0,
+        0.3723521714479072,
+        0.33373768718149427,
+        0.0
+      ],
+      "from_start": true,
+      "in_transit": 0.0,
+      "open": [
+        0.0,
+        0.0,
+        0.9999999999999999,
+        0.9999999999999999
+      ],
+      "portal_entry": [
+        0.0,
+        0.0,
+        0.9999999999999999,
+        0.0
+      ],
+      "recovery": 0,
+      "requests": 11,
+      "round": 4,
+      "route": "",
+      "selected": "左",
+      "together": false,
+      "valid": 160,
+      "visited_loud": [
+        0.0,
+        0.0,
+        0.9999999999999999,
+        0.0
+      ],
+      "sent": "左",
+      "replay": "左",
+      "original_reason": "当回合仍有行动时间，多张相容图的逃生或捕捉路线共享这一步，走后再核对回执。",
+      "base_trace_scores": []
+    },
+    {
+      "audible": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "base": "停止",
+      "base_reason": "本次已移动十一回，停在当前格结束行动。",
+      "finish_values": [
+        0.3364651116054487,
+        0.3364651116054487,
+        0.3364651116054487,
+        0.3364651116054487,
+        0.0
+      ],
+      "from_start": true,
+      "in_transit": 1.0,
+      "open": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "portal_entry": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recovery": 0,
+      "requests": 12,
+      "round": 4,
+      "route": "",
+      "selected": "停止",
+      "together": false,
+      "valid": 160,
+      "visited_loud": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sent": "停止",
+      "replay": "停止",
+      "original_reason": "本次已移动十一回，停在当前格结束行动。",
+      "base_trace_scores": []
+    }
+  ],
+  "own_final_round": {
+    "4.0": {
+      "position": [
+        9,
+        3
+      ],
+      "opponent": [
+        3,
+        8
+      ],
+      "phase": 0,
+      "last": null,
+      "round": 4,
+      "observed": "左",
+      "actual_hit": false
+    },
+    "4.1": {
+      "position": [
+        9,
+        2
+      ],
+      "opponent": [
+        3,
+        8
+      ],
+      "phase": 0,
+      "last": "左",
+      "round": 4,
+      "observed": "左",
+      "actual_hit": false
+    },
+    "4.2": {
+      "position": [
+        9,
+        1
+      ],
+      "opponent": [
+        3,
+        8
+      ],
+      "phase": 0,
+      "last": "左",
+      "round": 4,
+      "observed": "左",
+      "actual_hit": false
+    },
+    "4.3": {
+      "position": [
+        9,
+        9
+      ],
+      "opponent": [
+        3,
+        8
+      ],
+      "phase": 0,
+      "last": "左",
+      "round": 4,
+      "observed": "下",
+      "actual_hit": false
+    },
+    "4.4": {
+      "position": [
+        1,
+        9
+      ],
+      "opponent": [
+        3,
+        8
+      ],
+      "phase": 0,
+      "last": "下",
+      "round": 4,
+      "observed": "下",
+      "actual_hit": false
+    },
+    "4.5": {
+      "position": [
+        2,
+        9
+      ],
+      "opponent": [
+        3,
+        8
+      ],
+      "phase": 0,
+      "last": "下",
+      "round": 4,
+      "observed": "上",
+      "actual_hit": false
+    },
+    "4.6": {
+      "position": [
+        1,
+        9
+      ],
+      "opponent": [
+        3,
+        8
+      ],
+      "phase": 0,
+      "last": "上",
+      "round": 4,
+      "observed": "下",
+      "actual_hit": false
+    },
+    "4.7": {
+      "position": [
+        2,
+        9
+      ],
+      "opponent": [
+        3,
+        8
+      ],
+      "phase": 0,
+      "last": "下",
+      "round": 4,
+      "observed": "下",
+      "actual_hit": false
+    },
+    "4.8": {
+      "position": [
+        3,
+        9
+      ],
+      "opponent": [
+        3,
+        8
+      ],
+      "phase": 2,
+      "last": "下",
+      "round": 4,
+      "observed": "上",
+      "actual_hit": false
+    },
+    "4.9": {
+      "position": [
+        3,
+        9
+      ],
+      "opponent": [
+        3,
+        8
+      ],
+      "phase": 1,
+      "last": "上",
+      "round": 4,
+      "observed": "上",
+      "actual_hit": false
+    },
+    "4.10": {
+      "position": [
+        1,
+        7
+      ],
+      "opponent": [
+        3,
+        8
+      ],
+      "phase": 0,
+      "last": "上",
+      "round": 4,
+      "observed": "右",
+      "actual_hit": false
+    },
+    "4.11": {
+      "position": [
+        1,
+        8
+      ],
+      "opponent": [
+        3,
+        8
+      ],
+      "phase": 0,
+      "last": "右",
+      "round": 4,
+      "observed": "左",
+      "actual_hit": false
+    },
+    "4.12": {
+      "position": [
+        1,
+        7
+      ],
+      "opponent": [
+        3,
+        8
+      ],
+      "phase": 2,
+      "last": "左",
+      "round": 4,
+      "observed": "停",
+      "actual_hit": false
+    }
+  },
+  "rival_final_round": {
+    "4.0": {
+      "position": [
+        3,
+        8
+      ],
+      "opponent": [
+        1,
+        7
+      ],
+      "phase": 0,
+      "last": null,
+      "round": 4,
+      "observed": "左",
+      "actual_hit": false
+    },
+    "4.1": {
+      "position": [
+        3,
+        7
+      ],
+      "opponent": [
+        1,
+        7
+      ],
+      "phase": 0,
+      "last": "左",
+      "round": 4,
+      "observed": "右",
+      "actual_hit": false
+    },
+    "4.2": {
+      "position": [
+        3,
+        8
+      ],
+      "opponent": [
+        1,
+        7
+      ],
+      "phase": 0,
+      "last": "右",
+      "round": 4,
+      "observed": "右",
+      "actual_hit": false
+    },
+    "4.3": {
+      "position": [
+        3,
+        9
+      ],
+      "opponent": [
+        1,
+        7
+      ],
+      "phase": 2,
+      "last": "右",
+      "round": 4,
+      "observed": "左",
+      "actual_hit": false
+    },
+    "4.4": {
+      "position": [
+        3,
+        9
+      ],
+      "opponent": [
+        1,
+        7
+      ],
+      "phase": 1,
+      "last": "左",
+      "round": 4,
+      "observed": "左",
+      "actual_hit": false
+    },
+    "4.5": {
+      "position": [
+        1,
+        7
+      ],
+      "opponent": [
+        1,
+        7
+      ],
+      "phase": 0,
+      "last": "左",
+      "round": 4,
+      "observed": "右",
+      "actual_hit": false
+    },
+    "4.6": {
+      "position": [
+        1,
+        8
+      ],
+      "opponent": [
+        1,
+        7
+      ],
+      "phase": 0,
+      "last": "右",
+      "round": 4,
+      "observed": "左",
+      "actual_hit": false
+    },
+    "4.7": {
+      "position": [
+        1,
+        7
+      ],
+      "opponent": [
+        1,
+        7
+      ],
+      "phase": 2,
+      "last": "左",
+      "round": 4,
+      "observed": "停",
+      "actual_hit": false
+    }
+  },
+  "own_directional_sound_steps": [
+    3,
+    8,
+    12
+  ],
+  "rival_directional_sound_steps": [
+    5
+  ],
+  "gate_exit_counterfactual": {
+    "added_inputs": [
+      "上",
+      "上",
+      "左",
+      "停止"
+    ],
+    "positions": [
+      [
+        1,
+        7
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        3,
+        8
+      ]
+    ],
+    "rival": [
+      3,
+      8
+    ],
+    "evidence": "fixed postgame board, recorded opposing position; unplayed suffix"
+  },
+  "agreement_groups": [
+    [
+      "kuansong_2026_11_25_v59"
+    ],
+    [
+      "kuansong_2026_11_27_v72",
+      "kuansong_2026_11_28_v85",
+      "kuansong_2026_11_28_v86",
+      "kuansong_2026_11_28_v87"
+    ],
+    [
+      "kuansong_2026_11_28_v88",
+      "kuansong_2026_11_28_v89",
+      "kuansong_2026_11_28_v90",
+      "kuansong_2026_11_28_v91",
+      "kuansong_2026_11_28_v92",
+      "kuansong_2026_11_28_v93",
+      "kuansong_2026_11_28_v112",
+      "kuansong_2026_11_28_v116"
+    ],
+    [
+      "kuansong_2026_11_28_v94",
+      "kuansong_2026_11_28_v95",
+      "kuansong_2026_11_28_v96",
+      "kuansong_2026_11_28_v103",
+      "kuansong_2026_11_28_v104",
+      "kuansong_2026_11_28_v105",
+      "kuansong_2026_11_28_v113",
+      "kuansong_2026_11_28_v117"
+    ],
+    [
+      "kuansong_2026_11_28_v97",
+      "kuansong_2026_11_28_v98",
+      "kuansong_2026_11_28_v99",
+      "kuansong_2026_11_28_v100",
+      "kuansong_2026_11_28_v101",
+      "kuansong_2026_11_28_v102",
+      "kuansong_2026_11_28_v106",
+      "kuansong_2026_11_28_v107",
+      "kuansong_2026_11_28_v108",
+      "kuansong_2026_11_28_v109",
+      "kuansong_2026_11_28_v110",
+      "kuansong_2026_11_28_v111",
+      "kuansong_2026_11_28_v114",
+      "kuansong_2026_11_28_v118"
+    ],
+    [
+      "kuansong_2026_11_28_v119"
+    ],
+    [
+      "kuansong_2026_11_28_v120"
+    ],
+    [
+      "kuansong_2026_11_28_v122",
+      "kuansong_2026_11_28_v136",
+      "kuansong_2026_11_28_v138"
+    ],
+    [
+      "kuansong_2026_11_28_v135"
+    ]
+  ],
+  "changes": {
+    "kuansong_2026_11_25_v59": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.11",
+          "original": "左",
+          "alternative": "停止"
+        }
+      ]
+    },
+    "kuansong_2026_11_27_v72": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": []
+    },
+    "kuansong_2026_11_28_v85": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": []
+    },
+    "kuansong_2026_11_28_v86": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": []
+    },
+    "kuansong_2026_11_28_v87": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": []
+    },
+    "kuansong_2026_11_28_v88": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.12",
+          "original": "停止",
+          "alternative": "上"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v89": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.12",
+          "original": "停止",
+          "alternative": "上"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v90": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.12",
+          "original": "停止",
+          "alternative": "上"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v91": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.12",
+          "original": "停止",
+          "alternative": "上"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v92": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.12",
+          "original": "停止",
+          "alternative": "上"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v93": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.12",
+          "original": "停止",
+          "alternative": "上"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v94": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.11",
+          "original": "左",
+          "alternative": "右"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v95": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.11",
+          "original": "左",
+          "alternative": "右"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v96": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.11",
+          "original": "左",
+          "alternative": "右"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v97": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.11",
+          "original": "左",
+          "alternative": "右"
+        },
+        {
+          "at": "4.12",
+          "original": "停止",
+          "alternative": "上"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v98": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.11",
+          "original": "左",
+          "alternative": "右"
+        },
+        {
+          "at": "4.12",
+          "original": "停止",
+          "alternative": "上"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v99": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.11",
+          "original": "左",
+          "alternative": "右"
+        },
+        {
+          "at": "4.12",
+          "original": "停止",
+          "alternative": "上"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v100": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.11",
+          "original": "左",
+          "alternative": "右"
+        },
+        {
+          "at": "4.12",
+          "original": "停止",
+          "alternative": "上"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v101": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.11",
+          "original": "左",
+          "alternative": "右"
+        },
+        {
+          "at": "4.12",
+          "original": "停止",
+          "alternative": "上"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v102": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.11",
+          "original": "左",
+          "alternative": "右"
+        },
+        {
+          "at": "4.12",
+          "original": "停止",
+          "alternative": "上"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v103": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.11",
+          "original": "左",
+          "alternative": "右"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v104": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.11",
+          "original": "左",
+          "alternative": "右"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v105": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.11",
+          "original": "左",
+          "alternative": "右"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v106": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.11",
+          "original": "左",
+          "alternative": "右"
+        },
+        {
+          "at": "4.12",
+          "original": "停止",
+          "alternative": "上"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v107": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.11",
+          "original": "左",
+          "alternative": "右"
+        },
+        {
+          "at": "4.12",
+          "original": "停止",
+          "alternative": "上"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v108": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.11",
+          "original": "左",
+          "alternative": "右"
+        },
+        {
+          "at": "4.12",
+          "original": "停止",
+          "alternative": "上"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v109": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.11",
+          "original": "左",
+          "alternative": "右"
+        },
+        {
+          "at": "4.12",
+          "original": "停止",
+          "alternative": "上"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v110": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.11",
+          "original": "左",
+          "alternative": "右"
+        },
+        {
+          "at": "4.12",
+          "original": "停止",
+          "alternative": "上"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v111": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.11",
+          "original": "左",
+          "alternative": "右"
+        },
+        {
+          "at": "4.12",
+          "original": "停止",
+          "alternative": "上"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v112": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.12",
+          "original": "停止",
+          "alternative": "上"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v113": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.11",
+          "original": "左",
+          "alternative": "右"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v114": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.11",
+          "original": "左",
+          "alternative": "右"
+        },
+        {
+          "at": "4.12",
+          "original": "停止",
+          "alternative": "上"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v116": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.12",
+          "original": "停止",
+          "alternative": "上"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v117": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.11",
+          "original": "左",
+          "alternative": "右"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v118": {
+      "4245": [],
+      "4286": [],
+      "4385": [],
+      "4445": [],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.11",
+          "original": "左",
+          "alternative": "右"
+        },
+        {
+          "at": "4.12",
+          "original": "停止",
+          "alternative": "上"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v119": {
+      "4245": [],
+      "4286": [],
+      "4385": [
+        {
+          "at": "2.6",
+          "original": "下",
+          "alternative": "右"
+        }
+      ],
+      "4445": [
+        {
+          "at": "4.2",
+          "original": "下",
+          "alternative": "左"
+        }
+      ],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.2",
+          "original": "左",
+          "alternative": "右"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v120": {
+      "4245": [],
+      "4286": [],
+      "4385": [
+        {
+          "at": "2.6",
+          "original": "下",
+          "alternative": "右"
+        }
+      ],
+      "4445": [
+        {
+          "at": "4.2",
+          "original": "下",
+          "alternative": "左"
+        }
+      ],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.2",
+          "original": "左",
+          "alternative": "右"
+        },
+        {
+          "at": "4.12",
+          "original": "停止",
+          "alternative": "上"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v122": {
+      "4245": [],
+      "4286": [],
+      "4385": [
+        {
+          "at": "2.6",
+          "original": "下",
+          "alternative": "右"
+        }
+      ],
+      "4445": [
+        {
+          "at": "4.2",
+          "original": "下",
+          "alternative": "左"
+        }
+      ],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.2",
+          "original": "左",
+          "alternative": "右"
+        },
+        {
+          "at": "4.11",
+          "original": "左",
+          "alternative": "右"
+        },
+        {
+          "at": "4.12",
+          "original": "停止",
+          "alternative": "上"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v135": {
+      "4245": [],
+      "4286": [],
+      "4385": [
+        {
+          "at": "2.6",
+          "original": "下",
+          "alternative": "右"
+        }
+      ],
+      "4445": [
+        {
+          "at": "4.2",
+          "original": "下",
+          "alternative": "左"
+        }
+      ],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.2",
+          "original": "左",
+          "alternative": "右"
+        },
+        {
+          "at": "4.11",
+          "original": "左",
+          "alternative": "右"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v136": {
+      "4245": [],
+      "4286": [],
+      "4385": [
+        {
+          "at": "2.6",
+          "original": "下",
+          "alternative": "右"
+        }
+      ],
+      "4445": [
+        {
+          "at": "4.2",
+          "original": "下",
+          "alternative": "左"
+        }
+      ],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.2",
+          "original": "左",
+          "alternative": "右"
+        },
+        {
+          "at": "4.11",
+          "original": "左",
+          "alternative": "右"
+        },
+        {
+          "at": "4.12",
+          "original": "停止",
+          "alternative": "上"
+        }
+      ]
+    },
+    "kuansong_2026_11_28_v138": {
+      "4245": [],
+      "4286": [],
+      "4385": [
+        {
+          "at": "2.6",
+          "original": "下",
+          "alternative": "右"
+        }
+      ],
+      "4445": [
+        {
+          "at": "4.2",
+          "original": "下",
+          "alternative": "左"
+        }
+      ],
+      "4520": [],
+      "4606": [],
+      "4670": [],
+      "4722": [
+        {
+          "at": "4.2",
+          "original": "左",
+          "alternative": "右"
+        },
+        {
+          "at": "4.11",
+          "original": "左",
+          "alternative": "右"
+        },
+        {
+          "at": "4.12",
+          "original": "停止",
+          "alternative": "上"
+        }
+      ]
+    }
+  }
+}
