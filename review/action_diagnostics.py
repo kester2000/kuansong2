@@ -33,12 +33,49 @@ def summarize(data, baseline):
     return dict(games=len(data), checked=validation, baseline=baseline, totals=dict(totals), per_game=per_game)
 
 
+def decision_opportunities(data, baseline, minimum_steps):
+    """Count decisions and distinct turns at which a late-turn policy could intervene."""
+    if minimum_steps < 0:
+        raise ValueError("minimum completed steps must be nonnegative")
+    decisions = 0
+    turns = set()
+    opportunities = 0
+    eligible_turns = set()
+    tested = set()
+    different = Counter()
+    for game, audit in data.items():
+        for row in audit["rows"]:
+            round_number, completed = map(int, row["at"].split("."))
+            turn = (game, round_number)
+            turns.add(turn)
+            decisions += 1
+            tested.update(row["choices"])
+            if completed < minimum_steps:
+                continue
+            opportunities += 1
+            eligible_turns.add(turn)
+            original = row["choices"][baseline]["action"]
+            for name, pick in row["choices"].items():
+                different[name] += int(pick["action"] != original)
+    return dict(baseline=baseline, minimum_completed_steps=minimum_steps,
+                observed_games=len(data), observed_turns=len(turns), observed_decisions=decisions,
+                eligible_games=len({game for game, _ in eligible_turns}), eligible_turns=len(eligible_turns),
+                eligible_decisions=opportunities, different_actions={name:different[name] for name in sorted(tested)})
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path)
     parser.add_argument("baseline")
     parser.add_argument("output", type=Path)
+    parser.add_argument("--minimum-completed-steps", type=int,
+                        help="measure the frequency and action changes at late-turn decisions")
     args = parser.parse_args()
-    report = summarize(json.loads(args.input.read_text(encoding="utf-8-sig")),args.baseline)
+    data = json.loads(args.input.read_text(encoding="utf-8-sig"))
+    if args.minimum_completed_steps is None:
+        report = summarize(data, args.baseline)
+        summary = dict(checked=report["checked"],totals=report["totals"])
+    else:
+        report = summary = decision_opportunities(data,args.baseline,args.minimum_completed_steps)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2)+"\n",encoding="utf-8")
-    print(json.dumps(dict(checked=report["checked"],totals=report["totals"])))
+    print(json.dumps(summary))

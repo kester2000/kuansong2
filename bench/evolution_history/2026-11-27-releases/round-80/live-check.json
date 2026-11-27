@@ -1,0 +1,8 @@
+{
+  "release_sha256": "9d2da7301f50f6d2d141f46c49c8ec7cdcde91fb0ef28dcce92dd53670e97507",
+  "from_inclusive": "2026-11-27T08:27:25.0000000+08:00",
+  "until_exclusive": "2026-11-27T09:25:49.0000000+08:00",
+  "observed_public_settlements": 0,
+  "identified_own_seats": 0,
+  "games": []
+}

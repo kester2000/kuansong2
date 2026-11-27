@@ -1,0 +1,31 @@
+{
+  "probes": [
+    {
+      "report": "results/field-20261127/league16-four-v57/paired-order/report.json",
+      "sha256": "baded049f61ead7d09f20d21306ce2777ffac8afcdde2062d31553fa21b980db",
+      "pass_gate": false,
+      "lower_995": -1.3125,
+      "mean_gain": 110.8640625
+    },
+    {
+      "report": "results/field-20261127/final-v57-four/report.json",
+      "sha256": "04b42887465dc719a681b29beffc401f57e7ef1dd33af939dcc70ff527638190",
+      "pass_gate": false,
+      "lower_995": -73.0908203125,
+      "mean_gain": 20.890625
+    }
+  ],
+  "pooled": {
+    "seeds": 416,
+    "games": 3328,
+    "mean_gain": 55.49579326923077,
+    "by_matchup": {
+      "head_to_head": 31.568509615384617,
+      "same_opponents": 79.42307692307692
+    },
+    "lower_995": -15.350961538461538,
+    "changed_seeds": 413,
+    "pass_gate": false
+  },
+  "confirmed": false
+}
