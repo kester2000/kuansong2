@@ -1,0 +1,42 @@
+{
+  "previous_sha256": "aad196bd274248eedc0afc152fb8637de677242c3e79b84492c7ee9b4889862d",
+  "approvals": {
+    "2": {
+      "report": "results/field-20261127/round-20-duel/report.json",
+      "sha256": "ac276826eff1aaf883c78845649dace99ee0b47bed46c7f533551fbcabd8c493",
+      "walked_stop_check": {
+        "report": "results/field-20261127/round-20-duel-field/report.json",
+        "sha256": "e6954980e15322b745fa9c2fa6130e88506a4a4d1533a374e579dcf81db72eeb"
+      }
+    }
+  },
+  "lanes": {
+    "2": {
+      "winner": {
+        "name": "kuansong_2026_11_27_v72",
+        "path": "build/linux-players/long_night/kuansong_2026_11_27_v72",
+        "sha256": "7dd5cf2cda6f5241faf2a67d49f7ad34c9b704f326dc0d60bc8cb89b27ac0955"
+      }
+    },
+    "3": {
+      "winner": {
+        "name": "kuansong_2026_11_25_v60",
+        "path": "build/linux-players/long_night/kuansong_2026_11_25_v60",
+        "sha256": "9c7179f6501bd957aa34d399a48f796a26517bf426af8a144841514c616df89a"
+      }
+    },
+    "4": {
+      "winner": {
+        "name": "kuansong_2026_11_24_v44",
+        "path": "build/linux-players/long_night/kuansong_2026_11_24_v44",
+        "sha256": "e4a9be17116cbb4a39b8ba5a709116831e84d70739f4282d214f75bb8cdec44b"
+      }
+    }
+  },
+  "exact_seats": {},
+  "winner": {
+    "name": "kuansong_20261124_lanes_round-80",
+    "path": "results/field-20261127/releases/round-80/kuansong_20261124_lanes_round-80",
+    "sha256": "9d2da7301f50f6d2d141f46c49c8ec7cdcde91fb0ef28dcce92dd53670e97507"
+  }
+}

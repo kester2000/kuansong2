@@ -5,7 +5,7 @@ import json
 import math
 from pathlib import Path
 
-from review.field_routes import MOVES, review
+from review.field_routes import MOVES, advance, review
 
 
 def evaluate(games, boards, prior):
@@ -78,12 +78,54 @@ def evaluate(games, boards, prior):
     return dict(blocked_direction_multiplier=.25, rows=result, excluded=dict(exclusions))
 
 
+def fixed_next_turns(games, boards, packets, baseline, candidate):
+    """Compare squares under one alternative step and the opponent's recorded next turn."""
+    cases = []
+    for game in games:
+        key = str(game["origin"])
+        if key not in packets or key not in boards or game["size"] != 2:
+            continue
+        own = review(game, boards[key], checkpoints=True)
+        other = review({**game, "own": 1-game["own"]}, boards[key], checkpoints=True)
+        if not own["verified"] or not other["verified"]:
+            continue
+        turns = game["turns"]
+        for row in packets[key]["rows"]:
+            old, new = (row["choices"][name] for name in (baseline, candidate))
+            if (row["actual"] != "wall" or old["action"] != row["recorded"] or
+                    old["first_step"] != "wall" or new["first_step"] != "moves" or new["action"] not in MOVES):
+                continue
+            point = own["own_positions"][row["at"]]
+            if point["phase"]:
+                continue
+            index = next(i for i,t in enumerate(turns) if t["r"] == point["round"] and t["s"] == game["own"])
+            if index+1 >= len(turns) or turns[index+1]["s"] == game["own"]:
+                continue
+            rival_turn = turns[index+1]
+            prefix = f"{rival_turn['r']}."
+            route = [other["own_positions"][prefix+str(i)]["position"] for i in range(len(rival_turn["m"])+1)]
+            origin = tuple(point["position"])
+            alternative = advance(origin, MOVES[new["action"]])
+            cases.append(dict(game=key, at=row["at"], actual_position=origin, alternative_position=alternative,
+                              alternative_action=new["action"], next_opponent_route=route,
+                              original_square_is_endpoint=route[-1]==origin, alternative_square_is_endpoint=route[-1]==alternative,
+                              alternative_square_on_route=alternative in route, recorded_capture=rival_turn["capture"]))
+    return cases
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("games", "boards", "prior", "output"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--alternatives", type=Path, help="historical action choices from review.board_decisions")
+    parser.add_argument("--policies", nargs=2, metavar=("BASELINE", "CANDIDATE"))
     args = parser.parse_args()
-    inputs = [path.read_text(encoding="utf-8-sig") for path in (args.games, args.boards, args.prior)]
-    result = evaluate(*(json.loads(raw) for raw in inputs))
+    if bool(args.alternatives) != bool(args.policies):
+        parser.error("--alternatives and --policies must be supplied together")
+    games, boards, prior = (json.loads(path.read_text(encoding="utf-8-sig")) for path in (args.games, args.boards, args.prior))
+    result = evaluate(games, boards, prior)
+    if args.alternatives:
+        packets = json.loads(args.alternatives.read_text(encoding="utf-8-sig"))
+        result["fixed_next_turns"] = fixed_next_turns(games, boards, packets, *args.policies)
     args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result))

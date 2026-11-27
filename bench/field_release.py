@@ -59,7 +59,7 @@ def audit(directory):
     return report
 
 
-def release(previous, output, gates, duel_check=None):
+def release(previous, output, gates, duel_check=None, confirmation_first=None):
     if not re.fullmatch(r"round-[0-9]{2}",output.name):
         raise ValueError("expected a numbered release directory")
     baseline = read(previous)
@@ -69,6 +69,8 @@ def release(previous, output, gates, duel_check=None):
     lanes = {size:dict(baseline["lanes"][size]["winner"]) for size in ("2","3","4")}
     exact = dict(baseline.get("exact_seats",{}))
     approvals = {}
+    if confirmation_first and len(gates) != 1:
+        raise ValueError("specify a single replication for its original comparison")
     for directory in gates:
         result = audit(directory)
         inputs = result["inputs"]
@@ -93,6 +95,12 @@ def release(previous, output, gates, duel_check=None):
             exact[size] = updated
         approvals[size] = dict(report=(directory/"report.json").as_posix(),
                                sha256=binary_hash(directory/"report.json"))
+        if confirmation_first:
+            from bench.field_confirmation import confirm
+            replication = confirm(confirmation_first,directory)
+            if not replication["confirmed"]:
+                raise ValueError("the independent replication and its pooled results must both pass")
+            approvals[size]["confirmation"] = replication
         if size == "2":
             if duel_check is None:
                 raise ValueError("the online walked-stop difference requires a duel cross-check")
@@ -159,9 +167,10 @@ if __name__ == "__main__":
     package.add_argument("output",type=Path)
     package.add_argument("gates",nargs="+",type=Path)
     package.add_argument("--duel-check",type=Path)
+    package.add_argument("--confirmation-first",type=Path)
     args = parser.parse_args()
     if args.command == "audit":
         result = audit(args.gate)
         print({k:v for k,v in result.items() if k!="inputs"})
     else:
-        print(release(args.previous,args.output,args.gates,args.duel_check)["winner"])
+        print(release(args.previous,args.output,args.gates,args.duel_check,args.confirmation_first)["winner"])

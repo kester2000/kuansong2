@@ -1,3 +1,4 @@
 *.sh text eol=lf
 *.patch text eol=lf
 *.png binary
+bench/evolution_history/*-releases/round-*/report.json text eol=lf

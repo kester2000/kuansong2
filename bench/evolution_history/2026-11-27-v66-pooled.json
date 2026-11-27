@@ -1,0 +1,17 @@
+{
+  "seeds": 1472,
+  "games": 4416,
+  "mean_gain": 6.793478260869565,
+  "by_matchup": {
+    "head_to_head": 31.25,
+    "same_opponents": -17.66304347826087
+  },
+  "lower_995": -65.5570652173913,
+  "changed_seeds": 675,
+  "pass_gate": false,
+  "component_gates": [
+    "round-17-duel",
+    "final-v66-duel"
+  ],
+  "independent_confirmation_passed": false
+}

@@ -122,5 +122,120 @@
   "excluded": {
     "moved_or_in_transit": 3,
     "incomplete_wall_labels": 2
-  }
+  },
+  "fixed_next_turns": [
+    {
+      "game": "2891",
+      "at": "3.0",
+      "actual_position": [
+        7,
+        8
+      ],
+      "alternative_position": [
+        8,
+        8
+      ],
+      "alternative_action": "\u4e0b",
+      "next_opponent_route": [
+        [
+          9,
+          4
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ]
+      ],
+      "original_square_is_endpoint": false,
+      "alternative_square_is_endpoint": false,
+      "alternative_square_on_route": false,
+      "recorded_capture": false
+    },
+    {
+      "game": "2891",
+      "at": "4.0",
+      "actual_position": [
+        7,
+        8
+      ],
+      "alternative_position": [
+        8,
+        8
+      ],
+      "alternative_action": "\u4e0b",
+      "next_opponent_route": [
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          4
+        ]
+      ],
+      "original_square_is_endpoint": false,
+      "alternative_square_is_endpoint": false,
+      "alternative_square_on_route": false,
+      "recorded_capture": false
+    },
+    {
+      "game": "2891",
+      "at": "5.0",
+      "actual_position": [
+        7,
+        8
+      ],
+      "alternative_position": [
+        8,
+        8
+      ],
+      "alternative_action": "\u4e0b",
+      "next_opponent_route": [
+        [
+          7,
+          4
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "original_square_is_endpoint": true,
+      "alternative_square_is_endpoint": false,
+      "alternative_square_on_route": false,
+      "recorded_capture": true
+    }
+  ]
 }
