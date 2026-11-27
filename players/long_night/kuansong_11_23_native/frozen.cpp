@@ -84,6 +84,18 @@ json frozenDecision(const json& input) {
         rows.push_back({{"name","交权搜索叠加终局机会与原动作偏好"},{"values",policy.duel.objective}});
     if(scout.choices[4]>0)rows.push_back({{"name","首轮探索估值（停止列为门槛）"},{"values",scout.choices}});
     response["calculation"]={{"strategy",ASTRA_RELEASE_NAME},{"stages",stages},{"rows",rows}};
+#ifdef KUANSONG_PRIOR_AUDIT
+    if(policy.duel.compared && policy.duel.controllerChoice.action==decision.action){
+        auto scores=policy.duel.objective;
+        const int chosen=decision.action;
+        if(max_element(scores.begin(),scores.end())-scores.begin()==chosen){
+            scores[chosen]-=DuelPolicy::priorWeight;
+            const int winner=int(max_element(scores.begin(),scores.end())-scores.begin());
+            if(winner!=chosen && scores[winner]>scores[chosen])
+                response["calculation"]["prior_reversal"]={chosen,winner};
+        }
+    }
+#endif
     if(!forcedStop)describeChoice(response["calculation"],record,ensemble,policy,scout,decision.action);
 #ifdef ASTRA_TRACE_LAYERS
     if(policy.duel.compared){

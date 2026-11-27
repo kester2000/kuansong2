@@ -64,6 +64,17 @@ static void islandDecision(const Planner& pl, json& result, int budget, const ar
     if(r.round>1 && overlap>.30) return;
 #ifdef KUANSONG_ACOUSTIC
     if(prior<4 && knownLoud[prior]>.88 && directWin[prior]<.12 && transit<.1) {
+#ifdef KUANSONG_PRIOR_AUDIT
+        const auto& calculation=result.at("calculation");
+        if(calculation.contains("prior_reversal")){
+            auto [loud,quiet]=calculation.at("prior_reversal").get<array<int,2>>();
+            if(prior==loud && quiet<4 && open[quiet]>.88 && knownLoud[quiet]<.12){
+                result["action"]=labels[quiet];
+                result["reason"]="基础动作加分翻转了交权排序，选择扣去加分后领先的安静方向。";
+                return;
+            }
+        }
+#else
         int dry=-1;
         for(int d=0;d<4;++d) {
             if(open[d]<.88 || knownLoud[d]>.12)continue;
@@ -76,6 +87,7 @@ static void islandDecision(const Planner& pl, json& result, int budget, const ar
             result["reason"]="所选方向很可能暴露声响，改走已核实可通的安静方向。";
             return;
         }
+#endif
     }
 #endif
     if(islandCommit && r.round>1 && r.requests>=7) {

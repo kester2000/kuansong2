@@ -122,10 +122,14 @@ def specialist_generation(root, family, number, parent, migrant, seen):
         data=read(output)
         return data["winner"],data["trial"]
     alleles=(8,9,11,24,25,27) if acoustic else (1,2,3,5,6,7)
+    if acoustic and number>=4:
+        alleles+=(32,33,35,39)
     modes=[m for m in alleles if m!=parent]
     rng=random.Random(281000+number)
     rng.shuffle(modes)
     trial=min(modes,key=lambda m:(seen.count(m), (parent^m).bit_count()))
+    if acoustic and number==4:
+        trial=32
     def binary(mode):
         return PLAYERS/f"kuansong_2026_11_28_v{111+mode}"
     rivals=[LIVE,PLAYERS/"kuansong_field_earlier_sparring",PLAYERS/"kuansong_2026_11_27_v74"]
@@ -154,6 +158,7 @@ def main(root, until):
     specialist_seen={name:[mode] for name,mode in specialist.items()}
     write(root/"portal-plan.json",dict(modes=[1,2,3,5,6,7],first_seed=134001000,until=until,
          acoustic_modes=[8,9,11,24,25,27],acoustic_first_seed=135001000,
+         acoustic_extension=dict(first_generation=4,first_trial=32,modes=[32,33,35,39]),
          maps_per_generation=64,finalist_slots_per_family=1,admission="same round robin against every other finalist and live"))
     number=1
     while True:

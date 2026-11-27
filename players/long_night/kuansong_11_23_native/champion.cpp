@@ -184,7 +184,8 @@ json respond(json input) {
 #ifdef KUANSONG_ROUTE_AUDIT
     json audit={{"round",record.round},{"requests",record.requests},{"valid",ensemble.valid},
         {"from_start",record.fromStart},{"recovery",record.recovery},{"together",together},{"route",route.first},
-        {"base",result.at("action")},{"base_reason",result.at("reason")}};
+        {"base",result.at("action")},{"base_reason",result.at("reason")},
+        {"score_rows",analysis["calculation"]["rows"]},{"stages",analysis["calculation"]["stages"]}};
     array<double,4> audible{},visitedLoud{},warp{},open{};
     double transit=0;
     for(const auto& sample:ensemble.samples) {
