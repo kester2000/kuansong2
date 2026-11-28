@@ -36,7 +36,79 @@
           1,
           1
         ]
-      ]
+      ],
+      "turns": [
+        {
+          "round": 1,
+          "actor": "对手",
+          "start": [
+            3,
+            5
+          ],
+          "end": [
+            9,
+            4
+          ],
+          "other_position": [
+            1,
+            1
+          ],
+          "steps": "上上左上",
+          "wall": "上",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 1,
+          "actor": "宽松",
+          "start": [
+            1,
+            1
+          ],
+          "end": [
+            1,
+            1
+          ],
+          "other_position": [
+            9,
+            4
+          ],
+          "steps": "",
+          "wall": "",
+          "directional_sound_steps": [],
+          "stopped": true,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 2,
+          "actor": "对手",
+          "start": [
+            9,
+            4
+          ],
+          "end": [
+            7,
+            5
+          ],
+          "other_position": [
+            1,
+            1
+          ],
+          "steps": "左上右上下左下右右下上上上",
+          "wall": "",
+          "directional_sound_steps": [
+            12
+          ],
+          "stopped": false,
+          "capture": false,
+          "escape": true
+        }
+      ],
+      "own_opening_reason": "先手已公开较长轨迹，后手首轮收步，把线索留到解除捕捉保护后使用。",
+      "own_closing_reason": "先手已公开较长轨迹，后手首轮收步，把线索留到解除捕捉保护后使用。"
     },
     {
       "origin": "4286",
@@ -79,7 +151,231 @@
           3,
           6
         ]
-      ]
+      ],
+      "turns": [
+        {
+          "round": 1,
+          "actor": "对手",
+          "start": [
+            9,
+            7
+          ],
+          "end": [
+            1,
+            6
+          ],
+          "other_position": [
+            2,
+            3
+          ],
+          "steps": "左下",
+          "wall": "",
+          "directional_sound_steps": [],
+          "stopped": true,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 1,
+          "actor": "宽松",
+          "start": [
+            2,
+            3
+          ],
+          "end": [
+            1,
+            2
+          ],
+          "other_position": [
+            1,
+            6
+          ],
+          "steps": "上左",
+          "wall": "下",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 2,
+          "actor": "对手",
+          "start": [
+            1,
+            6
+          ],
+          "end": [
+            1,
+            6
+          ],
+          "other_position": [
+            1,
+            2
+          ],
+          "steps": "",
+          "wall": "左",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 2,
+          "actor": "宽松",
+          "start": [
+            1,
+            2
+          ],
+          "end": [
+            2,
+            2
+          ],
+          "other_position": [
+            1,
+            6
+          ],
+          "steps": "右下左",
+          "wall": "上",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 3,
+          "actor": "对手",
+          "start": [
+            1,
+            6
+          ],
+          "end": [
+            3,
+            7
+          ],
+          "other_position": [
+            2,
+            2
+          ],
+          "steps": "右下下",
+          "wall": "下",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 3,
+          "actor": "宽松",
+          "start": [
+            2,
+            2
+          ],
+          "end": [
+            1,
+            1
+          ],
+          "other_position": [
+            3,
+            7
+          ],
+          "steps": "右下上左左上",
+          "wall": "左",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 4,
+          "actor": "对手",
+          "start": [
+            3,
+            7
+          ],
+          "end": [
+            1,
+            7
+          ],
+          "other_position": [
+            1,
+            1
+          ],
+          "steps": "上上",
+          "wall": "右",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 4,
+          "actor": "宽松",
+          "start": [
+            1,
+            1
+          ],
+          "end": [
+            9,
+            1
+          ],
+          "other_position": [
+            1,
+            7
+          ],
+          "steps": "上下上下上",
+          "wall": "左",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 5,
+          "actor": "对手",
+          "start": [
+            1,
+            7
+          ],
+          "end": [
+            3,
+            6
+          ],
+          "other_position": [
+            9,
+            1
+          ],
+          "steps": "左下下",
+          "wall": "下",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 5,
+          "actor": "宽松",
+          "start": [
+            9,
+            1
+          ],
+          "end": [
+            3,
+            6
+          ],
+          "other_position": [
+            3,
+            6
+          ],
+          "steps": "下下左上左下下左上左下",
+          "wall": "下",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": true,
+          "escape": false
+        }
+      ],
+      "own_opening_reason": "向上试走。按开局墙形和已走路线，约 100% 的候选允许这一方向，争取探索分并控制发声。",
+      "own_closing_reason": "所有相容状态中，该路线抵达对手所在格。末方向有确定的墙，撞墙即在目标格结束行动并点杀。"
     },
     {
       "origin": "4385",
@@ -126,7 +422,86 @@
           9,
           2
         ]
-      ]
+      ],
+      "turns": [
+        {
+          "round": 1,
+          "actor": "宽松",
+          "start": [
+            3,
+            3
+          ],
+          "end": [
+            2,
+            3
+          ],
+          "other_position": [
+            8,
+            4
+          ],
+          "steps": "右上左",
+          "wall": "下",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 1,
+          "actor": "对手",
+          "start": [
+            8,
+            4
+          ],
+          "end": [
+            9,
+            2
+          ],
+          "other_position": [
+            2,
+            3
+          ],
+          "steps": "下左左左上右上左上下下下左左左",
+          "wall": "上",
+          "directional_sound_steps": [
+            4,
+            7,
+            12,
+            14
+          ],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 2,
+          "actor": "宽松",
+          "start": [
+            2,
+            3
+          ],
+          "end": [
+            9,
+            2
+          ],
+          "other_position": [
+            9,
+            2
+          ],
+          "steps": "左下下左下下下上上左",
+          "wall": "上",
+          "directional_sound_steps": [
+            1,
+            7,
+            9
+          ],
+          "stopped": false,
+          "capture": true,
+          "escape": false
+        }
+      ],
+      "own_opening_reason": "向右试走。按开局墙形和已走路线，约 100% 的候选允许这一方向，争取探索分并控制发声。",
+      "own_closing_reason": "所有相容状态中，该路线抵达对手所在格。末方向有确定的墙，撞墙即在目标格结束行动并点杀。"
     },
     {
       "origin": "4445",
@@ -181,7 +556,191 @@
           5,
           9
         ]
-      ]
+      ],
+      "turns": [
+        {
+          "round": 1,
+          "actor": "对手",
+          "start": [
+            1,
+            9
+          ],
+          "end": [
+            3,
+            2
+          ],
+          "other_position": [
+            9,
+            7
+          ],
+          "steps": "右右上左",
+          "wall": "上",
+          "directional_sound_steps": [
+            3
+          ],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 1,
+          "actor": "宽松",
+          "start": [
+            9,
+            7
+          ],
+          "end": [
+            9,
+            7
+          ],
+          "other_position": [
+            3,
+            2
+          ],
+          "steps": "",
+          "wall": "",
+          "directional_sound_steps": [],
+          "stopped": true,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 2,
+          "actor": "对手",
+          "start": [
+            3,
+            2
+          ],
+          "end": [
+            3,
+            1
+          ],
+          "other_position": [
+            9,
+            7
+          ],
+          "steps": "左",
+          "wall": "左",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 2,
+          "actor": "宽松",
+          "start": [
+            9,
+            7
+          ],
+          "end": [
+            1,
+            6
+          ],
+          "other_position": [
+            3,
+            1
+          ],
+          "steps": "下上左下",
+          "wall": "右",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 3,
+          "actor": "对手",
+          "start": [
+            3,
+            1
+          ],
+          "end": [
+            4,
+            1
+          ],
+          "other_position": [
+            1,
+            6
+          ],
+          "steps": "下",
+          "wall": "右",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 3,
+          "actor": "宽松",
+          "start": [
+            1,
+            6
+          ],
+          "end": [
+            2,
+            5
+          ],
+          "other_position": [
+            4,
+            1
+          ],
+          "steps": "下左",
+          "wall": "下",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 4,
+          "actor": "对手",
+          "start": [
+            4,
+            1
+          ],
+          "end": [
+            5,
+            9
+          ],
+          "other_position": [
+            2,
+            5
+          ],
+          "steps": "下左",
+          "wall": "上",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 4,
+          "actor": "宽松",
+          "start": [
+            2,
+            5
+          ],
+          "end": [
+            5,
+            9
+          ],
+          "other_position": [
+            5,
+            9
+          ],
+          "steps": "左左下上上下下下下左",
+          "wall": "上",
+          "directional_sound_steps": [
+            5
+          ],
+          "stopped": false,
+          "capture": true,
+          "escape": false
+        }
+      ],
+      "own_opening_reason": "先手已公开较长轨迹，后手首轮收步，把线索留到解除捕捉保护后使用。",
+      "own_closing_reason": "所有相容状态中，该路线抵达对手所在格。末方向有确定的墙，撞墙即在目标格结束行动并点杀。"
     },
     {
       "origin": "4520",
@@ -219,7 +778,231 @@
           7,
           6
         ]
-      ]
+      ],
+      "turns": [
+        {
+          "round": 1,
+          "actor": "对手",
+          "start": [
+            8,
+            4
+          ],
+          "end": [
+            7,
+            4
+          ],
+          "other_position": [
+            3,
+            3
+          ],
+          "steps": "上",
+          "wall": "左",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 1,
+          "actor": "宽松",
+          "start": [
+            3,
+            3
+          ],
+          "end": [
+            4,
+            4
+          ],
+          "other_position": [
+            7,
+            4
+          ],
+          "steps": "右下",
+          "wall": "左",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 2,
+          "actor": "对手",
+          "start": [
+            7,
+            4
+          ],
+          "end": [
+            7,
+            5
+          ],
+          "other_position": [
+            4,
+            4
+          ],
+          "steps": "右",
+          "wall": "上",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 2,
+          "actor": "宽松",
+          "start": [
+            4,
+            4
+          ],
+          "end": [
+            6,
+            3
+          ],
+          "other_position": [
+            7,
+            5
+          ],
+          "steps": "下下左下上",
+          "wall": "",
+          "directional_sound_steps": [],
+          "stopped": true,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 3,
+          "actor": "对手",
+          "start": [
+            7,
+            5
+          ],
+          "end": [
+            6,
+            6
+          ],
+          "other_position": [
+            6,
+            3
+          ],
+          "steps": "右上",
+          "wall": "",
+          "directional_sound_steps": [],
+          "stopped": true,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 3,
+          "actor": "宽松",
+          "start": [
+            6,
+            3
+          ],
+          "end": [
+            6,
+            3
+          ],
+          "other_position": [
+            6,
+            6
+          ],
+          "steps": "",
+          "wall": "",
+          "directional_sound_steps": [],
+          "stopped": true,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 4,
+          "actor": "对手",
+          "start": [
+            6,
+            6
+          ],
+          "end": [
+            5,
+            7
+          ],
+          "other_position": [
+            6,
+            3
+          ],
+          "steps": "上右",
+          "wall": "",
+          "directional_sound_steps": [],
+          "stopped": true,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 4,
+          "actor": "宽松",
+          "start": [
+            6,
+            3
+          ],
+          "end": [
+            8,
+            3
+          ],
+          "other_position": [
+            5,
+            7
+          ],
+          "steps": "下下",
+          "wall": "",
+          "directional_sound_steps": [],
+          "stopped": true,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 5,
+          "actor": "对手",
+          "start": [
+            5,
+            7
+          ],
+          "end": [
+            7,
+            6
+          ],
+          "other_position": [
+            8,
+            3
+          ],
+          "steps": "左下下",
+          "wall": "",
+          "directional_sound_steps": [],
+          "stopped": true,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 5,
+          "actor": "宽松",
+          "start": [
+            8,
+            3
+          ],
+          "end": [
+            7,
+            6
+          ],
+          "other_position": [
+            7,
+            6
+          ],
+          "steps": "右上右右上下下上上下",
+          "wall": "",
+          "directional_sound_steps": [],
+          "stopped": true,
+          "capture": true,
+          "escape": false
+        }
+      ],
+      "own_opening_reason": "向右试走。按开局墙形和已走路线，约 100% 的候选允许这一方向，争取探索分并控制发声。",
+      "own_closing_reason": "公开脚步与地形线索对应的候选中，约 100% 显示目标同格，停步尝试点杀。"
     },
     {
       "origin": "4606",
@@ -257,7 +1040,121 @@
           3,
           2
         ]
-      ]
+      ],
+      "turns": [
+        {
+          "round": 1,
+          "actor": "宽松",
+          "start": [
+            9,
+            4
+          ],
+          "end": [
+            9,
+            5
+          ],
+          "other_position": [
+            3,
+            9
+          ],
+          "steps": "右",
+          "wall": "下",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 1,
+          "actor": "对手",
+          "start": [
+            3,
+            9
+          ],
+          "end": [
+            1,
+            2
+          ],
+          "other_position": [
+            9,
+            5
+          ],
+          "steps": "上上右右",
+          "wall": "下",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 2,
+          "actor": "宽松",
+          "start": [
+            9,
+            5
+          ],
+          "end": [
+            1,
+            5
+          ],
+          "other_position": [
+            1,
+            2
+          ],
+          "steps": "左上右右下下左",
+          "wall": "上",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 2,
+          "actor": "对手",
+          "start": [
+            1,
+            2
+          ],
+          "end": [
+            3,
+            2
+          ],
+          "other_position": [
+            1,
+            5
+          ],
+          "steps": "左下下右",
+          "wall": "",
+          "directional_sound_steps": [],
+          "stopped": true,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 3,
+          "actor": "宽松",
+          "start": [
+            1,
+            5
+          ],
+          "end": [
+            3,
+            2
+          ],
+          "other_position": [
+            3,
+            2
+          ],
+          "steps": "左下下左右左左",
+          "wall": "上",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": true,
+          "escape": false
+        }
+      ],
+      "own_opening_reason": "向右试走。按开局墙形和已走路线，约 100% 的候选允许这一方向，争取探索分并控制发声。",
+      "own_closing_reason": "向上试走。按地形与公开步数，剩余 4 步内有路线可能抵达逃生舱或完成点杀。"
     },
     {
       "origin": "4670",
@@ -295,7 +1192,121 @@
           3,
           7
         ]
-      ]
+      ],
+      "turns": [
+        {
+          "round": 1,
+          "actor": "宽松",
+          "start": [
+            7,
+            6
+          ],
+          "end": [
+            7,
+            5
+          ],
+          "other_position": [
+            1,
+            3
+          ],
+          "steps": "左",
+          "wall": "上",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 1,
+          "actor": "对手",
+          "start": [
+            1,
+            3
+          ],
+          "end": [
+            3,
+            6
+          ],
+          "other_position": [
+            7,
+            5
+          ],
+          "steps": "下右上右右下下",
+          "wall": "左",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 2,
+          "actor": "宽松",
+          "start": [
+            7,
+            5
+          ],
+          "end": [
+            6,
+            6
+          ],
+          "other_position": [
+            3,
+            6
+          ],
+          "steps": "右上",
+          "wall": "左",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 2,
+          "actor": "对手",
+          "start": [
+            3,
+            6
+          ],
+          "end": [
+            3,
+            7
+          ],
+          "other_position": [
+            6,
+            6
+          ],
+          "steps": "右",
+          "wall": "上",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 3,
+          "actor": "宽松",
+          "start": [
+            6,
+            6
+          ],
+          "end": [
+            3,
+            7
+          ],
+          "other_position": [
+            3,
+            7
+          ],
+          "steps": "上上上右",
+          "wall": "下",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": true,
+          "escape": false
+        }
+      ],
+      "own_opening_reason": "向左试走。按开局墙形和已走路线，约 100% 的候选允许这一方向，争取探索分并控制发声。",
+      "own_closing_reason": "向下接近候选终点。双方公开脚步把目标集中到较少位置，抵达重合候选后可停止点杀。"
     },
     {
       "origin": "4722",
@@ -333,7 +1344,193 @@
           1,
           7
         ]
-      ]
+      ],
+      "turns": [
+        {
+          "round": 1,
+          "actor": "宽松",
+          "start": [
+            8,
+            9
+          ],
+          "end": [
+            8,
+            1
+          ],
+          "other_position": [
+            4,
+            8
+          ],
+          "steps": "右",
+          "wall": "上",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 1,
+          "actor": "对手",
+          "start": [
+            4,
+            8
+          ],
+          "end": [
+            4,
+            8
+          ],
+          "other_position": [
+            8,
+            1
+          ],
+          "steps": "",
+          "wall": "右",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 2,
+          "actor": "宽松",
+          "start": [
+            8,
+            1
+          ],
+          "end": [
+            8,
+            3
+          ],
+          "other_position": [
+            4,
+            8
+          ],
+          "steps": "右右",
+          "wall": "上",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 2,
+          "actor": "对手",
+          "start": [
+            4,
+            8
+          ],
+          "end": [
+            5,
+            8
+          ],
+          "other_position": [
+            8,
+            3
+          ],
+          "steps": "下",
+          "wall": "右",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 3,
+          "actor": "宽松",
+          "start": [
+            8,
+            3
+          ],
+          "end": [
+            9,
+            3
+          ],
+          "other_position": [
+            5,
+            8
+          ],
+          "steps": "右下左",
+          "wall": "上",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 3,
+          "actor": "对手",
+          "start": [
+            5,
+            8
+          ],
+          "end": [
+            3,
+            8
+          ],
+          "other_position": [
+            9,
+            3
+          ],
+          "steps": "上下上上下上",
+          "wall": "上",
+          "directional_sound_steps": [],
+          "stopped": false,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 4,
+          "actor": "宽松",
+          "start": [
+            9,
+            3
+          ],
+          "end": [
+            1,
+            7
+          ],
+          "other_position": [
+            3,
+            8
+          ],
+          "steps": "左左左下下上下下上上右左",
+          "wall": "",
+          "directional_sound_steps": [
+            3,
+            8,
+            12
+          ],
+          "stopped": true,
+          "capture": false,
+          "escape": false
+        },
+        {
+          "round": 4,
+          "actor": "对手",
+          "start": [
+            3,
+            8
+          ],
+          "end": [
+            1,
+            7
+          ],
+          "other_position": [
+            1,
+            7
+          ],
+          "steps": "左右右左左右左",
+          "wall": "",
+          "directional_sound_steps": [
+            5
+          ],
+          "stopped": true,
+          "capture": true,
+          "escape": false
+        }
+      ],
+      "own_opening_reason": "向右试走。按开局墙形和已走路线，约 100% 的候选允许这一方向，争取探索分并控制发声。",
+      "own_closing_reason": "本次已移动十一回，停在当前格结束行动。"
     }
   ],
   "march_audit": [

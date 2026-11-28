@@ -1,0 +1,11 @@
+{
+  "acceptance_tests": 37,
+  "tested_candidate": "kuansong_2026_11_28_v120",
+  "promoted": false,
+  "verified_at": "2026-11-28T10:35:50.1748840+08:00",
+  "services": [
+    "active",
+    "active"
+  ],
+  "live_sha256": "9d2da7301f50f6d2d141f46c49c8ec7cdcde91fb0ef28dcce92dd53670e97507"
+}

@@ -1,0 +1,3801 @@
+{
+  "plan": {
+    "until": 1795827600,
+    "maps_per_generation": 64,
+    "maps_per_finalist_pair": 96,
+    "official_maps": 384,
+    "field_maps": 480,
+    "holdout_rivals": [
+      "kuansong_11_23",
+      "kuansong_field_earlier_sparring",
+      "kuansong_2026_11_25_v54",
+      "greedy_walk"
+    ],
+    "initial": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  "specialist_plan": {
+    "modes": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7
+    ],
+    "first_seed": 134001000,
+    "until": 1795827600,
+    "acoustic_modes": [
+      8,
+      9,
+      11,
+      24,
+      25,
+      27
+    ],
+    "acoustic_first_seed": 135001000,
+    "acoustic_extension": {
+      "first_generation": 4,
+      "first_trial": 32,
+      "modes": [
+        32,
+        33,
+        35,
+        39
+      ]
+    },
+    "maps_per_generation": 64,
+    "finalist_slots_per_family": 1,
+    "admission": "same round robin against every other finalist and live"
+  },
+  "training": [
+    {
+      "generation": {
+        "generation": 1,
+        "parents": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "offspring": [
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            1
+          ]
+        ],
+        "winners": [
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "gains": [
+          31.25,
+          0,
+          -31.25
+        ],
+        "maps_per_island": 64
+      },
+      "specialists": {
+        "portal": {
+          "parent": 1,
+          "trial": 3,
+          "winner": 1,
+          "gain": 0
+        },
+        "acoustic": {
+          "parent": 8,
+          "trial": 9,
+          "winner": 8,
+          "gain": 0
+        }
+      },
+      "reports": [
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 31.25,
+          "by_matchup": {
+            "head_to_head": 62.5,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 1,
+          "pass_gate": false,
+          "study": "g001-0",
+          "candidate": "kuansong_2026_11_28_v96",
+          "incumbent": "kuansong_2026_11_28_v94"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g001-1",
+          "candidate": "kuansong_2026_11_28_v91",
+          "incumbent": "kuansong_2026_11_28_v88"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -31.25,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": -62.5
+          },
+          "lower_995": -93.75,
+          "changed_seeds": 2,
+          "pass_gate": false,
+          "study": "g001-2",
+          "candidate": "kuansong_2026_11_28_v92",
+          "incumbent": "kuansong_2026_11_28_v86"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g001-portal",
+          "candidate": "kuansong_2026_11_28_v114",
+          "incumbent": "kuansong_2026_11_28_v112"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g001-acoustic",
+          "candidate": "kuansong_2026_11_28_v120",
+          "incumbent": "kuansong_2026_11_28_v119"
+        }
+      ]
+    },
+    {
+      "generation": {
+        "generation": 2,
+        "parents": [
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "offspring": [
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "winners": [
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "gains": [
+          0,
+          -46.875,
+          -15.625
+        ],
+        "maps_per_island": 64
+      },
+      "specialists": {
+        "portal": {
+          "parent": 1,
+          "trial": 5,
+          "winner": 1,
+          "gain": 0
+        },
+        "acoustic": {
+          "parent": 8,
+          "trial": 24,
+          "winner": 24,
+          "gain": 31.25
+        }
+      },
+      "reports": [
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g002-0",
+          "candidate": "kuansong_2026_11_28_v99",
+          "incumbent": "kuansong_2026_11_28_v96"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -46.875,
+          "by_matchup": {
+            "head_to_head": -62.5,
+            "same_opponents": -31.25
+          },
+          "lower_995": -156.25,
+          "changed_seeds": 2,
+          "pass_gate": false,
+          "study": "g002-1",
+          "candidate": "kuansong_2026_11_28_v106",
+          "incumbent": "kuansong_2026_11_28_v88"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -15.625,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": -31.25
+          },
+          "lower_995": -62.5,
+          "changed_seeds": 1,
+          "pass_gate": false,
+          "study": "g002-2",
+          "candidate": "kuansong_2026_11_28_v95",
+          "incumbent": "kuansong_2026_11_28_v86"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g002-portal",
+          "candidate": "kuansong_2026_11_28_v116",
+          "incumbent": "kuansong_2026_11_28_v112"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 31.25,
+          "by_matchup": {
+            "head_to_head": 62.5,
+            "same_opponents": 0
+          },
+          "lower_995": -93.75,
+          "changed_seeds": 3,
+          "pass_gate": false,
+          "study": "g002-acoustic",
+          "candidate": "kuansong_2026_11_28_v135",
+          "incumbent": "kuansong_2026_11_28_v119"
+        }
+      ]
+    },
+    {
+      "generation": {
+        "generation": 3,
+        "parents": [
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "offspring": [
+          [
+            2,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "winners": [
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "gains": [
+          0,
+          0,
+          -109.375
+        ],
+        "maps_per_island": 64
+      },
+      "specialists": {
+        "portal": {
+          "parent": 1,
+          "trial": 2,
+          "winner": 1,
+          "gain": 0
+        },
+        "acoustic": {
+          "parent": 24,
+          "trial": 25,
+          "winner": 24,
+          "gain": 0
+        }
+      },
+      "reports": [
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g003-0",
+          "candidate": "kuansong_2026_11_28_v108",
+          "incumbent": "kuansong_2026_11_28_v96"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g003-1",
+          "candidate": "kuansong_2026_11_28_v89",
+          "incumbent": "kuansong_2026_11_28_v88"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -109.375,
+          "by_matchup": {
+            "head_to_head": -187.5,
+            "same_opponents": -31.25
+          },
+          "lower_995": -281.25,
+          "changed_seeds": 6,
+          "pass_gate": false,
+          "study": "g003-2",
+          "candidate": "kuansong_2026_11_28_v98",
+          "incumbent": "kuansong_2026_11_28_v86"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g003-portal",
+          "candidate": "kuansong_2026_11_28_v113",
+          "incumbent": "kuansong_2026_11_28_v112"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g003-acoustic",
+          "candidate": "kuansong_2026_11_28_v136",
+          "incumbent": "kuansong_2026_11_28_v135"
+        }
+      ]
+    },
+    {
+      "generation": {
+        "generation": 4,
+        "parents": [
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "offspring": [
+          [
+            2,
+            0,
+            2
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "winners": [
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "gains": [
+          -31.25,
+          -46.875,
+          0
+        ],
+        "maps_per_island": 64
+      },
+      "specialists": {
+        "portal": {
+          "parent": 1,
+          "trial": 7,
+          "winner": 1,
+          "gain": 0
+        },
+        "acoustic": {
+          "parent": 24,
+          "trial": 32,
+          "winner": 32,
+          "gain": 109.375
+        }
+      },
+      "reports": [
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -31.25,
+          "by_matchup": {
+            "head_to_head": -62.5,
+            "same_opponents": 0
+          },
+          "lower_995": -125.0,
+          "changed_seeds": 1,
+          "pass_gate": false,
+          "study": "g004-0",
+          "candidate": "kuansong_2026_11_28_v105",
+          "incumbent": "kuansong_2026_11_28_v96"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -46.875,
+          "by_matchup": {
+            "head_to_head": -62.5,
+            "same_opponents": -31.25
+          },
+          "lower_995": -156.25,
+          "changed_seeds": 2,
+          "pass_gate": false,
+          "study": "g004-1",
+          "candidate": "kuansong_2026_11_28_v97",
+          "incumbent": "kuansong_2026_11_28_v88"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g004-2",
+          "candidate": "kuansong_2026_11_28_v87",
+          "incumbent": "kuansong_2026_11_28_v86"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g004-portal",
+          "candidate": "kuansong_2026_11_28_v118",
+          "incumbent": "kuansong_2026_11_28_v112"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 109.375,
+          "by_matchup": {
+            "head_to_head": 187.5,
+            "same_opponents": 31.25
+          },
+          "lower_995": -15.625,
+          "changed_seeds": 6,
+          "pass_gate": false,
+          "study": "g004-acoustic",
+          "candidate": "kuansong_2026_11_28_v143",
+          "incumbent": "kuansong_2026_11_28_v135"
+        }
+      ]
+    },
+    {
+      "generation": {
+        "generation": 5,
+        "parents": [
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "offspring": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            2,
+            0,
+            1
+          ]
+        ],
+        "winners": [
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "gains": [
+          0,
+          -15.625,
+          -46.875
+        ],
+        "maps_per_island": 64
+      },
+      "specialists": {
+        "portal": {
+          "parent": 1,
+          "trial": 6,
+          "winner": 1,
+          "gain": 0
+        },
+        "acoustic": {
+          "parent": 32,
+          "trial": 33,
+          "winner": 32,
+          "gain": 0
+        }
+      },
+      "reports": [
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g005-0",
+          "candidate": "kuansong_2026_11_28_v95",
+          "incumbent": "kuansong_2026_11_28_v96"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -15.625,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": -31.25
+          },
+          "lower_995": -62.5,
+          "changed_seeds": 1,
+          "pass_gate": false,
+          "study": "g005-1",
+          "candidate": "kuansong_2026_11_28_v90",
+          "incumbent": "kuansong_2026_11_28_v88"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -46.875,
+          "by_matchup": {
+            "head_to_head": -62.5,
+            "same_opponents": -31.25
+          },
+          "lower_995": -218.75,
+          "changed_seeds": 6,
+          "pass_gate": false,
+          "study": "g005-2",
+          "candidate": "kuansong_2026_11_28_v104",
+          "incumbent": "kuansong_2026_11_28_v86"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g005-portal",
+          "candidate": "kuansong_2026_11_28_v117",
+          "incumbent": "kuansong_2026_11_28_v112"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g005-acoustic",
+          "candidate": "kuansong_2026_11_28_v144",
+          "incumbent": "kuansong_2026_11_28_v143"
+        }
+      ]
+    },
+    {
+      "generation": {
+        "generation": 6,
+        "parents": [
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "offspring": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            1
+          ]
+        ],
+        "winners": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "gains": [
+          31.25,
+          -93.75,
+          -31.25
+        ],
+        "maps_per_island": 64
+      },
+      "specialists": {
+        "portal": {
+          "parent": 1,
+          "trial": 3,
+          "winner": 1,
+          "gain": 0
+        },
+        "acoustic": {
+          "parent": 32,
+          "trial": 35,
+          "winner": 32,
+          "gain": 0
+        }
+      },
+      "reports": [
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 31.25,
+          "by_matchup": {
+            "head_to_head": 62.5,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 1,
+          "pass_gate": false,
+          "study": "g006-0",
+          "candidate": "kuansong_2026_11_28_v97",
+          "incumbent": "kuansong_2026_11_28_v96"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -93.75,
+          "by_matchup": {
+            "head_to_head": -187.5,
+            "same_opponents": 0
+          },
+          "lower_995": -265.625,
+          "changed_seeds": 5,
+          "pass_gate": false,
+          "study": "g006-1",
+          "candidate": "kuansong_2026_11_28_v107",
+          "incumbent": "kuansong_2026_11_28_v88"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -31.25,
+          "by_matchup": {
+            "head_to_head": -62.5,
+            "same_opponents": 0
+          },
+          "lower_995": -140.625,
+          "changed_seeds": 3,
+          "pass_gate": false,
+          "study": "g006-2",
+          "candidate": "kuansong_2026_11_28_v101",
+          "incumbent": "kuansong_2026_11_28_v86"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g006-portal",
+          "candidate": "kuansong_2026_11_28_v114",
+          "incumbent": "kuansong_2026_11_28_v112"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g006-acoustic",
+          "candidate": "kuansong_2026_11_28_v146",
+          "incumbent": "kuansong_2026_11_28_v143"
+        }
+      ]
+    },
+    {
+      "generation": {
+        "generation": 7,
+        "parents": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "offspring": [
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            2,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "winners": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "gains": [
+          0,
+          -62.5,
+          0
+        ],
+        "maps_per_island": 64
+      },
+      "specialists": {
+        "portal": {
+          "parent": 1,
+          "trial": 5,
+          "winner": 1,
+          "gain": 0
+        },
+        "acoustic": {
+          "parent": 32,
+          "trial": 39,
+          "winner": 32,
+          "gain": 0
+        }
+      },
+      "reports": [
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g007-0",
+          "candidate": "kuansong_2026_11_28_v100",
+          "incumbent": "kuansong_2026_11_28_v97"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -62.5,
+          "by_matchup": {
+            "head_to_head": -125,
+            "same_opponents": 0
+          },
+          "lower_995": -234.375,
+          "changed_seeds": 6,
+          "pass_gate": false,
+          "study": "g007-1",
+          "candidate": "kuansong_2026_11_28_v108",
+          "incumbent": "kuansong_2026_11_28_v88"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g007-2",
+          "candidate": "kuansong_2026_11_28_v89",
+          "incumbent": "kuansong_2026_11_28_v86"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g007-portal",
+          "candidate": "kuansong_2026_11_28_v116",
+          "incumbent": "kuansong_2026_11_28_v112"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": -125.0,
+          "changed_seeds": 2,
+          "pass_gate": false,
+          "study": "g007-acoustic",
+          "candidate": "kuansong_2026_11_28_v150",
+          "incumbent": "kuansong_2026_11_28_v143"
+        }
+      ]
+    },
+    {
+      "generation": {
+        "generation": 8,
+        "parents": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "offspring": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            0,
+            2
+          ]
+        ],
+        "winners": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "gains": [
+          0,
+          0,
+          -78.125
+        ],
+        "maps_per_island": 64
+      },
+      "specialists": {
+        "portal": {
+          "parent": 1,
+          "trial": 7,
+          "winner": 1,
+          "gain": 0
+        },
+        "acoustic": {
+          "parent": 32,
+          "trial": 11,
+          "winner": 32,
+          "gain": -31.25
+        }
+      },
+      "reports": [
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g008-0",
+          "candidate": "kuansong_2026_11_28_v98",
+          "incumbent": "kuansong_2026_11_28_v97"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g008-1",
+          "candidate": "kuansong_2026_11_28_v92",
+          "incumbent": "kuansong_2026_11_28_v88"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -78.125,
+          "by_matchup": {
+            "head_to_head": -125,
+            "same_opponents": -31.25
+          },
+          "lower_995": -218.75,
+          "changed_seeds": 3,
+          "pass_gate": false,
+          "study": "g008-2",
+          "candidate": "kuansong_2026_11_28_v96",
+          "incumbent": "kuansong_2026_11_28_v86"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g008-portal",
+          "candidate": "kuansong_2026_11_28_v118",
+          "incumbent": "kuansong_2026_11_28_v112"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -31.25,
+          "by_matchup": {
+            "head_to_head": -62.5,
+            "same_opponents": 0
+          },
+          "lower_995": -140.625,
+          "changed_seeds": 3,
+          "pass_gate": false,
+          "study": "g008-acoustic",
+          "candidate": "kuansong_2026_11_28_v122",
+          "incumbent": "kuansong_2026_11_28_v143"
+        }
+      ]
+    },
+    {
+      "generation": {
+        "generation": 9,
+        "parents": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "offspring": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            2
+          ]
+        ],
+        "winners": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "gains": [
+          0,
+          -195.3125,
+          -62.5
+        ],
+        "maps_per_island": 64
+      },
+      "specialists": {
+        "portal": {
+          "parent": 1,
+          "trial": 2,
+          "winner": 2,
+          "gain": 62.5
+        },
+        "acoustic": {
+          "parent": 32,
+          "trial": 27,
+          "winner": 32,
+          "gain": 0
+        }
+      },
+      "reports": [
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g009-0",
+          "candidate": "kuansong_2026_11_28_v106",
+          "incumbent": "kuansong_2026_11_28_v97"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -195.3125,
+          "by_matchup": {
+            "head_to_head": -312.5,
+            "same_opponents": -78.125
+          },
+          "lower_995": -398.4375,
+          "changed_seeds": 10,
+          "pass_gate": false,
+          "study": "g009-1",
+          "candidate": "kuansong_2026_11_28_v98",
+          "incumbent": "kuansong_2026_11_28_v88"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -62.5,
+          "by_matchup": {
+            "head_to_head": -125,
+            "same_opponents": 0
+          },
+          "lower_995": -218.75,
+          "changed_seeds": 4,
+          "pass_gate": false,
+          "study": "g009-2",
+          "candidate": "kuansong_2026_11_28_v102",
+          "incumbent": "kuansong_2026_11_28_v86"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 62.5,
+          "by_matchup": {
+            "head_to_head": 125,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 2,
+          "pass_gate": false,
+          "study": "g009-portal",
+          "candidate": "kuansong_2026_11_28_v113",
+          "incumbent": "kuansong_2026_11_28_v112"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": -187.5,
+          "changed_seeds": 8,
+          "pass_gate": false,
+          "study": "g009-acoustic",
+          "candidate": "kuansong_2026_11_28_v138",
+          "incumbent": "kuansong_2026_11_28_v143"
+        }
+      ]
+    },
+    {
+      "generation": {
+        "generation": 10,
+        "parents": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "offspring": [
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            2
+          ]
+        ],
+        "winners": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "gains": [
+          0,
+          -46.875,
+          0
+        ],
+        "maps_per_island": 64
+      },
+      "specialists": {
+        "portal": {
+          "parent": 2,
+          "trial": 6,
+          "winner": 2,
+          "gain": 0
+        },
+        "acoustic": {
+          "parent": 32,
+          "trial": 33,
+          "winner": 32,
+          "gain": 0
+        }
+      },
+      "reports": [
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": -125.0,
+          "changed_seeds": 2,
+          "pass_gate": false,
+          "study": "g010-0",
+          "candidate": "kuansong_2026_11_28_v101",
+          "incumbent": "kuansong_2026_11_28_v97"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -46.875,
+          "by_matchup": {
+            "head_to_head": -62.5,
+            "same_opponents": -31.25
+          },
+          "lower_995": -156.25,
+          "changed_seeds": 2,
+          "pass_gate": false,
+          "study": "g010-1",
+          "candidate": "kuansong_2026_11_28_v99",
+          "incumbent": "kuansong_2026_11_28_v88"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g010-2",
+          "candidate": "kuansong_2026_11_28_v93",
+          "incumbent": "kuansong_2026_11_28_v86"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g010-portal",
+          "candidate": "kuansong_2026_11_28_v117",
+          "incumbent": "kuansong_2026_11_28_v113"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g010-acoustic",
+          "candidate": "kuansong_2026_11_28_v144",
+          "incumbent": "kuansong_2026_11_28_v143"
+        }
+      ]
+    },
+    {
+      "generation": {
+        "generation": 11,
+        "parents": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "offspring": [
+          [
+            1,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            0
+          ],
+          [
+            2,
+            0,
+            2
+          ]
+        ],
+        "winners": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "gains": [
+          0,
+          -125,
+          -109.375
+        ],
+        "maps_per_island": 64
+      },
+      "specialists": {
+        "portal": {
+          "parent": 2,
+          "trial": 1,
+          "winner": 2,
+          "gain": 0
+        },
+        "acoustic": {
+          "parent": 32,
+          "trial": 8,
+          "winner": 32,
+          "gain": -109.375
+        }
+      },
+      "reports": [
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g011-0",
+          "candidate": "kuansong_2026_11_28_v102",
+          "incumbent": "kuansong_2026_11_28_v97"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -125,
+          "by_matchup": {
+            "head_to_head": -187.5,
+            "same_opponents": -62.5
+          },
+          "lower_995": -281.25,
+          "changed_seeds": 5,
+          "pass_gate": false,
+          "study": "g011-1",
+          "candidate": "kuansong_2026_11_28_v109",
+          "incumbent": "kuansong_2026_11_28_v88"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -109.375,
+          "by_matchup": {
+            "head_to_head": -125,
+            "same_opponents": -93.75
+          },
+          "lower_995": -250.0,
+          "changed_seeds": 5,
+          "pass_gate": false,
+          "study": "g011-2",
+          "candidate": "kuansong_2026_11_28_v105",
+          "incumbent": "kuansong_2026_11_28_v86"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g011-portal",
+          "candidate": "kuansong_2026_11_28_v112",
+          "incumbent": "kuansong_2026_11_28_v113"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -109.375,
+          "by_matchup": {
+            "head_to_head": -125,
+            "same_opponents": -93.75
+          },
+          "lower_995": -296.875,
+          "changed_seeds": 6,
+          "pass_gate": false,
+          "study": "g011-acoustic",
+          "candidate": "kuansong_2026_11_28_v119",
+          "incumbent": "kuansong_2026_11_28_v143"
+        }
+      ]
+    },
+    {
+      "generation": {
+        "generation": 12,
+        "parents": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "offspring": [
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            2,
+            1
+          ],
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        "winners": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "gains": [
+          -31.25,
+          -62.5,
+          -78.125
+        ],
+        "maps_per_island": 64
+      },
+      "specialists": {
+        "portal": {
+          "parent": 2,
+          "trial": 6,
+          "winner": 2,
+          "gain": 0
+        },
+        "acoustic": {
+          "parent": 32,
+          "trial": 35,
+          "winner": 35,
+          "gain": 31.25
+        }
+      },
+      "reports": [
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -31.25,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": -62.5
+          },
+          "lower_995": -93.75,
+          "changed_seeds": 2,
+          "pass_gate": false,
+          "study": "g012-0",
+          "candidate": "kuansong_2026_11_28_v107",
+          "incumbent": "kuansong_2026_11_28_v97"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -62.5,
+          "by_matchup": {
+            "head_to_head": -62.5,
+            "same_opponents": -62.5
+          },
+          "lower_995": -187.5,
+          "changed_seeds": 3,
+          "pass_gate": false,
+          "study": "g012-1",
+          "candidate": "kuansong_2026_11_28_v110",
+          "incumbent": "kuansong_2026_11_28_v88"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -78.125,
+          "by_matchup": {
+            "head_to_head": -125,
+            "same_opponents": -31.25
+          },
+          "lower_995": -203.125,
+          "changed_seeds": 3,
+          "pass_gate": false,
+          "study": "g012-2",
+          "candidate": "kuansong_2026_11_28_v99",
+          "incumbent": "kuansong_2026_11_28_v86"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g012-portal",
+          "candidate": "kuansong_2026_11_28_v117",
+          "incumbent": "kuansong_2026_11_28_v113"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 31.25,
+          "by_matchup": {
+            "head_to_head": 62.5,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 1,
+          "pass_gate": false,
+          "study": "g012-acoustic",
+          "candidate": "kuansong_2026_11_28_v146",
+          "incumbent": "kuansong_2026_11_28_v143"
+        }
+      ]
+    },
+    {
+      "generation": {
+        "generation": 13,
+        "parents": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "offspring": [
+          [
+            2,
+            2,
+            0
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            2,
+            2,
+            1
+          ]
+        ],
+        "winners": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "gains": [
+          -31.25,
+          -46.875,
+          -156.25
+        ],
+        "maps_per_island": 64
+      },
+      "specialists": {
+        "portal": {
+          "parent": 2,
+          "trial": 3,
+          "winner": 2,
+          "gain": 0
+        },
+        "acoustic": {
+          "parent": 35,
+          "trial": 39,
+          "winner": 39,
+          "gain": 15.625
+        }
+      },
+      "reports": [
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -31.25,
+          "by_matchup": {
+            "head_to_head": -62.5,
+            "same_opponents": 0
+          },
+          "lower_995": -125.0,
+          "changed_seeds": 1,
+          "pass_gate": false,
+          "study": "g013-0",
+          "candidate": "kuansong_2026_11_28_v109",
+          "incumbent": "kuansong_2026_11_28_v97"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -46.875,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": -93.75
+          },
+          "lower_995": -125.0,
+          "changed_seeds": 3,
+          "pass_gate": false,
+          "study": "g013-1",
+          "candidate": "kuansong_2026_11_28_v100",
+          "incumbent": "kuansong_2026_11_28_v88"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -156.25,
+          "by_matchup": {
+            "head_to_head": -250,
+            "same_opponents": -62.5
+          },
+          "lower_995": -328.125,
+          "changed_seeds": 6,
+          "pass_gate": false,
+          "study": "g013-2",
+          "candidate": "kuansong_2026_11_28_v110",
+          "incumbent": "kuansong_2026_11_28_v86"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g013-portal",
+          "candidate": "kuansong_2026_11_28_v114",
+          "incumbent": "kuansong_2026_11_28_v113"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 15.625,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 31.25
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 1,
+          "pass_gate": false,
+          "study": "g013-acoustic",
+          "candidate": "kuansong_2026_11_28_v150",
+          "incumbent": "kuansong_2026_11_28_v146"
+        }
+      ]
+    },
+    {
+      "generation": {
+        "generation": 14,
+        "parents": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "offspring": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "winners": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "gains": [
+          -78.125,
+          15.625,
+          -31.25
+        ],
+        "maps_per_island": 64
+      },
+      "specialists": {
+        "portal": {
+          "parent": 2,
+          "trial": 7,
+          "winner": 2,
+          "gain": 0
+        },
+        "acoustic": {
+          "parent": 39,
+          "trial": 32,
+          "winner": 39,
+          "gain": 0
+        }
+      },
+      "reports": [
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -78.125,
+          "by_matchup": {
+            "head_to_head": -125,
+            "same_opponents": -31.25
+          },
+          "lower_995": -218.75,
+          "changed_seeds": 3,
+          "pass_gate": false,
+          "study": "g014-0",
+          "candidate": "kuansong_2026_11_28_v103",
+          "incumbent": "kuansong_2026_11_28_v97"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 15.625,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 31.25
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 1,
+          "pass_gate": false,
+          "study": "g014-1",
+          "candidate": "kuansong_2026_11_28_v93",
+          "incumbent": "kuansong_2026_11_28_v88"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -31.25,
+          "by_matchup": {
+            "head_to_head": -62.5,
+            "same_opponents": 0
+          },
+          "lower_995": -125.0,
+          "changed_seeds": 1,
+          "pass_gate": false,
+          "study": "g014-2",
+          "candidate": "kuansong_2026_11_28_v90",
+          "incumbent": "kuansong_2026_11_28_v86"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g014-portal",
+          "candidate": "kuansong_2026_11_28_v118",
+          "incumbent": "kuansong_2026_11_28_v113"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g014-acoustic",
+          "candidate": "kuansong_2026_11_28_v143",
+          "incumbent": "kuansong_2026_11_28_v150"
+        }
+      ]
+    },
+    {
+      "generation": {
+        "generation": 15,
+        "parents": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "offspring": [
+          [
+            2,
+            2,
+            1
+          ],
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ]
+        ],
+        "winners": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "gains": [
+          0,
+          -15.625,
+          -62.5
+        ],
+        "maps_per_island": 64
+      },
+      "specialists": {
+        "portal": {
+          "parent": 2,
+          "trial": 1,
+          "winner": 2,
+          "gain": 0
+        },
+        "acoustic": {
+          "parent": 39,
+          "trial": 11,
+          "winner": 39,
+          "gain": -125
+        }
+      },
+      "reports": [
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g015-0",
+          "candidate": "kuansong_2026_11_28_v110",
+          "incumbent": "kuansong_2026_11_28_v97"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -15.625,
+          "by_matchup": {
+            "head_to_head": -62.5,
+            "same_opponents": 31.25
+          },
+          "lower_995": -125.0,
+          "changed_seeds": 2,
+          "pass_gate": false,
+          "study": "g015-1",
+          "candidate": "kuansong_2026_11_28_v101",
+          "incumbent": "kuansong_2026_11_28_v93"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -62.5,
+          "by_matchup": {
+            "head_to_head": -62.5,
+            "same_opponents": -62.5
+          },
+          "lower_995": -187.5,
+          "changed_seeds": 3,
+          "pass_gate": false,
+          "study": "g015-2",
+          "candidate": "kuansong_2026_11_28_v107",
+          "incumbent": "kuansong_2026_11_28_v86"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g015-portal",
+          "candidate": "kuansong_2026_11_28_v112",
+          "incumbent": "kuansong_2026_11_28_v113"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -125,
+          "by_matchup": {
+            "head_to_head": -250,
+            "same_opponents": 0
+          },
+          "lower_995": -312.5,
+          "changed_seeds": 6,
+          "pass_gate": false,
+          "study": "g015-acoustic",
+          "candidate": "kuansong_2026_11_28_v122",
+          "incumbent": "kuansong_2026_11_28_v150"
+        }
+      ]
+    },
+    {
+      "generation": {
+        "generation": 16,
+        "parents": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "offspring": [
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            1,
+            2,
+            2
+          ],
+          [
+            2,
+            1,
+            2
+          ]
+        ],
+        "winners": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "gains": [
+          -15.625,
+          -78.125,
+          -31.25
+        ],
+        "maps_per_island": 64
+      },
+      "specialists": {
+        "portal": {
+          "parent": 2,
+          "trial": 5,
+          "winner": 2,
+          "gain": 0
+        },
+        "acoustic": {
+          "parent": 39,
+          "trial": 9,
+          "winner": 39,
+          "gain": -31.25
+        }
+      },
+      "reports": [
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -15.625,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": -31.25
+          },
+          "lower_995": -140.625,
+          "changed_seeds": 3,
+          "pass_gate": false,
+          "study": "g016-0",
+          "candidate": "kuansong_2026_11_28_v111",
+          "incumbent": "kuansong_2026_11_28_v97"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -78.125,
+          "by_matchup": {
+            "head_to_head": -62.5,
+            "same_opponents": -93.75
+          },
+          "lower_995": -203.125,
+          "changed_seeds": 4,
+          "pass_gate": false,
+          "study": "g016-1",
+          "candidate": "kuansong_2026_11_28_v102",
+          "incumbent": "kuansong_2026_11_28_v93"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -31.25,
+          "by_matchup": {
+            "head_to_head": -62.5,
+            "same_opponents": 0
+          },
+          "lower_995": -125.0,
+          "changed_seeds": 1,
+          "pass_gate": false,
+          "study": "g016-2",
+          "candidate": "kuansong_2026_11_28_v108",
+          "incumbent": "kuansong_2026_11_28_v86"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g016-portal",
+          "candidate": "kuansong_2026_11_28_v116",
+          "incumbent": "kuansong_2026_11_28_v113"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -31.25,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": -62.5
+          },
+          "lower_995": -93.75,
+          "changed_seeds": 2,
+          "pass_gate": false,
+          "study": "g016-acoustic",
+          "candidate": "kuansong_2026_11_28_v120",
+          "incumbent": "kuansong_2026_11_28_v150"
+        }
+      ]
+    },
+    {
+      "generation": {
+        "generation": 17,
+        "parents": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "offspring": [
+          [
+            2,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "winners": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "gains": [
+          -46.875,
+          -93.75,
+          0
+        ],
+        "maps_per_island": 64
+      },
+      "specialists": {
+        "portal": {
+          "parent": 2,
+          "trial": 6,
+          "winner": 2,
+          "gain": 0
+        },
+        "acoustic": {
+          "parent": 39,
+          "trial": 27,
+          "winner": 39,
+          "gain": -46.875
+        }
+      },
+      "reports": [
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -46.875,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": -93.75
+          },
+          "lower_995": -125.0,
+          "changed_seeds": 3,
+          "pass_gate": false,
+          "study": "g017-0",
+          "candidate": "kuansong_2026_11_28_v104",
+          "incumbent": "kuansong_2026_11_28_v97"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -93.75,
+          "by_matchup": {
+            "head_to_head": -187.5,
+            "same_opponents": 0
+          },
+          "lower_995": -250.0,
+          "changed_seeds": 3,
+          "pass_gate": false,
+          "study": "g017-1",
+          "candidate": "kuansong_2026_11_28_v111",
+          "incumbent": "kuansong_2026_11_28_v93"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g017-2",
+          "candidate": "kuansong_2026_11_28_v89",
+          "incumbent": "kuansong_2026_11_28_v86"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g017-portal",
+          "candidate": "kuansong_2026_11_28_v117",
+          "incumbent": "kuansong_2026_11_28_v113"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -46.875,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": -93.75
+          },
+          "lower_995": -187.5,
+          "changed_seeds": 5,
+          "pass_gate": false,
+          "study": "g017-acoustic",
+          "candidate": "kuansong_2026_11_28_v138",
+          "incumbent": "kuansong_2026_11_28_v150"
+        }
+      ]
+    },
+    {
+      "generation": {
+        "generation": 18,
+        "parents": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "offspring": [
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "winners": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "gains": [
+          0,
+          0,
+          -78.125
+        ],
+        "maps_per_island": 64
+      },
+      "specialists": {
+        "portal": {
+          "parent": 2,
+          "trial": 3,
+          "winner": 2,
+          "gain": 0
+        },
+        "acoustic": {
+          "parent": 39,
+          "trial": 25,
+          "winner": 39,
+          "gain": -109.375
+        }
+      },
+      "reports": [
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g018-0",
+          "candidate": "kuansong_2026_11_28_v100",
+          "incumbent": "kuansong_2026_11_28_v97"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g018-1",
+          "candidate": "kuansong_2026_11_28_v92",
+          "incumbent": "kuansong_2026_11_28_v93"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -78.125,
+          "by_matchup": {
+            "head_to_head": -125,
+            "same_opponents": -31.25
+          },
+          "lower_995": -218.75,
+          "changed_seeds": 3,
+          "pass_gate": false,
+          "study": "g018-2",
+          "candidate": "kuansong_2026_11_28_v111",
+          "incumbent": "kuansong_2026_11_28_v86"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g018-portal",
+          "candidate": "kuansong_2026_11_28_v114",
+          "incumbent": "kuansong_2026_11_28_v113"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -109.375,
+          "by_matchup": {
+            "head_to_head": -187.5,
+            "same_opponents": -31.25
+          },
+          "lower_995": -312.5,
+          "changed_seeds": 7,
+          "pass_gate": false,
+          "study": "g018-acoustic",
+          "candidate": "kuansong_2026_11_28_v136",
+          "incumbent": "kuansong_2026_11_28_v150"
+        }
+      ]
+    },
+    {
+      "generation": {
+        "generation": 19,
+        "parents": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "offspring": [
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            1,
+            2,
+            2
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "winners": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "gains": [
+          -15.625,
+          0,
+          -15.625
+        ],
+        "maps_per_island": 64
+      },
+      "specialists": {
+        "portal": {
+          "parent": 2,
+          "trial": 1,
+          "winner": 1,
+          "gain": 31.25
+        },
+        "acoustic": {
+          "parent": 39,
+          "trial": 24,
+          "winner": 39,
+          "gain": -62.5
+        }
+      },
+      "reports": [
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -15.625,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": -31.25
+          },
+          "lower_995": -62.5,
+          "changed_seeds": 1,
+          "pass_gate": false,
+          "study": "g019-0",
+          "candidate": "kuansong_2026_11_28_v100",
+          "incumbent": "kuansong_2026_11_28_v97"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": -62.5,
+          "changed_seeds": 2,
+          "pass_gate": false,
+          "study": "g019-1",
+          "candidate": "kuansong_2026_11_28_v102",
+          "incumbent": "kuansong_2026_11_28_v93"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -15.625,
+          "by_matchup": {
+            "head_to_head": 62.5,
+            "same_opponents": -93.75
+          },
+          "lower_995": -109.375,
+          "changed_seeds": 4,
+          "pass_gate": false,
+          "study": "g019-2",
+          "candidate": "kuansong_2026_11_28_v95",
+          "incumbent": "kuansong_2026_11_28_v86"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 31.25,
+          "by_matchup": {
+            "head_to_head": 62.5,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 1,
+          "pass_gate": false,
+          "study": "g019-portal",
+          "candidate": "kuansong_2026_11_28_v112",
+          "incumbent": "kuansong_2026_11_28_v113"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -62.5,
+          "by_matchup": {
+            "head_to_head": -62.5,
+            "same_opponents": -62.5
+          },
+          "lower_995": -187.5,
+          "changed_seeds": 3,
+          "pass_gate": false,
+          "study": "g019-acoustic",
+          "candidate": "kuansong_2026_11_28_v135",
+          "incumbent": "kuansong_2026_11_28_v150"
+        }
+      ]
+    },
+    {
+      "generation": {
+        "generation": 20,
+        "parents": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "offspring": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            2,
+            0,
+            1
+          ]
+        ],
+        "winners": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "gains": [
+          0,
+          0,
+          -93.75
+        ],
+        "maps_per_island": 64
+      },
+      "specialists": {
+        "portal": {
+          "parent": 1,
+          "trial": 2,
+          "winner": 1,
+          "gain": 0
+        },
+        "acoustic": {
+          "parent": 39,
+          "trial": 35,
+          "winner": 39,
+          "gain": 0
+        }
+      },
+      "reports": [
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g020-0",
+          "candidate": "kuansong_2026_11_28_v94",
+          "incumbent": "kuansong_2026_11_28_v97"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g020-1",
+          "candidate": "kuansong_2026_11_28_v91",
+          "incumbent": "kuansong_2026_11_28_v93"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -93.75,
+          "by_matchup": {
+            "head_to_head": -125,
+            "same_opponents": -62.5
+          },
+          "lower_995": -250.0,
+          "changed_seeds": 6,
+          "pass_gate": false,
+          "study": "g020-2",
+          "candidate": "kuansong_2026_11_28_v104",
+          "incumbent": "kuansong_2026_11_28_v86"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g020-portal",
+          "candidate": "kuansong_2026_11_28_v113",
+          "incumbent": "kuansong_2026_11_28_v112"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g020-acoustic",
+          "candidate": "kuansong_2026_11_28_v146",
+          "incumbent": "kuansong_2026_11_28_v150"
+        }
+      ]
+    },
+    {
+      "generation": {
+        "generation": 21,
+        "parents": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "offspring": [
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "winners": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "gains": [
+          -15.625,
+          0,
+          -140.625
+        ],
+        "maps_per_island": 64
+      },
+      "specialists": {
+        "portal": {
+          "parent": 1,
+          "trial": 5,
+          "winner": 1,
+          "gain": 0
+        },
+        "acoustic": {
+          "parent": 39,
+          "trial": 33,
+          "winner": 39,
+          "gain": 0
+        }
+      },
+      "reports": [
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -15.625,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": -31.25
+          },
+          "lower_995": -62.5,
+          "changed_seeds": 1,
+          "pass_gate": false,
+          "study": "g021-0",
+          "candidate": "kuansong_2026_11_28_v100",
+          "incumbent": "kuansong_2026_11_28_v97"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g021-1",
+          "candidate": "kuansong_2026_11_28_v92",
+          "incumbent": "kuansong_2026_11_28_v93"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -140.625,
+          "by_matchup": {
+            "head_to_head": -187.5,
+            "same_opponents": -93.75
+          },
+          "lower_995": -312.5,
+          "changed_seeds": 6,
+          "pass_gate": false,
+          "study": "g021-2",
+          "candidate": "kuansong_2026_11_28_v95",
+          "incumbent": "kuansong_2026_11_28_v86"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g021-portal",
+          "candidate": "kuansong_2026_11_28_v116",
+          "incumbent": "kuansong_2026_11_28_v112"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g021-acoustic",
+          "candidate": "kuansong_2026_11_28_v144",
+          "incumbent": "kuansong_2026_11_28_v150"
+        }
+      ]
+    },
+    {
+      "generation": {
+        "generation": 22,
+        "parents": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "offspring": [
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            2
+          ],
+          [
+            0,
+            2,
+            1
+          ]
+        ],
+        "winners": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "gains": [
+          0,
+          -15.625,
+          0
+        ],
+        "maps_per_island": 64
+      },
+      "specialists": {
+        "portal": {
+          "parent": 1,
+          "trial": 2,
+          "winner": 1,
+          "gain": 0
+        },
+        "acoustic": {
+          "parent": 39,
+          "trial": 11,
+          "winner": 39,
+          "gain": -15.625
+        }
+      },
+      "reports": [
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g022-0",
+          "candidate": "kuansong_2026_11_28_v99",
+          "incumbent": "kuansong_2026_11_28_v97"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -15.625,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": -31.25
+          },
+          "lower_995": -62.5,
+          "changed_seeds": 1,
+          "pass_gate": false,
+          "study": "g022-1",
+          "candidate": "kuansong_2026_11_28_v102",
+          "incumbent": "kuansong_2026_11_28_v93"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g022-2",
+          "candidate": "kuansong_2026_11_28_v92",
+          "incumbent": "kuansong_2026_11_28_v86"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g022-portal",
+          "candidate": "kuansong_2026_11_28_v113",
+          "incumbent": "kuansong_2026_11_28_v112"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -15.625,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": -31.25
+          },
+          "lower_995": -140.625,
+          "changed_seeds": 3,
+          "pass_gate": false,
+          "study": "g022-acoustic",
+          "candidate": "kuansong_2026_11_28_v122",
+          "incumbent": "kuansong_2026_11_28_v150"
+        }
+      ]
+    },
+    {
+      "generation": {
+        "generation": 23,
+        "parents": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "offspring": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "winners": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "gains": [
+          -15.625,
+          0,
+          -46.875
+        ],
+        "maps_per_island": 64
+      },
+      "specialists": {
+        "portal": {
+          "parent": 1,
+          "trial": 7,
+          "winner": 1,
+          "gain": 0
+        },
+        "acoustic": {
+          "parent": 39,
+          "trial": 32,
+          "winner": 39,
+          "gain": 0
+        }
+      },
+      "reports": [
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -15.625,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": -31.25
+          },
+          "lower_995": -62.5,
+          "changed_seeds": 1,
+          "pass_gate": false,
+          "study": "g023-0",
+          "candidate": "kuansong_2026_11_28_v106",
+          "incumbent": "kuansong_2026_11_28_v97"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g023-1",
+          "candidate": "kuansong_2026_11_28_v92",
+          "incumbent": "kuansong_2026_11_28_v93"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -46.875,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": -93.75
+          },
+          "lower_995": -125.0,
+          "changed_seeds": 3,
+          "pass_gate": false,
+          "study": "g023-2",
+          "candidate": "kuansong_2026_11_28_v95",
+          "incumbent": "kuansong_2026_11_28_v86"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g023-portal",
+          "candidate": "kuansong_2026_11_28_v118",
+          "incumbent": "kuansong_2026_11_28_v112"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g023-acoustic",
+          "candidate": "kuansong_2026_11_28_v143",
+          "incumbent": "kuansong_2026_11_28_v150"
+        }
+      ]
+    },
+    {
+      "generation": {
+        "generation": 24,
+        "parents": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "offspring": [
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "winners": [
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "gains": [
+          15.625,
+          0,
+          -93.75
+        ],
+        "maps_per_island": 64
+      },
+      "specialists": {
+        "portal": {
+          "parent": 1,
+          "trial": 5,
+          "winner": 1,
+          "gain": 0
+        },
+        "acoustic": {
+          "parent": 39,
+          "trial": 9,
+          "winner": 9,
+          "gain": 31.25
+        }
+      },
+      "reports": [
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 15.625,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 31.25
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 1,
+          "pass_gate": false,
+          "study": "g024-0",
+          "candidate": "kuansong_2026_11_28_v100",
+          "incumbent": "kuansong_2026_11_28_v97"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g024-1",
+          "candidate": "kuansong_2026_11_28_v92",
+          "incumbent": "kuansong_2026_11_28_v93"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": -93.75,
+          "by_matchup": {
+            "head_to_head": -187.5,
+            "same_opponents": 0
+          },
+          "lower_995": -250.0,
+          "changed_seeds": 5,
+          "pass_gate": false,
+          "study": "g024-2",
+          "candidate": "kuansong_2026_11_28_v95",
+          "incumbent": "kuansong_2026_11_28_v86"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 0,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 0
+          },
+          "lower_995": 0.0,
+          "changed_seeds": 0,
+          "pass_gate": false,
+          "study": "g024-portal",
+          "candidate": "kuansong_2026_11_28_v116",
+          "incumbent": "kuansong_2026_11_28_v112"
+        },
+        {
+          "seeds": 64,
+          "games": 192,
+          "mean_gain": 31.25,
+          "by_matchup": {
+            "head_to_head": 0,
+            "same_opponents": 62.5
+          },
+          "lower_995": -125.0,
+          "changed_seeds": 6,
+          "pass_gate": false,
+          "study": "g024-acoustic",
+          "candidate": "kuansong_2026_11_28_v120",
+          "incumbent": "kuansong_2026_11_28_v150"
+        }
+      ]
+    }
+  ],
+  "holdouts": {
+    "official": {
+      "seeds": 384,
+      "games": 1152,
+      "mean_gain": -15.625,
+      "by_matchup": {
+        "head_to_head": -26.041666666666668,
+        "same_opponents": -5.208333333333333
+      },
+      "lower_995": -70.3125,
+      "changed_seeds": 19,
+      "pass_gate": false,
+      "study": "official",
+      "candidate": "kuansong_2026_11_28_v120",
+      "incumbent": "kuansong_2026_11_27_v72"
+    },
+    "field": {
+      "seeds": 480,
+      "games": 1440,
+      "mean_gain": -46.875,
+      "by_matchup": {
+        "head_to_head": -62.5,
+        "same_opponents": -31.25
+      },
+      "lower_995": -91.66666666666667,
+      "changed_seeds": 30,
+      "pass_gate": false,
+      "study": "field",
+      "candidate": "kuansong_2026_11_28_v120",
+      "incumbent": "kuansong_2026_11_27_v72"
+    }
+  },
+  "decision": {
+    "generations": 24,
+    "candidate": "kuansong_2026_11_28_v120",
+    "confirmed": false
+  },
+  "finalists": {
+    "totals": {
+      "kuansong_2026_11_27_v72": 6000,
+      "kuansong_2026_11_28_v100": -18000,
+      "kuansong_2026_11_28_v93": -6000,
+      "kuansong_2026_11_28_v86": -6000,
+      "kuansong_2026_11_28_v112": 6000,
+      "kuansong_2026_11_28_v120": 18000
+    },
+    "games": 2880,
+    "ranking": [
+      "kuansong_2026_11_28_v120",
+      "kuansong_2026_11_27_v72",
+      "kuansong_2026_11_28_v112",
+      "kuansong_2026_11_28_v86",
+      "kuansong_2026_11_28_v93",
+      "kuansong_2026_11_28_v100"
+    ]
+  },
+  "training_games": 23040,
+  "finalist_games": 2880,
+  "holdout_games": 2592,
+  "journal": "raw-games.jsonl.gz",
+  "journal_sha256": "3772ec71f767e64c74e02f1ac200bb0d253be34ed4243514b00713797fa0a096"
+}
