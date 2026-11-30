@@ -93,6 +93,8 @@ def run(binary, strategies, seed, folder, timeout, renderer=None, *, record_trac
                 if view is None or view["seat"] in result["faults"]:
                     continue
                 seat = view["seat"]
+                if "opening_pool_size" not in result:
+                    result["opening_pool_size"] = len(view["block_pool"])
                 if record_trace:
                     append(logs[seat], {"phase":"start","view":view})
                 t = time.monotonic()

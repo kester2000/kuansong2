@@ -68,7 +68,16 @@ struct Scout {
         auto& base=policy.duel.base;
         if(r.round!=1||r.requests>=11||base.belief.boards.empty())return res;
         if(base.attack>.34)return res;
-        if(r.pid==1 && otherMoves>=4 && base.attack<.24){
+        bool bankTrail=r.pid==1 && otherMoves>=4 && base.attack<.24;
+#ifdef KUANSONG_ARCHIPELAGO
+        // A long but unlocalized public trail need not justify passing an entire turn.
+        bool localized=any_of(r.events.begin(),r.events.end(),[](const Event& e){
+            return e.kind==MOVE && e.actor && e.bearing>=0;
+        });
+        if(archipelago::initiative && !localized && r.requests<archipelago::initiative)
+            bankTrail=false;
+#endif
+        if(bankTrail){
             res.action=4;res.reason="先手已公开较长轨迹，后手首轮收步，把线索留到解除捕捉保护后使用。";return res;
         }
         vector<ScoutNode> row;

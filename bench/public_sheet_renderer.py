@@ -20,7 +20,9 @@ def main():
     args = sys.argv[1:]
     output = Path(args[args.index("--output") + 1])
     markup = sys.stdin.buffer.read()
-    labels = ["E" * bool(exit_label) + number.decode("ascii") for exit_label, number in LABEL.findall(markup)]
+    # v2.0.7 repeats some block titles below the pool to illustrate open doors.
+    pool_markup = markup.partition("区块变化图例".encode())[0]
+    labels = ["E" * bool(exit_label) + number.decode("ascii") for exit_label, number in LABEL.findall(pool_markup)]
     if len(labels) == 16 and len(set(labels)) == 16 and sum(x.startswith("E") for x in labels) == 4:
         output.with_suffix(".labels.json").write_text(json.dumps(labels),encoding="utf-8")
         return subprocess.run([os.environ["KUANSONG_ORIGINAL_RENDERER"], *args],input=markup).returncode

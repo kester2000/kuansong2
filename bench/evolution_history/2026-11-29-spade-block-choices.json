@@ -1,0 +1,956 @@
+{
+  "summary": {
+    "宽松": {
+      "opportunities": 33,
+      "same_block": 22,
+      "expected_for_uniform_open": 20.0
+    },
+    "黑桃三": {
+      "opportunities": 53,
+      "same_block": 29,
+      "expected_for_uniform_open": 31.75
+    }
+  },
+  "games": {
+    "5986": {
+      "宽松": {
+        "choices": [
+          {
+            "at": "2.0",
+            "position": [
+              4,
+              5
+            ],
+            "same_block": false,
+            "available_same": 1,
+            "available_total": 2
+          },
+          {
+            "at": "2.1",
+            "position": [
+              3,
+              5
+            ],
+            "same_block": false,
+            "available_same": 1,
+            "available_total": 2
+          },
+          {
+            "at": "3.0",
+            "position": [
+              4,
+              5
+            ],
+            "same_block": true,
+            "available_same": 1,
+            "available_total": 2
+          },
+          {
+            "at": "4.1",
+            "position": [
+              6,
+              4
+            ],
+            "same_block": false,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "4.4",
+            "position": [
+              9,
+              6
+            ],
+            "same_block": true,
+            "available_same": 2,
+            "available_total": 4
+          },
+          {
+            "at": "4.6",
+            "position": [
+              8,
+              7
+            ],
+            "same_block": true,
+            "available_same": 3,
+            "available_total": 4
+          },
+          {
+            "at": "4.7",
+            "position": [
+              7,
+              7
+            ],
+            "same_block": false,
+            "available_same": 1,
+            "available_total": 3
+          },
+          {
+            "at": "4.8",
+            "position": [
+              6,
+              7
+            ],
+            "same_block": true,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "4.9",
+            "position": [
+              5,
+              7
+            ],
+            "same_block": false,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "4.10",
+            "position": [
+              5,
+              6
+            ],
+            "same_block": true,
+            "available_same": 3,
+            "available_total": 4
+          }
+        ],
+        "excluded": {
+          "unknown_edges": 1
+        }
+      },
+      "黑桃三": {
+        "choices": [
+          {
+            "at": "4.3",
+            "position": [
+              6,
+              7
+            ],
+            "same_block": true,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "4.4",
+            "position": [
+              5,
+              7
+            ],
+            "same_block": false,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "4.5",
+            "position": [
+              5,
+              6
+            ],
+            "same_block": true,
+            "available_same": 3,
+            "available_total": 4
+          }
+        ],
+        "excluded": {}
+      }
+    },
+    "6060": {
+      "宽松": {
+        "choices": [
+          {
+            "at": "1.0",
+            "position": [
+              6,
+              6
+            ],
+            "same_block": true,
+            "available_same": 1,
+            "available_total": 3
+          },
+          {
+            "at": "1.1",
+            "position": [
+              5,
+              6
+            ],
+            "same_block": true,
+            "available_same": 3,
+            "available_total": 4
+          }
+        ],
+        "excluded": {}
+      },
+      "黑桃三": {
+        "choices": [
+          {
+            "at": "1.0",
+            "position": [
+              4,
+              3
+            ],
+            "same_block": false,
+            "available_same": 2,
+            "available_total": 4
+          },
+          {
+            "at": "1.1",
+            "position": [
+              4,
+              4
+            ],
+            "same_block": true,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "1.2",
+            "position": [
+              5,
+              4
+            ],
+            "same_block": true,
+            "available_same": 3,
+            "available_total": 4
+          },
+          {
+            "at": "2.0",
+            "position": [
+              6,
+              4
+            ],
+            "same_block": true,
+            "available_same": 1,
+            "available_total": 2
+          },
+          {
+            "at": "2.1",
+            "position": [
+              5,
+              4
+            ],
+            "same_block": true,
+            "available_same": 3,
+            "available_total": 4
+          },
+          {
+            "at": "2.2",
+            "position": [
+              4,
+              4
+            ],
+            "same_block": false,
+            "available_same": 1,
+            "available_total": 2
+          },
+          {
+            "at": "2.3",
+            "position": [
+              4,
+              3
+            ],
+            "same_block": false,
+            "available_same": 2,
+            "available_total": 4
+          },
+          {
+            "at": "2.4",
+            "position": [
+              4,
+              4
+            ],
+            "same_block": true,
+            "available_same": 2,
+            "available_total": 3
+          }
+        ],
+        "excluded": {}
+      }
+    },
+    "6100": {
+      "宽松": {
+        "choices": [
+          {
+            "at": "2.0",
+            "position": [
+              7,
+              5
+            ],
+            "same_block": true,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "3.2",
+            "position": [
+              9,
+              4
+            ],
+            "same_block": true,
+            "available_same": 2,
+            "available_total": 4
+          },
+          {
+            "at": "4.0",
+            "position": [
+              8,
+              4
+            ],
+            "same_block": false,
+            "available_same": 2,
+            "available_total": 3
+          }
+        ],
+        "excluded": {}
+      },
+      "黑桃三": {
+        "choices": [
+          {
+            "at": "1.0",
+            "position": [
+              2,
+              6
+            ],
+            "same_block": true,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "2.0",
+            "position": [
+              3,
+              6
+            ],
+            "same_block": false,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "3.0",
+            "position": [
+              4,
+              6
+            ],
+            "same_block": true,
+            "available_same": 1,
+            "available_total": 2
+          },
+          {
+            "at": "3.1",
+            "position": [
+              5,
+              6
+            ],
+            "same_block": false,
+            "available_same": 3,
+            "available_total": 4
+          },
+          {
+            "at": "5.0",
+            "position": [
+              5,
+              9
+            ],
+            "same_block": false,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "5.1",
+            "position": [
+              5,
+              1
+            ],
+            "same_block": true,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "5.5",
+            "position": [
+              5,
+              3
+            ],
+            "same_block": true,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "5.8",
+            "position": [
+              6,
+              1
+            ],
+            "same_block": true,
+            "available_same": 1,
+            "available_total": 2
+          },
+          {
+            "at": "5.9",
+            "position": [
+              5,
+              1
+            ],
+            "same_block": false,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "5.10",
+            "position": [
+              5,
+              9
+            ],
+            "same_block": true,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "5.11",
+            "position": [
+              6,
+              9
+            ],
+            "same_block": true,
+            "available_same": 1,
+            "available_total": 2
+          },
+          {
+            "at": "5.12",
+            "position": [
+              5,
+              9
+            ],
+            "same_block": false,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "5.13",
+            "position": [
+              5,
+              1
+            ],
+            "same_block": true,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "5.17",
+            "position": [
+              5,
+              3
+            ],
+            "same_block": false,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "5.18",
+            "position": [
+              5,
+              4
+            ],
+            "same_block": true,
+            "available_same": 3,
+            "available_total": 4
+          },
+          {
+            "at": "5.20",
+            "position": [
+              5,
+              6
+            ],
+            "same_block": false,
+            "available_same": 3,
+            "available_total": 4
+          },
+          {
+            "at": "5.22",
+            "position": [
+              6,
+              7
+            ],
+            "same_block": true,
+            "available_same": 1,
+            "available_total": 2
+          },
+          {
+            "at": "5.24",
+            "position": [
+              4,
+              7
+            ],
+            "same_block": true,
+            "available_same": 1,
+            "available_total": 2
+          }
+        ],
+        "excluded": {
+          "unknown_edges": 9
+        }
+      }
+    },
+    "6202": {
+      "宽松": {
+        "choices": [
+          {
+            "at": "1.0",
+            "position": [
+              1,
+              8
+            ],
+            "same_block": false,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "1.1",
+            "position": [
+              9,
+              8
+            ],
+            "same_block": true,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "2.0",
+            "position": [
+              7,
+              8
+            ],
+            "same_block": true,
+            "available_same": 3,
+            "available_total": 4
+          },
+          {
+            "at": "3.1",
+            "position": [
+              9,
+              8
+            ],
+            "same_block": false,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "3.2",
+            "position": [
+              1,
+              8
+            ],
+            "same_block": true,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "4.0",
+            "position": [
+              1,
+              9
+            ],
+            "same_block": true,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "4.1",
+            "position": [
+              1,
+              8
+            ],
+            "same_block": true,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "4.2",
+            "position": [
+              1,
+              7
+            ],
+            "same_block": true,
+            "available_same": 2,
+            "available_total": 4
+          }
+        ],
+        "excluded": {}
+      },
+      "黑桃三": {
+        "choices": [
+          {
+            "at": "1.0",
+            "position": [
+              6,
+              4
+            ],
+            "same_block": false,
+            "available_same": 1,
+            "available_total": 2
+          },
+          {
+            "at": "2.2",
+            "position": [
+              5,
+              1
+            ],
+            "same_block": false,
+            "available_same": 1,
+            "available_total": 2
+          },
+          {
+            "at": "2.3",
+            "position": [
+              5,
+              9
+            ],
+            "same_block": true,
+            "available_same": 3,
+            "available_total": 4
+          },
+          {
+            "at": "2.4",
+            "position": [
+              6,
+              9
+            ],
+            "same_block": false,
+            "available_same": 1,
+            "available_total": 3
+          },
+          {
+            "at": "2.5",
+            "position": [
+              6,
+              1
+            ],
+            "same_block": true,
+            "available_same": 1,
+            "available_total": 3
+          },
+          {
+            "at": "3.1",
+            "position": [
+              4,
+              3
+            ],
+            "same_block": false,
+            "available_same": 1,
+            "available_total": 3
+          },
+          {
+            "at": "3.2",
+            "position": [
+              4,
+              4
+            ],
+            "same_block": true,
+            "available_same": 1,
+            "available_total": 2
+          },
+          {
+            "at": "4.2",
+            "position": [
+              5,
+              6
+            ],
+            "same_block": false,
+            "available_same": 1,
+            "available_total": 2
+          },
+          {
+            "at": "4.3",
+            "position": [
+              5,
+              7
+            ],
+            "same_block": true,
+            "available_same": 3,
+            "available_total": 4
+          },
+          {
+            "at": "4.4",
+            "position": [
+              4,
+              7
+            ],
+            "same_block": false,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "4.5",
+            "position": [
+              3,
+              7
+            ],
+            "same_block": true,
+            "available_same": 2,
+            "available_total": 3
+          }
+        ],
+        "excluded": {}
+      }
+    },
+    "6613": {
+      "宽松": {
+        "choices": [
+          {
+            "at": "1.0",
+            "position": [
+              7,
+              4
+            ],
+            "same_block": false,
+            "available_same": 1,
+            "available_total": 2
+          },
+          {
+            "at": "1.1",
+            "position": [
+              7,
+              3
+            ],
+            "same_block": true,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "1.2",
+            "position": [
+              7,
+              2
+            ],
+            "same_block": true,
+            "available_same": 2,
+            "available_total": 3
+          }
+        ],
+        "excluded": {}
+      },
+      "黑桃三": {
+        "choices": [
+          {
+            "at": "1.0",
+            "position": [
+              3,
+              7
+            ],
+            "same_block": false,
+            "available_same": 1,
+            "available_total": 2
+          },
+          {
+            "at": "1.1",
+            "position": [
+              3,
+              6
+            ],
+            "same_block": true,
+            "available_same": 1,
+            "available_total": 3
+          },
+          {
+            "at": "1.5",
+            "position": [
+              1,
+              6
+            ],
+            "same_block": true,
+            "available_same": 2,
+            "available_total": 3
+          }
+        ],
+        "excluded": {}
+      }
+    },
+    "6641": {
+      "宽松": {
+        "choices": [
+          {
+            "at": "1.0",
+            "position": [
+              5,
+              6
+            ],
+            "same_block": true,
+            "available_same": 3,
+            "available_total": 4
+          },
+          {
+            "at": "2.0",
+            "position": [
+              6,
+              6
+            ],
+            "same_block": true,
+            "available_same": 1,
+            "available_total": 2
+          },
+          {
+            "at": "2.1",
+            "position": [
+              5,
+              6
+            ],
+            "same_block": true,
+            "available_same": 3,
+            "available_total": 4
+          },
+          {
+            "at": "2.2",
+            "position": [
+              6,
+              6
+            ],
+            "same_block": false,
+            "available_same": 1,
+            "available_total": 2
+          },
+          {
+            "at": "2.3",
+            "position": [
+              7,
+              6
+            ],
+            "same_block": false,
+            "available_same": 2,
+            "available_total": 4
+          },
+          {
+            "at": "2.6",
+            "position": [
+              5,
+              7
+            ],
+            "same_block": true,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "2.9",
+            "position": [
+              6,
+              9
+            ],
+            "same_block": true,
+            "available_same": 2,
+            "available_total": 4
+          }
+        ],
+        "excluded": {
+          "unknown_edges": 2
+        }
+      },
+      "黑桃三": {
+        "choices": [
+          {
+            "at": "1.1",
+            "position": [
+              3,
+              4
+            ],
+            "same_block": false,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "1.2",
+            "position": [
+              4,
+              4
+            ],
+            "same_block": false,
+            "available_same": 1,
+            "available_total": 3
+          },
+          {
+            "at": "2.0",
+            "position": [
+              3,
+              4
+            ],
+            "same_block": false,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "2.1",
+            "position": [
+              4,
+              4
+            ],
+            "same_block": true,
+            "available_same": 1,
+            "available_total": 3
+          },
+          {
+            "at": "2.2",
+            "position": [
+              5,
+              4
+            ],
+            "same_block": false,
+            "available_same": 3,
+            "available_total": 4
+          },
+          {
+            "at": "2.3",
+            "position": [
+              5,
+              3
+            ],
+            "same_block": false,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "2.4",
+            "position": [
+              5,
+              4
+            ],
+            "same_block": true,
+            "available_same": 3,
+            "available_total": 4
+          },
+          {
+            "at": "2.6",
+            "position": [
+              5,
+              6
+            ],
+            "same_block": false,
+            "available_same": 3,
+            "available_total": 4
+          },
+          {
+            "at": "2.7",
+            "position": [
+              5,
+              7
+            ],
+            "same_block": true,
+            "available_same": 2,
+            "available_total": 3
+          },
+          {
+            "at": "2.10",
+            "position": [
+              6,
+              9
+            ],
+            "same_block": true,
+            "available_same": 2,
+            "available_total": 4
+          }
+        ],
+        "excluded": {
+          "unknown_edges": 1
+        }
+      }
+    }
+  }
+}

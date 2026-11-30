@@ -1,0 +1,26 @@
+{
+  "kuansong_2026_11_27_v72": {
+    "prompts": 82,
+    "differing_actions": 0,
+    "archived": "7dd5cf2cda6f5241faf2a67d49f7ad34c9b704f326dc0d60bc8cb89b27ac0955",
+    "rebuilt": "f0cfd054a584567d3167d561bcdeef8ecec9d4c9d27eff083cacba97490e9d79"
+  },
+  "kuansong_v72.1": {
+    "prompts": 82,
+    "differing_actions": 0,
+    "archived": "f943e23d576d487dd5f3d82119d0d7b4672333079b038b55ba768fb94de26afa",
+    "rebuilt": "b9af412c29c1734835c6c0dc1974a01a89caf4faa33c0d97dbc43859bb67f34c"
+  },
+  "kuansong_2026_11_25_v60": {
+    "prompts": 137,
+    "differing_actions": 0,
+    "archived": "9c7179f6501bd957aa34d399a48f796a26517bf426af8a144841514c616df89a",
+    "rebuilt": "4be0a1f79bd6a6459ac7234c428b0ae86dc86ae4431c308106379a2854c6d7ab"
+  },
+  "kuansong_2026_11_24_v44": {
+    "prompts": 39,
+    "differing_actions": 0,
+    "archived": "e4a9be17116cbb4a39b8ba5a709116831e84d70739f4282d214f75bb8cdec44b",
+    "rebuilt": "cd3ff2e1d75835185562e3b2fa50940fc252f5ad7bcebdd0c889c5899aba6123"
+  }
+}

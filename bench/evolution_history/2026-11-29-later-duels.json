@@ -1,0 +1,1158 @@
+{
+  "6700": {
+    "start": [
+      [
+        8,
+        5
+      ],
+      [
+        4,
+        7
+      ]
+    ],
+    "end": [
+      [
+        1,
+        7
+      ],
+      [
+        1,
+        7
+      ]
+    ],
+    "verified": true,
+    "scores": {
+      "0": 130,
+      "1": -72
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "seat": 0,
+        "moves": "下右",
+        "collision": "右",
+        "capture": false,
+        "stopped": false,
+        "path": [
+          [
+            8,
+            5
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            9,
+            6
+          ]
+        ],
+        "exploration_and_blocks": [
+          13,
+          0
+        ]
+      },
+      {
+        "round": 1,
+        "seat": 1,
+        "moves": "右左右左右左上下上上下上上",
+        "collision": "右",
+        "capture": false,
+        "stopped": false,
+        "path": [
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            1,
+            7
+          ]
+        ],
+        "exploration_and_blocks": [
+          13,
+          28
+        ]
+      },
+      {
+        "round": 2,
+        "seat": 0,
+        "moves": "下右下上",
+        "collision": "上",
+        "capture": true,
+        "stopped": false,
+        "path": [
+          [
+            9,
+            6
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            1,
+            7
+          ]
+        ],
+        "exploration_and_blocks": [
+          30,
+          28
+        ]
+      }
+    ],
+    "competitive_remarks": [
+      [
+        270,
+        "地图"
+      ]
+    ],
+    "postgame_remarks": [
+      [
+        87,
+        "我看不懂这是凭什么抓的（"
+      ]
+    ],
+    "speech_history_covers_start": true,
+    "candidates": {
+      "kuansong_2026_11_27_v72": [],
+      "kuansong_v72.1": [],
+      "handover-5-0-0-0": [
+        {
+          "round": 1,
+          "step": 2,
+          "action": "停止",
+          "actual": "右"
+        }
+      ],
+      "handover-contact-60": [
+        {
+          "round": 1,
+          "step": 2,
+          "action": "停止",
+          "actual": "右"
+        }
+      ],
+      "bearing-walltrace-2": [],
+      "bearing-public-catalog": [],
+      "finish-0-0-2": [],
+      "finish-trail": [],
+      "handover-scorebound": []
+    }
+  },
+  "6748": {
+    "start": [
+      [
+        8,
+        4
+      ],
+      [
+        5,
+        7
+      ]
+    ],
+    "end": [
+      [
+        9,
+        1
+      ],
+      [
+        6,
+        4
+      ]
+    ],
+    "verified": true,
+    "scores": {
+      "0": 31,
+      "1": 20
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "seat": 0,
+        "moves": "上",
+        "collision": "右",
+        "capture": false,
+        "stopped": false,
+        "path": [
+          [
+            8,
+            4
+          ],
+          [
+            7,
+            4
+          ]
+        ],
+        "exploration_and_blocks": [
+          9,
+          0
+        ]
+      },
+      {
+        "round": 1,
+        "seat": 1,
+        "moves": "左",
+        "collision": "左",
+        "capture": false,
+        "stopped": false,
+        "path": [
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "exploration_and_blocks": [
+          9,
+          9
+        ]
+      },
+      {
+        "round": 2,
+        "seat": 0,
+        "moves": "下下左左左",
+        "collision": "上",
+        "capture": false,
+        "stopped": false,
+        "path": [
+          [
+            7,
+            4
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            9,
+            1
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          9
+        ]
+      },
+      {
+        "round": 2,
+        "seat": 1,
+        "moves": "下",
+        "collision": "",
+        "capture": false,
+        "stopped": true,
+        "path": [
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 3,
+        "seat": 0,
+        "moves": "",
+        "collision": "上",
+        "capture": false,
+        "stopped": false,
+        "path": [
+          [
+            9,
+            1
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 3,
+        "seat": 1,
+        "moves": "",
+        "collision": "",
+        "capture": false,
+        "stopped": true,
+        "path": [
+          [
+            6,
+            6
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 4,
+        "seat": 0,
+        "moves": "",
+        "collision": "上",
+        "capture": false,
+        "stopped": false,
+        "path": [
+          [
+            9,
+            1
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 4,
+        "seat": 1,
+        "moves": "",
+        "collision": "",
+        "capture": false,
+        "stopped": true,
+        "path": [
+          [
+            6,
+            6
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 5,
+        "seat": 0,
+        "moves": "",
+        "collision": "上",
+        "capture": false,
+        "stopped": false,
+        "path": [
+          [
+            9,
+            1
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 5,
+        "seat": 1,
+        "moves": "",
+        "collision": "",
+        "capture": false,
+        "stopped": true,
+        "path": [
+          [
+            6,
+            6
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 6,
+        "seat": 0,
+        "moves": "",
+        "collision": "上",
+        "capture": false,
+        "stopped": false,
+        "path": [
+          [
+            9,
+            1
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 6,
+        "seat": 1,
+        "moves": "",
+        "collision": "",
+        "capture": false,
+        "stopped": true,
+        "path": [
+          [
+            6,
+            6
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 7,
+        "seat": 0,
+        "moves": "",
+        "collision": "上",
+        "capture": false,
+        "stopped": false,
+        "path": [
+          [
+            9,
+            1
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 7,
+        "seat": 1,
+        "moves": "",
+        "collision": "",
+        "capture": false,
+        "stopped": true,
+        "path": [
+          [
+            6,
+            6
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 8,
+        "seat": 0,
+        "moves": "",
+        "collision": "上",
+        "capture": false,
+        "stopped": false,
+        "path": [
+          [
+            9,
+            1
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 8,
+        "seat": 1,
+        "moves": "",
+        "collision": "",
+        "capture": false,
+        "stopped": true,
+        "path": [
+          [
+            6,
+            6
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 9,
+        "seat": 0,
+        "moves": "",
+        "collision": "上",
+        "capture": false,
+        "stopped": false,
+        "path": [
+          [
+            9,
+            1
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 9,
+        "seat": 1,
+        "moves": "",
+        "collision": "",
+        "capture": false,
+        "stopped": true,
+        "path": [
+          [
+            6,
+            6
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 10,
+        "seat": 0,
+        "moves": "",
+        "collision": "上",
+        "capture": false,
+        "stopped": false,
+        "path": [
+          [
+            9,
+            1
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 10,
+        "seat": 1,
+        "moves": "",
+        "collision": "",
+        "capture": false,
+        "stopped": true,
+        "path": [
+          [
+            6,
+            6
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 11,
+        "seat": 0,
+        "moves": "",
+        "collision": "上",
+        "capture": false,
+        "stopped": false,
+        "path": [
+          [
+            9,
+            1
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 11,
+        "seat": 1,
+        "moves": "",
+        "collision": "",
+        "capture": false,
+        "stopped": true,
+        "path": [
+          [
+            6,
+            6
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 12,
+        "seat": 0,
+        "moves": "",
+        "collision": "上",
+        "capture": false,
+        "stopped": false,
+        "path": [
+          [
+            9,
+            1
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 12,
+        "seat": 1,
+        "moves": "",
+        "collision": "",
+        "capture": false,
+        "stopped": true,
+        "path": [
+          [
+            6,
+            6
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 13,
+        "seat": 0,
+        "moves": "",
+        "collision": "上",
+        "capture": false,
+        "stopped": false,
+        "path": [
+          [
+            9,
+            1
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 13,
+        "seat": 1,
+        "moves": "",
+        "collision": "",
+        "capture": false,
+        "stopped": true,
+        "path": [
+          [
+            6,
+            6
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 14,
+        "seat": 0,
+        "moves": "",
+        "collision": "上",
+        "capture": false,
+        "stopped": false,
+        "path": [
+          [
+            9,
+            1
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 14,
+        "seat": 1,
+        "moves": "",
+        "collision": "",
+        "capture": false,
+        "stopped": true,
+        "path": [
+          [
+            6,
+            6
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 15,
+        "seat": 0,
+        "moves": "",
+        "collision": "上",
+        "capture": false,
+        "stopped": false,
+        "path": [
+          [
+            9,
+            1
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 15,
+        "seat": 1,
+        "moves": "",
+        "collision": "",
+        "capture": false,
+        "stopped": true,
+        "path": [
+          [
+            6,
+            6
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 16,
+        "seat": 0,
+        "moves": "",
+        "collision": "上",
+        "capture": false,
+        "stopped": false,
+        "path": [
+          [
+            9,
+            1
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 16,
+        "seat": 1,
+        "moves": "",
+        "collision": "",
+        "capture": false,
+        "stopped": true,
+        "path": [
+          [
+            6,
+            6
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 17,
+        "seat": 0,
+        "moves": "",
+        "collision": "上",
+        "capture": false,
+        "stopped": false,
+        "path": [
+          [
+            9,
+            1
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 17,
+        "seat": 1,
+        "moves": "",
+        "collision": "",
+        "capture": false,
+        "stopped": true,
+        "path": [
+          [
+            6,
+            6
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 18,
+        "seat": 0,
+        "moves": "",
+        "collision": "上",
+        "capture": false,
+        "stopped": false,
+        "path": [
+          [
+            9,
+            1
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 18,
+        "seat": 1,
+        "moves": "",
+        "collision": "",
+        "capture": false,
+        "stopped": true,
+        "path": [
+          [
+            6,
+            6
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 19,
+        "seat": 0,
+        "moves": "",
+        "collision": "上",
+        "capture": false,
+        "stopped": false,
+        "path": [
+          [
+            9,
+            1
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 19,
+        "seat": 1,
+        "moves": "",
+        "collision": "",
+        "capture": false,
+        "stopped": true,
+        "path": [
+          [
+            6,
+            6
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 20,
+        "seat": 0,
+        "moves": "",
+        "collision": "上",
+        "capture": false,
+        "stopped": false,
+        "path": [
+          [
+            9,
+            1
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          13
+        ]
+      },
+      {
+        "round": 20,
+        "seat": 1,
+        "moves": "下下下下",
+        "collision": "右",
+        "capture": false,
+        "stopped": false,
+        "path": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            6,
+            4
+          ]
+        ],
+        "exploration_and_blocks": [
+          31,
+          20
+        ]
+      }
+    ],
+    "competitive_remarks": [
+      [
+        126,
+        "地图"
+      ],
+      [
+        736,
+        "地图"
+      ],
+      [
+        756,
+        "我后手啊"
+      ]
+    ],
+    "postgame_remarks": [],
+    "speech_history_covers_start": true,
+    "candidates": {
+      "kuansong_2026_11_27_v72": [],
+      "kuansong_v72.1": [],
+      "handover-5-0-0-0": [
+        {
+          "round": 2,
+          "step": 2,
+          "action": "停止",
+          "actual": "左"
+        },
+        {
+          "round": 2,
+          "step": 4,
+          "action": "停止",
+          "actual": "左"
+        }
+      ],
+      "handover-contact-60": [
+        {
+          "round": 2,
+          "step": 2,
+          "action": "停止",
+          "actual": "左"
+        },
+        {
+          "round": 2,
+          "step": 4,
+          "action": "停止",
+          "actual": "左"
+        }
+      ],
+      "bearing-walltrace-2": [],
+      "bearing-public-catalog": [],
+      "finish-0-0-2": [],
+      "finish-trail": [],
+      "handover-scorebound": [
+        {
+          "round": 3,
+          "step": 0,
+          "action": "停止",
+          "actual": "上"
+        },
+        {
+          "round": 4,
+          "step": 0,
+          "action": "停止",
+          "actual": "上"
+        },
+        {
+          "round": 5,
+          "step": 0,
+          "action": "停止",
+          "actual": "上"
+        },
+        {
+          "round": 6,
+          "step": 0,
+          "action": "停止",
+          "actual": "上"
+        },
+        {
+          "round": 7,
+          "step": 0,
+          "action": "停止",
+          "actual": "上"
+        },
+        {
+          "round": 8,
+          "step": 0,
+          "action": "停止",
+          "actual": "上"
+        },
+        {
+          "round": 9,
+          "step": 0,
+          "action": "停止",
+          "actual": "上"
+        },
+        {
+          "round": 10,
+          "step": 0,
+          "action": "停止",
+          "actual": "上"
+        },
+        {
+          "round": 11,
+          "step": 0,
+          "action": "停止",
+          "actual": "上"
+        },
+        {
+          "round": 12,
+          "step": 0,
+          "action": "停止",
+          "actual": "上"
+        },
+        {
+          "round": 13,
+          "step": 0,
+          "action": "停止",
+          "actual": "上"
+        },
+        {
+          "round": 14,
+          "step": 0,
+          "action": "停止",
+          "actual": "上"
+        },
+        {
+          "round": 15,
+          "step": 0,
+          "action": "停止",
+          "actual": "上"
+        },
+        {
+          "round": 16,
+          "step": 0,
+          "action": "停止",
+          "actual": "上"
+        },
+        {
+          "round": 17,
+          "step": 0,
+          "action": "停止",
+          "actual": "上"
+        },
+        {
+          "round": 18,
+          "step": 0,
+          "action": "停止",
+          "actual": "上"
+        },
+        {
+          "round": 19,
+          "step": 0,
+          "action": "停止",
+          "actual": "上"
+        },
+        {
+          "round": 20,
+          "step": 0,
+          "action": "停止",
+          "actual": "上"
+        }
+      ]
+    }
+  }
+}

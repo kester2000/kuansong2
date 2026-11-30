@@ -13,6 +13,9 @@
 #include <string>
 #include <vector>
 #include <nlohmann/json.hpp>
+#ifdef KUANSONG_ARCHIPELAGO
+#include "archipelago.hpp"
+#endif
 #ifdef KUANSONG_FIELD_SPARRING
 #include "field-turn-prior.hpp"
 #endif
@@ -88,6 +91,9 @@ struct Message {
     bool public_message;
     int round, actor;
 };
+#ifdef KUANSONG_SCORE_BOUND_207
+#include "quiet_score_bound.hpp"
+#endif
 enum Ground {unknown,quiet,grass,wet,trap};
 Ground ground(const std::string& text) {
     if(text.find("移动进入【树丛】")!=text.npos)return grass;
@@ -129,7 +135,27 @@ struct PublicScore {
     int position=40,coins=0;
     std::bitset<81> explored;
     std::array<int,81> first_entry{};
-    double estimate() const {return 1.8*explored.count()+30*coins;}
+    double estimate() const {
+#ifdef KUANSONG_MULTIPLAYER_207
+        const int n=int(explored.count());
+        const int cell_points=4*std::min(n,3)+3*std::clamp(n-3,0,3)
+            +2*std::clamp(n-6,0,3)+std::clamp(n-9,0,11);
+        // The public trace supplies relative coordinates. Marginalize the
+        // unknown 3x3 block origin, with a neutral prior on first arrival.
+        int blocks=0;
+        for(int dy=0;dy<3;++dy)for(int dx=0;dx<3;++dx){
+            std::bitset<9> visited;
+            for(int p=0;p<81;++p)if(explored[p]){
+                const int row=(p/9+dy)%9, col=(p%9+dx)%9;
+                visited.set((row/3)*3+col/3);
+            }
+            blocks+=int(visited.count());
+        }
+        return cell_points+3.5*blocks/9.+30*coins;
+#else
+        return 1.8*explored.count()+30*coins;
+#endif
+    }
 };
 struct State {
     int self=-1,count=0,position=40,round=1,last=-1,exits=0,escaped=0,target=-1,hunter=-1;
@@ -145,6 +171,12 @@ struct State {
     std::map<int,int> past_turns,past_stops;
 #endif
     bool score_continuous=true;
+#ifdef KUANSONG_SCORE_BOUND_207
+    int quiet_lead_floor=0;
+#endif
+#ifdef KUANSONG_RULE_207
+    bool moved_this_round=false;
+#endif
     std::vector<Motion> motions;
     std::vector<SelfStep> own_steps;
 #ifdef KUANSONG_TEMPO_RACE
@@ -152,7 +184,7 @@ struct State {
 #endif
     int conflicts=0;
     bool heartbeat=false;
-#ifdef KUANSONG_SOUND_BEARINGS
+#if defined(KUANSONG_SOUND_BEARINGS) || defined(KUANSONG_ARCHIPELAGO)
     bool used_first_sound=false;
     int last_audible=-1;
 #endif
@@ -200,13 +232,20 @@ struct State {
     }
 #ifdef KUANSONG_OBSERVED_STOPS
     bool duel_stops_can_continue() const {
+#ifdef KUANSONG_RULE_207
+        return moved_this_round;
+#else
 #ifdef KUANSONG_FIELD_WALKED_STOPS
         if(last>=0 && stop_history.first_walked_and_stopped())return true;
 #endif
         return stop_history.continued_after_same_stops(last>=0);
+#endif
     }
 #endif
     std::optional<double> settlement_margin() const {
+#ifdef KUANSONG_RULE_207
+        if(moved_this_round)return {};
+#endif
         if(!score_continuous || !out.empty() || count<2 || self!=count-1 ||
            int(voluntary.size())!=count-1 || voluntary.contains(self))return {};
 #ifdef KUANSONG_OBSERVED_STOPS
@@ -276,6 +315,10 @@ State read(const json& v,Passage passage={},int last_own_step=-1) {
     if(seats.count(self))state.self=seats.at(self);
     for(const auto& [_,seat]:seats)state.count=std::max(state.count,seat+1);
     state.round=v.value("round",round);
+#ifdef KUANSONG_SCORE_BOUND_207
+    if(state.self==0 && state.count==2 && v.value("step",-1)==0 && v.value("block_pool",json::array()).size()==16)
+        state.quiet_lead_floor=quietLeadFloor(messages,state.round);
+#endif
     state.exits=v.contains("exits")&&v["exits"].is_number_integer()?v["exits"].get<int>():state.count/2;
     state.board[state.position].visits=1;
     std::map<int,int> last_round;
@@ -366,6 +409,9 @@ State read(const json& v,Passage passage={},int last_own_step=-1) {
                 while(d<4&&part.find("向 "+names[d]+" 移动")==part.npos)++d;
                 if(d<4){
                     bool hit=part.find("尝试向 ")!=part.npos;
+#ifdef KUANSONG_RULE_207
+                    if(!hit && last_round[actor]==state.round)state.moved_this_round=true;
+#endif
                     auto terrain=ground(part);
                     if constexpr (mask_portal_exit || avoid_audible_step) {
                         if(actor==state.self && terrain==unknown) {
@@ -414,7 +460,7 @@ State read(const json& v,Passage passage={},int last_own_step=-1) {
                         if(!hit && part.find("请其他玩家留意私信声响信息")!=part.npos)
                             state.audible_positions={state.audible_positions[1],state.position};
 #endif
-#ifdef KUANSONG_SOUND_BEARINGS
+#if defined(KUANSONG_SOUND_BEARINGS) || defined(KUANSONG_ARCHIPELAGO)
                         if(!hit && (terrain==grass || terrain==wet))state.used_first_sound=true;
                         if(!hit && part.find("请其他玩家留意私信声响信息")!=part.npos)state.last_audible=state.position;
 #endif
@@ -1105,6 +1151,9 @@ std::optional<json> payout_choice(const State& s,const Map& map,const json& view
 // An involuntary wall stop still checks capture on this square. The first
 // seat can use a known wall to deny its opponent the option to settle.
 std::optional<json> wall_stop(const State& s,const json& view) {
+#ifdef KUANSONG_RULE_207
+    if(s.moved_this_round)return {};
+#endif
     if(s.count!=2 || s.self<0 || !s.out.empty() || !s.score_continuous)return {};
 #ifdef KUANSONG_OBSERVED_STOPS
     if(s.self==1 && s.duel_stops_can_continue())return {};
@@ -1119,6 +1168,10 @@ std::optional<json> wall_stop(const State& s,const json& view) {
     for(int d=0;d<4;++d) {
         if(d==s.last || here.edge[d]==1)continue;
         if(here.wall_report[d]==0 || (here.wall_report[d]<0 && here.edge[d]==0)) {
+#ifdef KUANSONG_SCORE_BOUND_207
+            if(s.self==0 && s.quiet_lead_floor>0)
+                return tactical_action(view,4,s.quiet_lead_floor,"按已公布的完整行动，即使把所有可能的区块首访分都算给对方，当前仍然领先，主动停止给对方结算选择。");
+#endif
             return tactical_action(view,d,lead,"当前分差不足以放心结算，朝已知墙壁收步，在原格检查捕捉并保留下一回合。");
         }
     }
@@ -1885,6 +1938,15 @@ struct Search {
                 end[p]+=40.*phase*prey[p]*prey[p];
             }
 #endif
+#ifdef KUANSONG_ARCHIPELAGO
+            if(s.count>=3){
+                if(s.round==1)gain[p]+=archipelago::initiative*fresh*(1.-map[p].loud);
+                if(s.used_first_sound && s.round>1)
+                    gain[p]-=4.*archipelago::bearing*map[p].loud*std::min(1.,4.*danger);
+                gain[p]+=10.*archipelago::finish*pod;
+                if(s.round>1)end[p]+=8.*archipelago::finish*prey[p]*prey[p];
+            }
+#endif
             survive[p]=(1-pod)*(1-map[p].stop_probability());
             if constexpr (trap_capture) {
                 // A triggered trap ends the turn on this square; an escape ends the game for us.
@@ -2412,6 +2474,24 @@ std::optional<nlohmann::json> settlement_choice(const nlohmann::json& view,const
             if(auto extension=opening_extension(state,view))return extension;
     }
     if constexpr (guard_duel_settlement) {
+#ifdef KUANSONG_HANDOVER_207
+        if(state.count==2 && state.moved_this_round && action=="停止"){
+            const auto& here=state.board[state.position];
+            int unknown_edges=0;
+            for(int d=0;d<4;++d)unknown_edges+=here.edge[d]<0 && here.wall_report[d]<0;
+            if(!state.conflicts && unknown_edges>=archipelago::wall_information){
+                for(int d=0;d<4;++d){
+                    if(d==state.last || here.edge[d]==1)continue;
+                    if(here.edge[d]==0 || here.wall_report[d]==0)
+                        return tactical_action(view,d,unknown_edges,
+                            "本轮已经移动，原地交权仍会继续游戏。利用已知阻挡检查捕捉，并取得私信墙况。");
+                }
+            }
+            // The frozen seat proposed a stop. Searching for a different wall
+            // to prevent all-stop settlement no longer offers that benefit.
+            return {};
+        }
+#endif
         if constexpr (selective_wall_stop) {
             if(auto selected=selective_handover(state,view,action,reason))return selected;
         }

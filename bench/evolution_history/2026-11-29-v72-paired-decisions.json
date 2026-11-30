@@ -1,0 +1,37 @@
+{
+  "192000217": {
+    "seat": 2,
+    "original": {
+      "1": 133,
+      "2": -81
+    },
+    "tuned": {
+      "1": -69,
+      "2": 137
+    },
+    "zero_sum_gain": 2000,
+    "verified_decision": {
+      "round": 1,
+      "step": 0,
+      "normalized_view_sha256": "b32f500e5508b4136dff242cadc9dd18bfa01c647c9eb4f5d1d2ee82ecaddb0c",
+      "candidate_action": "\u505c\u6b62",
+      "incumbent_action": "\u53f3",
+      "candidate_reason": "\u5148\u624b\u5df2\u516c\u5f00\u8f83\u957f\u8f68\u8ff9\uff0c\u540e\u624b\u9996\u8f6e\u6536\u6b65\uff0c\u628a\u7ebf\u7d22\u7559\u5230\u89e3\u9664\u6355\u6349\u4fdd\u62a4\u540e\u4f7f\u7528\u3002",
+      "incumbent_reason": "\u5f53\u524d\u730e\u7269\u4e3a0\u53f7\uff0c\u5411\u53f3\u63a8\u8fdb\u5e76\u6839\u636e\u5899\u58c1\u548c\u58f0\u54cd\u66f4\u65b0\u5224\u65ad\u3002"
+    },
+    "attempts": [
+      {
+        "visible_field_differences": [],
+        "observation_differences": [],
+        "observation_count": [
+          19,
+          19
+        ],
+        "actions": [
+          "\u505c\u6b62",
+          "\u53f3"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,953 @@
+{
+  "4928": {
+    "seat": 0,
+    "score": {
+      "0": 9,
+      "1": 183
+    },
+    "board": {
+      "start": [
+        [
+          2,
+          1
+        ],
+        [
+          9,
+          6
+        ]
+      ],
+      "end": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "portals": [
+        [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            1
+          ],
+          true,
+          true
+        ],
+        [
+          [
+            1,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          true,
+          true
+        ],
+        [
+          [
+            4,
+            1
+          ],
+          [
+            6,
+            3
+          ],
+          true,
+          true
+        ],
+        [
+          [
+            7,
+            7
+          ],
+          [
+            9,
+            9
+          ],
+          true,
+          true
+        ]
+      ]
+    },
+    "verified": true,
+    "remarks_seconds": [
+      [
+        127,
+        "左上墙"
+      ]
+    ],
+    "turns": [
+      {
+        "round": 1,
+        "seat": 0,
+        "sequence": "下右上",
+        "wall": "上",
+        "stop": false,
+        "start": [
+          2,
+          1
+        ],
+        "end": [
+          1,
+          3
+        ],
+        "bearings": [
+          {
+            "step": 3,
+            "source": [
+              1,
+              3
+            ],
+            "listener": [
+              9,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "seat": 1,
+        "sequence": "右左下上右右上",
+        "wall": "",
+        "stop": false,
+        "start": [
+          9,
+          6
+        ],
+        "end": [
+          2,
+          5
+        ],
+        "bearings": [
+          {
+            "step": 2,
+            "source": [
+              9,
+              6
+            ],
+            "listener": [
+              1,
+              3
+            ]
+          },
+          {
+            "step": 3,
+            "source": [
+              1,
+              6
+            ],
+            "listener": [
+              1,
+              3
+            ]
+          },
+          {
+            "step": 5,
+            "source": [
+              3,
+              4
+            ],
+            "listener": [
+              1,
+              3
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "5343": {
+    "seat": 0,
+    "score": {
+      "0": 38,
+      "1": 201
+    },
+    "board": {
+      "start": [
+        [
+          8,
+          6
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "end": [
+        [
+          1,
+          7
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "portals": [
+        [
+          [
+            7,
+            1
+          ],
+          [
+            9,
+            3
+          ],
+          true,
+          true
+        ],
+        [
+          [
+            7,
+            9
+          ],
+          [
+            9,
+            7
+          ],
+          true,
+          true
+        ]
+      ]
+    },
+    "verified": true,
+    "remarks_seconds": [],
+    "turns": [
+      {
+        "round": 1,
+        "seat": 0,
+        "sequence": "上",
+        "wall": "左",
+        "stop": false,
+        "start": [
+          8,
+          6
+        ],
+        "end": [
+          7,
+          6
+        ],
+        "bearings": []
+      },
+      {
+        "round": 1,
+        "seat": 1,
+        "sequence": "左上左上",
+        "wall": "左",
+        "stop": false,
+        "start": [
+          6,
+          5
+        ],
+        "end": [
+          4,
+          3
+        ],
+        "bearings": []
+      },
+      {
+        "round": 2,
+        "seat": 0,
+        "sequence": "下上上下下下下右",
+        "wall": "下",
+        "stop": false,
+        "start": [
+          7,
+          6
+        ],
+        "end": [
+          1,
+          7
+        ],
+        "bearings": []
+      },
+      {
+        "round": 2,
+        "seat": 1,
+        "sequence": "下右上上上右右上上右下下左下",
+        "wall": "",
+        "stop": false,
+        "start": [
+          4,
+          3
+        ],
+        "end": [
+          8,
+          8
+        ],
+        "bearings": [
+          {
+            "step": 10,
+            "source": [
+              9,
+              7
+            ],
+            "listener": [
+              1,
+              7
+            ]
+          },
+          {
+            "step": 12,
+            "source": [
+              7,
+              9
+            ],
+            "listener": [
+              1,
+              7
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "5986": {
+    "seat": 0,
+    "score": {
+      "0": -47,
+      "1": 130
+    },
+    "board": {
+      "start": [
+        [
+          6,
+          5
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "end": [
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "portals": [
+        [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            1
+          ],
+          true,
+          true
+        ],
+        [
+          [
+            7,
+            3
+          ],
+          [
+            9,
+            1
+          ],
+          true,
+          true
+        ],
+        [
+          [
+            7,
+            4
+          ],
+          [
+            9,
+            6
+          ],
+          true,
+          true
+        ]
+      ]
+    },
+    "verified": true,
+    "remarks_seconds": [
+      [
+        113,
+        "就看撞的树篱还是墙了"
+      ],
+      [
+        476,
+        "要赌吗"
+      ],
+      [
+        479,
+        "还是要赌"
+      ]
+    ],
+    "turns": [
+      {
+        "round": 1,
+        "seat": 0,
+        "sequence": "上上",
+        "wall": "左",
+        "stop": false,
+        "start": [
+          6,
+          5
+        ],
+        "end": [
+          4,
+          5
+        ],
+        "bearings": []
+      },
+      {
+        "round": 1,
+        "seat": 1,
+        "sequence": "上",
+        "wall": "上",
+        "stop": false,
+        "start": [
+          5,
+          8
+        ],
+        "end": [
+          4,
+          8
+        ],
+        "bearings": []
+      },
+      {
+        "round": 2,
+        "seat": 0,
+        "sequence": "上下",
+        "wall": "左",
+        "stop": false,
+        "start": [
+          4,
+          5
+        ],
+        "end": [
+          4,
+          5
+        ],
+        "bearings": []
+      },
+      {
+        "round": 2,
+        "seat": 1,
+        "sequence": "",
+        "wall": "上",
+        "stop": false,
+        "start": [
+          4,
+          8
+        ],
+        "end": [
+          4,
+          8
+        ],
+        "bearings": []
+      },
+      {
+        "round": 3,
+        "seat": 0,
+        "sequence": "下下",
+        "wall": "下",
+        "stop": false,
+        "start": [
+          4,
+          5
+        ],
+        "end": [
+          6,
+          5
+        ],
+        "bearings": []
+      },
+      {
+        "round": 3,
+        "seat": 1,
+        "sequence": "",
+        "wall": "上",
+        "stop": false,
+        "start": [
+          4,
+          8
+        ],
+        "end": [
+          4,
+          8
+        ],
+        "bearings": []
+      },
+      {
+        "round": 4,
+        "seat": 0,
+        "sequence": "左下右右上右上上上左下",
+        "wall": "",
+        "stop": true,
+        "start": [
+          6,
+          5
+        ],
+        "end": [
+          6,
+          6
+        ],
+        "bearings": [
+          {
+            "step": 4,
+            "source": [
+              9,
+              6
+            ],
+            "listener": [
+              4,
+              8
+            ]
+          }
+        ]
+      },
+      {
+        "round": 4,
+        "seat": 1,
+        "sequence": "下下左上左下",
+        "wall": "下",
+        "stop": false,
+        "start": [
+          4,
+          8
+        ],
+        "end": [
+          6,
+          6
+        ],
+        "bearings": []
+      }
+    ]
+  },
+  "6060": {
+    "seat": 1,
+    "score": {
+      "0": 158,
+      "1": -86
+    },
+    "board": {
+      "start": [
+        [
+          4,
+          3
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "end": [
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "portals": [
+        [
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          true,
+          true
+        ],
+        [
+          [
+            4,
+            9
+          ],
+          [
+            6,
+            7
+          ],
+          true,
+          true
+        ],
+        [
+          [
+            7,
+            1
+          ],
+          [
+            9,
+            3
+          ],
+          true,
+          true
+        ]
+      ]
+    },
+    "verified": true,
+    "remarks_seconds": [],
+    "turns": [
+      {
+        "round": 1,
+        "seat": 0,
+        "sequence": "右下下",
+        "wall": "右",
+        "stop": false,
+        "start": [
+          4,
+          3
+        ],
+        "end": [
+          6,
+          4
+        ],
+        "bearings": []
+      },
+      {
+        "round": 1,
+        "seat": 1,
+        "sequence": "上左上",
+        "wall": "",
+        "stop": true,
+        "start": [
+          6,
+          6
+        ],
+        "end": [
+          4,
+          5
+        ],
+        "bearings": []
+      },
+      {
+        "round": 2,
+        "seat": 0,
+        "sequence": "上上左右右",
+        "wall": "左",
+        "stop": false,
+        "start": [
+          6,
+          4
+        ],
+        "end": [
+          4,
+          5
+        ],
+        "bearings": []
+      }
+    ]
+  },
+  "6100": {
+    "seat": 0,
+    "score": {
+      "0": 33,
+      "1": 211
+    },
+    "board": {
+      "start": [
+        [
+          8,
+          5
+        ],
+        [
+          2,
+          6
+        ]
+      ],
+      "end": [
+        [
+          8,
+          3
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "portals": [
+        [
+          [
+            4,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          true,
+          true
+        ],
+        [
+          [
+            7,
+            1
+          ],
+          [
+            9,
+            3
+          ],
+          true,
+          true
+        ],
+        [
+          [
+            7,
+            9
+          ],
+          [
+            9,
+            7
+          ],
+          true,
+          true
+        ]
+      ]
+    },
+    "verified": true,
+    "remarks_seconds": [
+      [
+        1167,
+        "哦宽松到逃生舱了"
+      ],
+      [
+        609,
+        "要不要小赌一下探路"
+      ]
+    ],
+    "turns": [
+      {
+        "round": 1,
+        "seat": 0,
+        "sequence": "上",
+        "wall": "左",
+        "stop": false,
+        "start": [
+          8,
+          5
+        ],
+        "end": [
+          7,
+          5
+        ],
+        "bearings": []
+      },
+      {
+        "round": 1,
+        "seat": 1,
+        "sequence": "下",
+        "wall": "右",
+        "stop": false,
+        "start": [
+          2,
+          6
+        ],
+        "end": [
+          3,
+          6
+        ],
+        "bearings": []
+      },
+      {
+        "round": 2,
+        "seat": 0,
+        "sequence": "下下右",
+        "wall": "右",
+        "stop": false,
+        "start": [
+          7,
+          5
+        ],
+        "end": [
+          9,
+          6
+        ],
+        "bearings": []
+      },
+      {
+        "round": 2,
+        "seat": 1,
+        "sequence": "下",
+        "wall": "左",
+        "stop": false,
+        "start": [
+          3,
+          6
+        ],
+        "end": [
+          4,
+          6
+        ],
+        "bearings": []
+      },
+      {
+        "round": 3,
+        "seat": 0,
+        "sequence": "左左上",
+        "wall": "上",
+        "stop": false,
+        "start": [
+          9,
+          6
+        ],
+        "end": [
+          8,
+          4
+        ],
+        "bearings": []
+      },
+      {
+        "round": 3,
+        "seat": 1,
+        "sequence": "下右",
+        "wall": "上",
+        "stop": false,
+        "start": [
+          4,
+          6
+        ],
+        "end": [
+          5,
+          7
+        ],
+        "bearings": []
+      },
+      {
+        "round": 4,
+        "seat": 0,
+        "sequence": "左",
+        "wall": "上",
+        "stop": false,
+        "start": [
+          8,
+          4
+        ],
+        "end": [
+          8,
+          3
+        ],
+        "bearings": []
+      },
+      {
+        "round": 4,
+        "seat": 1,
+        "sequence": "右右",
+        "wall": "",
+        "stop": true,
+        "start": [
+          5,
+          7
+        ],
+        "end": [
+          5,
+          9
+        ],
+        "bearings": []
+      },
+      {
+        "round": 5,
+        "seat": 0,
+        "sequence": "",
+        "wall": "上",
+        "stop": false,
+        "start": [
+          8,
+          3
+        ],
+        "end": [
+          8,
+          3
+        ],
+        "bearings": []
+      },
+      {
+        "round": 5,
+        "seat": 1,
+        "sequence": "右下上左下上左左上左下上右下右右下右右右右下上上右上下下下",
+        "wall": "",
+        "stop": false,
+        "start": [
+          5,
+          9
+        ],
+        "end": [
+          6,
+          8
+        ],
+        "bearings": [
+          {
+            "step": 2,
+            "source": [
+              6,
+              1
+            ],
+            "listener": [
+              8,
+              3
+            ]
+          },
+          {
+            "step": 6,
+            "source": [
+              4,
+              3
+            ],
+            "listener": [
+              8,
+              3
+            ]
+          },
+          {
+            "step": 8,
+            "source": [
+              6,
+              1
+            ],
+            "listener": [
+              8,
+              3
+            ]
+          },
+          {
+            "step": 14,
+            "source": [
+              6,
+              1
+            ],
+            "listener": [
+              8,
+              3
+            ]
+          },
+          {
+            "step": 28,
+            "source": [
+              5,
+              8
+            ],
+            "listener": [
+              8,
+              3
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

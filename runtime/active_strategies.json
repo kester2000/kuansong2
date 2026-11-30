@@ -1,0 +1,118 @@
+{
+  "kuansong_2026_11_27_v72": {
+    "names": [
+      "2-Endgame-v001"
+    ],
+    "sha256": "7dd5cf2cda6f5241faf2a67d49f7ad34c9b704f326dc0d60bc8cb89b27ac0955"
+  },
+  "kuansong_v72.1": {
+    "names": [
+      "2-Endgame-v002"
+    ],
+    "sha256": "f943e23d576d487dd5f3d82119d0d7b4672333079b038b55ba768fb94de26afa",
+    "parent": {
+      "legacy": "kuansong_2026_11_27_v72",
+      "sha256": "7dd5cf2cda6f5241faf2a67d49f7ad34c9b704f326dc0d60bc8cb89b27ac0955"
+    }
+  },
+  "initiative-4-4-1": {
+    "names": [
+      "2-Scout-v001"
+    ],
+    "sha256": "a272c65a15baa04ebfedc9bbd8c5bad16cc8a630ae97d2ba22172bcf3c6c3a67"
+  },
+  "initiative-4-1-3": {
+    "names": [
+      "2-Scout-v002"
+    ],
+    "sha256": "feef91421a6624e8905b53ae341776bf0fe437c494a3d5d0ceca70230339c1e3"
+  },
+  "bearing-0-2-0": {
+    "names": [
+      "2-Echo-v001"
+    ],
+    "sha256": "0bd3c1e5b182835b0e7b2ca06b2d1e32a37272d511e64a2e6c93f68b297143b4"
+  },
+  "bearing-walltrace-2": {
+    "names": [
+      "2-Echo-v002"
+    ],
+    "sha256": "a4d01ef89f2ecf45c8ba295655311a29c1143591db3d66024c676a465e8e4e46",
+    "parent": {
+      "legacy": "bearing-0-2-0",
+      "sha256": "0bd3c1e5b182835b0e7b2ca06b2d1e32a37272d511e64a2e6c93f68b297143b4"
+    }
+  },
+  "finish-1-3-4": {
+    "names": [
+      "2-Endgame-v003"
+    ],
+    "sha256": "78d7b7e3adf450ec772a7e97ed8d948cd4392668ee81b146718bb72459361d79"
+  },
+  "finish-trail": {
+    "names": [
+      "2-Endgame-v004"
+    ],
+    "sha256": "1e525ddafa60446b9394a73e1915fdf77d5b1a54244239fd3566dbb10e27bdec",
+    "parent": {
+      "legacy": "finish-0-0-2",
+      "sha256": "4c6bcdb851ef8a500e48fc1529b4b70476c1f1ec70667c71fae0ee22a4ffdd85"
+    }
+  },
+  "handover-contact-60": {
+    "names": [
+      "2-Endgame-v005"
+    ],
+    "sha256": "ec466c5f7b401d9fe227cabfdce5a07f852af198f11fb4bc9716be24019f16f0",
+    "parent": {
+      "legacy": "handover-5-0-0-0",
+      "sha256": "b3955b998167ac1acdeb4ab8f03be424cd8ad3c88cded000a371487d83f882f2"
+    }
+  },
+  "handover-contact-78": {
+    "names": [
+      "2-Endgame-v006"
+    ],
+    "sha256": "4e6f1526e61883cf4fba77b8a1c65c29daf192668860c6119773a38484a146ba",
+    "parent": {
+      "legacy": "handover-5-0-0-0",
+      "sha256": "b3955b998167ac1acdeb4ab8f03be424cd8ad3c88cded000a371487d83f882f2"
+    }
+  },
+  "kuansong_2026_11_24_v44": {
+    "names": [
+      "4+-Orbit-v001",
+      "3-Orbit-v001"
+    ],
+    "sha256": "e4a9be17116cbb4a39b8ba5a709116831e84d70739f4282d214f75bb8cdec44b"
+  },
+  "kuansong_2026_11_25_v60": {
+    "names": [
+      "3-Orbit-v002",
+      "4+-Orbit-v002"
+    ],
+    "sha256": "9c7179f6501bd957aa34d399a48f796a26517bf426af8a144841514c616df89a"
+  },
+  "kuansong_v44.1": {
+    "names": [
+      "4+-Orbit-v003",
+      "3-Orbit-v003"
+    ],
+    "sha256": "bd82f7910eae7ec724e0ab0e57db4e855b0fb63426188d3826ddd59c8351d987",
+    "parent": {
+      "legacy": "kuansong_2026_11_24_v44",
+      "sha256": "e4a9be17116cbb4a39b8ba5a709116831e84d70739f4282d214f75bb8cdec44b"
+    }
+  },
+  "kuansong_v60.1": {
+    "names": [
+      "3-Orbit-v004",
+      "4+-Orbit-v004"
+    ],
+    "sha256": "e2f326c73dfb930ae93aab1a14372d827c0919f83373dffe3190ddcc0685ef34",
+    "parent": {
+      "legacy": "kuansong_2026_11_25_v60",
+      "sha256": "9c7179f6501bd957aa34d399a48f796a26517bf426af8a144841514c616df89a"
+    }
+  }
+}

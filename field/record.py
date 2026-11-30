@@ -1,6 +1,9 @@
 import json
 import sqlite3
 
+SEND_UNKNOWN = "最后一次发送结果未知"
+WAIT_FOR_PROMPT = "等待裁判确认新的行动机会"
+
 
 class Journal:
     def __init__(self, path):
@@ -13,6 +16,7 @@ class Journal:
           CREATE TABLE IF NOT EXISTS actions (
             seq INTEGER PRIMARY KEY, view TEXT NOT NULL, response TEXT, receipt TEXT);
           CREATE TABLE IF NOT EXISTS session (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+          CREATE TABLE IF NOT EXISTS superseded_sends (seq INTEGER PRIMARY KEY, advanced_at INTEGER NOT NULL);
         """)
 
     def flag(self, key, default=""):
@@ -29,8 +33,11 @@ class Journal:
                                   (source,json.dumps(event,ensure_ascii=False)))
             return cur.lastrowid if cur.rowcount else None
 
-    def start(self, view):
+    def start(self, view, supersedes=None):
         with self.db:
+            if supersedes is not None:
+                self.db.execute("INSERT INTO superseded_sends VALUES (?,?)",(supersedes,view["event_id"]))
+                self.db.execute("UPDATE session SET value='' WHERE key='paused'")
             self.db.execute("INSERT INTO actions(seq,view) VALUES (?,?)",
                             (view["event_id"],json.dumps(view,ensure_ascii=False)))
 

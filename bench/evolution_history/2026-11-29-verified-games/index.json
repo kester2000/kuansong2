@@ -1,0 +1,964 @@
+{
+  "league_games_by_size": {
+    "2": 36932,
+    "3": 2778,
+    "4": 2778,
+    "8": 320
+  },
+  "rounds": {
+    ".": [
+      {
+        "generation": 1,
+        "games": {
+          "2": 440,
+          "3": 44,
+          "4": 44
+        },
+        "winner": "initiative-3-0-0"
+      },
+      {
+        "generation": 2,
+        "games": {
+          "2": 440,
+          "3": 44,
+          "4": 44
+        },
+        "winner": "initiative-2-0-0"
+      },
+      {
+        "generation": 3,
+        "games": {
+          "2": 440,
+          "3": 44,
+          "4": 44
+        },
+        "winner": "kuansong_v72.1"
+      },
+      {
+        "generation": 4,
+        "games": {
+          "2": 440,
+          "3": 44,
+          "4": 44
+        },
+        "winner": "finish-1-0-3"
+      },
+      {
+        "generation": 5,
+        "games": {
+          "2": 440,
+          "3": 44,
+          "4": 44
+        },
+        "winner": "bearing-0-2-0"
+      },
+      {
+        "generation": 6,
+        "games": {
+          "2": 440,
+          "3": 44,
+          "4": 44
+        },
+        "winner": "initiative-3-3-1"
+      },
+      {
+        "generation": 7,
+        "games": {
+          "2": 440,
+          "3": 44,
+          "4": 44
+        },
+        "winner": "initiative-3-0-2"
+      },
+      {
+        "generation": 8,
+        "games": {
+          "2": 440,
+          "3": 44,
+          "4": 44
+        },
+        "winner": "kuansong_v72.1"
+      },
+      {
+        "generation": 9,
+        "games": {
+          "2": 440,
+          "3": 44,
+          "4": 44
+        },
+        "winner": "bearing-2-4-4"
+      },
+      {
+        "generation": 10,
+        "games": {
+          "2": 440,
+          "3": 44,
+          "4": 44
+        },
+        "winner": "bearing-2-4-3"
+      },
+      {
+        "generation": 11,
+        "games": {
+          "2": 440,
+          "3": 44,
+          "4": 44
+        },
+        "winner": "bearing-3-4-4"
+      },
+      {
+        "generation": 12,
+        "games": {
+          "2": 440,
+          "3": 44,
+          "4": 44
+        },
+        "winner": "kuansong_v72.1"
+      },
+      {
+        "generation": 13,
+        "games": {
+          "2": 440,
+          "3": 44,
+          "4": 44
+        },
+        "winner": "finish-2-2-4"
+      },
+      {
+        "generation": 14,
+        "games": {
+          "2": 440,
+          "3": 44,
+          "4": 44
+        },
+        "winner": "initiative-3-3-2"
+      },
+      {
+        "generation": 15,
+        "games": {
+          "2": 440,
+          "3": 44,
+          "4": 44
+        },
+        "winner": "finish-2-2-4"
+      },
+      {
+        "generation": 16,
+        "games": {
+          "2": 440,
+          "3": 44,
+          "4": 44
+        },
+        "winner": "kuansong_2026_11_27_v72"
+      },
+      {
+        "generation": 17,
+        "games": {
+          "2": 440,
+          "3": 44,
+          "4": 44
+        },
+        "winner": "bearing-3-4-2"
+      },
+      {
+        "generation": 18,
+        "games": {
+          "2": 440,
+          "3": 44,
+          "4": 44
+        },
+        "winner": "finish-4-2-4"
+      },
+      {
+        "generation": 19,
+        "games": {
+          "2": 440,
+          "3": 44,
+          "4": 44
+        },
+        "winner": "bearing-4-4-3"
+      },
+      {
+        "generation": 20,
+        "games": {
+          "2": 440,
+          "3": 44,
+          "4": 44
+        },
+        "winner": "bearing-4-4-3"
+      },
+      {
+        "generation": 21,
+        "games": {
+          "2": 440,
+          "3": 44,
+          "4": 44
+        },
+        "winner": "finish-2-2-4"
+      },
+      {
+        "generation": 22,
+        "games": {
+          "2": 440,
+          "3": 44,
+          "4": 44
+        },
+        "winner": "kuansong_v72.1"
+      },
+      {
+        "generation": 23,
+        "games": {
+          "2": 440,
+          "3": 44,
+          "4": 44
+        },
+        "winner": "finish-4-3-4"
+      },
+      {
+        "generation": 24,
+        "games": {
+          "2": 440,
+          "3": 44,
+          "4": 44
+        },
+        "winner": "initiative-4-1-3"
+      },
+      {
+        "generation": 25,
+        "games": {
+          "2": 440,
+          "3": 44,
+          "4": 44
+        },
+        "winner": "bearing-3-3-0"
+      },
+      {
+        "generation": 26,
+        "games": {
+          "2": 440,
+          "3": 44,
+          "4": 44
+        },
+        "winner": "bearing-3-3-0"
+      }
+    ],
+    "mixed-finals": [
+      {
+        "generation": 1,
+        "games": {
+          "2": 528,
+          "3": 48,
+          "4": 48
+        },
+        "winner": "bearing-0-2-0"
+      },
+      {
+        "generation": 2,
+        "games": {
+          "2": 528,
+          "3": 48,
+          "4": 48
+        },
+        "winner": "kuansong_v44.1"
+      },
+      {
+        "generation": 4,
+        "games": {
+          "2": 528,
+          "3": 48,
+          "4": 48
+        },
+        "winner": "bearing-0-2-0"
+      },
+      {
+        "generation": 6,
+        "games": {
+          "2": 528,
+          "3": 48,
+          "4": 48
+        },
+        "winner": "kuansong_v72.1"
+      },
+      {
+        "generation": 7,
+        "games": {
+          "2": 528,
+          "3": 48,
+          "4": 48
+        },
+        "winner": "kuansong_v60.1"
+      },
+      {
+        "generation": 9,
+        "games": {
+          "2": 528,
+          "3": 48,
+          "4": 48
+        },
+        "winner": "initiative-4-4-2"
+      },
+      {
+        "generation": 10,
+        "games": {
+          "2": 528,
+          "3": 48,
+          "4": 48
+        },
+        "winner": "kuansong_v72.1"
+      },
+      {
+        "generation": 12,
+        "games": {
+          "2": 528,
+          "3": 48,
+          "4": 48
+        },
+        "winner": "bearing-3-4-4"
+      },
+      {
+        "generation": 15,
+        "games": {
+          "2": 528,
+          "3": 48,
+          "4": 48
+        },
+        "winner": "kuansong_v44.1"
+      },
+      {
+        "generation": 16,
+        "games": {
+          "2": 528,
+          "3": 48,
+          "4": 48
+        },
+        "winner": "bearing-4-4-2"
+      },
+      {
+        "generation": 18,
+        "games": {
+          "2": 528,
+          "3": 48,
+          "4": 48
+        },
+        "winner": "finish-2-2-4"
+      },
+      {
+        "generation": 19,
+        "games": {
+          "2": 528,
+          "3": 48,
+          "4": 48
+        },
+        "winner": "bearing-3-3-1"
+      },
+      {
+        "generation": 21,
+        "games": {
+          "2": 528,
+          "3": 48,
+          "4": 48
+        },
+        "winner": "bearing-4-4-3"
+      },
+      {
+        "generation": 23,
+        "games": {
+          "2": 528,
+          "3": 48,
+          "4": 48
+        },
+        "winner": "kuansong_2026_11_24_v44"
+      },
+      {
+        "generation": 25,
+        "games": {
+          "2": 528,
+          "3": 48,
+          "4": 48
+        },
+        "winner": "finish-0-3-4"
+      },
+      {
+        "generation": 26,
+        "games": {
+          "2": 528,
+          "3": 48,
+          "4": 48
+        },
+        "winner": "finish-3-3-3"
+      }
+    ],
+    "handover-island": [
+      {
+        "generation": 1,
+        "games": {
+          "2": 630,
+          "3": 45,
+          "4": 45
+        },
+        "winner": "handover-1-0-0-0"
+      },
+      {
+        "generation": 2,
+        "games": {
+          "2": 630,
+          "3": 45,
+          "4": 45
+        },
+        "winner": "kuansong_2026_11_25_v60"
+      },
+      {
+        "generation": 3,
+        "games": {
+          "2": 630,
+          "3": 45,
+          "4": 45
+        },
+        "winner": "handover-1-0-0-0"
+      },
+      {
+        "generation": 4,
+        "games": {
+          "2": 630,
+          "3": 45,
+          "4": 45
+        },
+        "winner": "handover-3-0-0-0"
+      },
+      {
+        "generation": 5,
+        "games": {
+          "2": 630,
+          "3": 45,
+          "4": 45
+        },
+        "winner": "handover-1-0-0-0"
+      },
+      {
+        "generation": 6,
+        "games": {
+          "2": 630,
+          "3": 45,
+          "4": 45
+        },
+        "winner": "handover-1-0-0-0"
+      },
+      {
+        "generation": 7,
+        "games": {
+          "2": 630,
+          "3": 45,
+          "4": 45
+        },
+        "winner": "handover-3-4-4-0"
+      },
+      {
+        "generation": 8,
+        "games": {
+          "2": 630,
+          "3": 45,
+          "4": 45
+        },
+        "winner": "handover-1-4-3-4"
+      },
+      {
+        "generation": 9,
+        "games": {
+          "2": 630,
+          "3": 45,
+          "4": 45
+        },
+        "winner": "handover-3-4-3-4"
+      },
+      {
+        "generation": 10,
+        "games": {
+          "2": 630,
+          "3": 45,
+          "4": 45
+        },
+        "winner": "initiative-4-1-4"
+      }
+    ],
+    "all-islands": [
+      {
+        "generation": 1,
+        "games": {
+          "2": 1224,
+          "3": 72,
+          "4": 72,
+          "8": 80
+        },
+        "winner": "kuansong_v44.1"
+      },
+      {
+        "generation": 2,
+        "games": {
+          "2": 3024,
+          "3": 112,
+          "4": 112,
+          "8": 80
+        },
+        "winner": "bearing-public-catalog"
+      },
+      {
+        "generation": 3,
+        "games": {
+          "2": 6496,
+          "3": 232,
+          "4": 232,
+          "8": 160
+        },
+        "winner": "kuansong_v44.1"
+      }
+    ]
+  },
+  "gates": {
+    "nov29-adaptation-v72": {
+      "seeds": 256,
+      "games": 768,
+      "mean_gain": 3.90625,
+      "by_matchup": {
+        "head_to_head": 0,
+        "same_opponents": 7.8125
+      },
+      "lower_995": -27.34375,
+      "changed_seeds": 3,
+      "pass_gate": false,
+      "candidate": "kuansong_v72.1",
+      "incumbent": "kuansong_2026_11_27_v72"
+    },
+    "archipelago-20261129/confirmation/catalog/size-2": {
+      "seeds": 192,
+      "games": 576,
+      "mean_gain": 5.208333333333333,
+      "by_matchup": {
+        "head_to_head": 0,
+        "same_opponents": 10.416666666666666
+      },
+      "lower_995": 0.0,
+      "changed_seeds": 1,
+      "pass_gate": false,
+      "candidate": "bearing-public-catalog",
+      "incumbent": "bearing-walltrace-2"
+    },
+    "archipelago-20261129/confirmation/contact-family/size-2": {
+      "seeds": 192,
+      "games": 576,
+      "mean_gain": 10.416666666666666,
+      "by_matchup": {
+        "head_to_head": 20.833333333333332,
+        "same_opponents": 0
+      },
+      "lower_995": 0.0,
+      "changed_seeds": 1,
+      "pass_gate": false,
+      "candidate": "handover-contact-60",
+      "incumbent": "handover-5-0-0-0"
+    },
+    "archipelago-20261129/confirmation/early/size-2": {
+      "seeds": 192,
+      "games": 576,
+      "mean_gain": -36.458333333333336,
+      "by_matchup": {
+        "head_to_head": -62.5,
+        "same_opponents": -10.416666666666666
+      },
+      "lower_995": -135.41666666666666,
+      "changed_seeds": 24,
+      "pass_gate": false,
+      "candidate": "bearing-0-2-0",
+      "incumbent": "kuansong_2026_11_27_v72"
+    },
+    "archipelago-20261129/confirmation/early/size-3": {
+      "seeds": 64,
+      "games": 384,
+      "mean_gain": -7.638020833333334,
+      "by_matchup": {
+        "head_to_head": -15.276041666666668,
+        "same_opponents": 0
+      },
+      "lower_995": -44.08072916666667,
+      "changed_seeds": 4,
+      "pass_gate": false,
+      "candidate": "kuansong_v44.1",
+      "incumbent": "kuansong_2026_11_25_v60"
+    },
+    "archipelago-20261129/confirmation/early/size-4": {
+      "seeds": 48,
+      "games": 384,
+      "mean_gain": 78.53385416666667,
+      "by_matchup": {
+        "head_to_head": 52.380208333333336,
+        "same_opponents": 104.6875
+      },
+      "lower_995": -88.609375,
+      "changed_seeds": 30,
+      "pass_gate": false,
+      "candidate": "initiative-2-0-0",
+      "incumbent": "kuansong_2026_11_24_v44"
+    },
+    "archipelago-20261129/confirmation/final/size-2": {
+      "seeds": 384,
+      "games": 1152,
+      "mean_gain": -26.041666666666668,
+      "by_matchup": {
+        "head_to_head": -72.91666666666667,
+        "same_opponents": 20.833333333333332
+      },
+      "lower_995": -93.75,
+      "changed_seeds": 43,
+      "pass_gate": false,
+      "candidate": "bearing-2-3-0",
+      "incumbent": "kuansong_2026_11_27_v72"
+    },
+    "archipelago-20261129/confirmation/final/size-3": {
+      "seeds": 128,
+      "games": 768,
+      "mean_gain": -11.010416666666668,
+      "by_matchup": {
+        "head_to_head": -7.296875000000004,
+        "same_opponents": -14.72395833333333
+      },
+      "lower_995": -136.62890625,
+      "changed_seeds": 112,
+      "pass_gate": false,
+      "candidate": "finish-3-3-3",
+      "incumbent": "kuansong_2026_11_25_v60"
+    },
+    "archipelago-20261129/confirmation/final/size-4": {
+      "seeds": 96,
+      "games": 768,
+      "mean_gain": 67.09635416666667,
+      "by_matchup": {
+        "head_to_head": -11.760416666666666,
+        "same_opponents": 145.953125
+      },
+      "lower_995": -27.734375,
+      "changed_seeds": 85,
+      "pass_gate": false,
+      "candidate": "bearing-3-3-0",
+      "incumbent": "kuansong_2026_11_24_v44"
+    },
+    "archipelago-20261129/confirmation/four-islands/size-2": {
+      "seeds": 384,
+      "games": 1152,
+      "mean_gain": 18.229166666666668,
+      "by_matchup": {
+        "head_to_head": -62.5,
+        "same_opponents": 98.95833333333333
+      },
+      "lower_995": -98.95833333333333,
+      "changed_seeds": 106,
+      "pass_gate": false,
+      "candidate": "handover-1-0-0-0",
+      "incumbent": "kuansong_2026_11_27_v72"
+    },
+    "archipelago-20261129/confirmation/four-islands/size-3": {
+      "seeds": 128,
+      "games": 768,
+      "mean_gain": 2.703125,
+      "by_matchup": {
+        "head_to_head": 6.09375,
+        "same_opponents": -0.6875
+      },
+      "lower_995": -2.401041666666667,
+      "changed_seeds": 3,
+      "pass_gate": false,
+      "candidate": "handover-1-0-0-0",
+      "incumbent": "kuansong_2026_11_25_v60"
+    },
+    "archipelago-20261129/confirmation/four-islands/size-4": {
+      "seeds": 96,
+      "games": 768,
+      "mean_gain": -2.6927083333333335,
+      "by_matchup": {
+        "head_to_head": -5.635416666666667,
+        "same_opponents": 0.25
+      },
+      "lower_995": -11.270833333333334,
+      "changed_seeds": 2,
+      "pass_gate": false,
+      "candidate": "handover-1-0-0-0",
+      "incumbent": "kuansong_2026_11_24_v44"
+    },
+    "archipelago-20261129/confirmation/joint-2/size-2": {
+      "seeds": 256,
+      "games": 768,
+      "mean_gain": -66.40625,
+      "by_matchup": {
+        "head_to_head": -140.625,
+        "same_opponents": 7.8125
+      },
+      "lower_995": -179.6875,
+      "changed_seeds": 48,
+      "pass_gate": false,
+      "candidate": "kuansong_v44.1",
+      "incumbent": "kuansong_2026_11_27_v72"
+    },
+    "archipelago-20261129/confirmation/joint-2/size-3": {
+      "seeds": 96,
+      "games": 576,
+      "mean_gain": 1.4236111111111107,
+      "by_matchup": {
+        "head_to_head": -3.6180555555555562,
+        "same_opponents": 6.465277777777778
+      },
+      "lower_995": -12.286458333333334,
+      "changed_seeds": 5,
+      "pass_gate": false,
+      "candidate": "handover-contact-78",
+      "incumbent": "kuansong_2026_11_25_v60"
+    },
+    "archipelago-20261129/confirmation/joint-2/size-4": {
+      "seeds": 64,
+      "games": 512,
+      "mean_gain": 81.4765625,
+      "by_matchup": {
+        "head_to_head": 154.5,
+        "same_opponents": 8.453125
+      },
+      "lower_995": -74.751953125,
+      "changed_seeds": 61,
+      "pass_gate": false,
+      "candidate": "handover-1-4-4-3",
+      "incumbent": "kuansong_2026_11_24_v44"
+    },
+    "archipelago-20261129/confirmation/joint-3/size-2": {
+      "seeds": 256,
+      "games": 768,
+      "mean_gain": -39.0625,
+      "by_matchup": {
+        "head_to_head": -78.125,
+        "same_opponents": 0
+      },
+      "lower_995": -152.34375,
+      "changed_seeds": 50,
+      "pass_gate": false,
+      "candidate": "kuansong_v44.1",
+      "incumbent": "kuansong_2026_11_27_v72"
+    },
+    "archipelago-20261129/confirmation/joint-3/size-3": {
+      "seeds": 96,
+      "games": 576,
+      "mean_gain": 0,
+      "by_matchup": {
+        "head_to_head": 0,
+        "same_opponents": 0
+      },
+      "lower_995": 0.0,
+      "changed_seeds": 0,
+      "pass_gate": false,
+      "candidate": "kuansong_2026_11_27_v72",
+      "incumbent": "kuansong_2026_11_25_v60"
+    },
+    "archipelago-20261129/confirmation/joint-3/size-4": {
+      "seeds": 64,
+      "games": 512,
+      "mean_gain": 10.951171875,
+      "by_matchup": {
+        "head_to_head": 24.55078125,
+        "same_opponents": -2.6484375
+      },
+      "lower_995": -61.09765625,
+      "changed_seeds": 35,
+      "pass_gate": false,
+      "candidate": "bearing-0-2-0",
+      "incumbent": "kuansong_2026_11_24_v44"
+    },
+    "archipelago-20261129/confirmation/original-tuned/size-3": {
+      "seeds": 128,
+      "games": 768,
+      "mean_gain": -1.884114583333333,
+      "by_matchup": {
+        "head_to_head": 4.1484375,
+        "same_opponents": -7.916666666666666
+      },
+      "lower_995": -15.026041666666666,
+      "changed_seeds": 5,
+      "pass_gate": false,
+      "candidate": "kuansong_v60.1",
+      "incumbent": "kuansong_2026_11_25_v60"
+    },
+    "archipelago-20261129/confirmation/original-tuned/size-4": {
+      "seeds": 96,
+      "games": 768,
+      "mean_gain": 1.3255208333333333,
+      "by_matchup": {
+        "head_to_head": 0.036458333333333336,
+        "same_opponents": 2.6145833333333335
+      },
+      "lower_995": 0.0,
+      "changed_seeds": 2,
+      "pass_gate": false,
+      "candidate": "kuansong_v44.1",
+      "incumbent": "kuansong_2026_11_24_v44"
+    },
+    "archipelago-20261129/confirmation/quiet-lead/size-2": {
+      "seeds": 256,
+      "games": 768,
+      "mean_gain": 15.625,
+      "by_matchup": {
+        "head_to_head": 31.25,
+        "same_opponents": 0
+      },
+      "lower_995": 0.0,
+      "changed_seeds": 2,
+      "pass_gate": false,
+      "candidate": "handover-scorebound",
+      "incumbent": "kuansong_v72.1"
+    },
+    "archipelago-20261129/confirmation/trail/size-2": {
+      "seeds": 256,
+      "games": 768,
+      "mean_gain": 0,
+      "by_matchup": {
+        "head_to_head": 0,
+        "same_opponents": 0
+      },
+      "lower_995": 0.0,
+      "changed_seeds": 0,
+      "pass_gate": false,
+      "candidate": "finish-trail",
+      "incumbent": "finish-0-0-2"
+    },
+    "archipelago-20261129/confirmation/wall-evidence/size-2": {
+      "seeds": 192,
+      "games": 576,
+      "mean_gain": -10.416666666666666,
+      "by_matchup": {
+        "head_to_head": -20.833333333333332,
+        "same_opponents": 0
+      },
+      "lower_995": -41.666666666666664,
+      "changed_seeds": 1,
+      "pass_gate": false,
+      "candidate": "bearing-walltrace-2",
+      "incumbent": "bearing-0-2-0"
+    },
+    "archipelago-20261129/confirmation/wall-evidence-four/size-2": {
+      "seeds": 128,
+      "games": 384,
+      "mean_gain": 0,
+      "by_matchup": {
+        "head_to_head": 0,
+        "same_opponents": 0
+      },
+      "lower_995": 0.0,
+      "changed_seeds": 0,
+      "pass_gate": false,
+      "candidate": "bearing-walltrace-4",
+      "incumbent": "bearing-0-4-0"
+    }
+  },
+  "late_stop_check": {
+    "inputs": {
+      "first_seed": 218020000,
+      "maps": 48,
+      "referee": "4cb01e3c8055e7a84ff5d1776ed9000dd78b00d09a51f0b596a756debccf72aa",
+      "plugin": "d93c50af775d91304ece5713b7f1d777498e584471fc5674a0b53cbea83297cd",
+      "renderer": "c038d234cc18a40e357dced7b136401198ef424a515a4bc0f3007423ff9c9b3d",
+      "fixture": "218c11976be010078fd23f06c5da50970f91d186e1e7cb22f69f00826fc041a4",
+      "versions": {
+        "kuansong_v72.1": "f943e23d576d487dd5f3d82119d0d7b4672333079b038b55ba768fb94de26afa",
+        "handover-scorebound": "dc8699e54ac30076a018b0474a06a86d507b87939f4a06403f154f493a530983"
+      }
+    },
+    "stats": {
+      "1": {
+        "pairs": 48,
+        "trigger_boards": 9,
+        "earlier": 8,
+        "later": 0,
+        "mean_rounds": [
+          11.541666666666666,
+          8.75
+        ],
+        "zero_sum_gain": 83.33333333333333,
+        "changed_outcomes": 2
+      },
+      "2": {
+        "pairs": 48,
+        "trigger_boards": 7,
+        "earlier": 7,
+        "later": 0,
+        "mean_rounds": [
+          7.270833333333333,
+          4.791666666666667
+        ],
+        "zero_sum_gain": 83.33333333333333,
+        "changed_outcomes": 2
+      }
+    },
+    "games": 192
+  },
+  "survivors": {
+    "initiative": [
+      "initiative-4-4-1",
+      "initiative-4-1-3"
+    ],
+    "bearing": [
+      "bearing-0-2-0",
+      "bearing-walltrace-2"
+    ],
+    "finish": [
+      "finish-1-3-4",
+      "finish-trail"
+    ],
+    "handover": [
+      "handover-contact-78",
+      "handover-contact-60"
+    ]
+  },
+  "stability": {
+    "initiative": {
+      "boards": 8,
+      "top_two_when_one_board_omitted": {
+        "initiative-4-4-1": 7,
+        "initiative-4-1-3": 8,
+        "initiative-4-1-4": 1
+      },
+      "second_over_third": 21.78333333333333
+    },
+    "bearing": {
+      "boards": 8,
+      "top_two_when_one_board_omitted": {
+        "bearing-3-3-0": 0,
+        "bearing-2-3-3": 0,
+        "bearing-2-3-0": 0,
+        "bearing-0-2-0": 8,
+        "bearing-walltrace-2": 7,
+        "bearing-0-4-0": 0,
+        "bearing-walltrace-4": 0,
+        "bearing-public-catalog": 1
+      },
+      "second_over_third": 30.300000000000004
+    },
+    "finish": {
+      "boards": 8,
+      "top_two_when_one_board_omitted": {
+        "finish-3-3-3": 0,
+        "finish-0-3-4": 1,
+        "finish-1-3-4": 8,
+        "finish-0-0-2": 0,
+        "finish-trail": 7
+      },
+      "second_over_third": 30.63125
+    },
+    "handover": {
+      "boards": 8,
+      "top_two_when_one_board_omitted": {
+        "handover-3-4-3-4": 0,
+        "handover-1-4-3-4": 0,
+        "handover-2-3-3-3": 1,
+        "handover-5-0-0-0": 1,
+        "handover-contact-60": 6,
+        "handover-contact-78": 8,
+        "handover-scorebound": 0
+      },
+      "second_over_third": 8.142113095238102
+    }
+  },
+  "binary_package_sha256": "c95fddf362426d1e83457cfadb61fb006da709e7a5d26d4ab0454c876f65c1f8",
+  "sha256": "b44908958541dc43182e0c5d1b35b0d3087d5a68115109a08314384a96337e20"
+}

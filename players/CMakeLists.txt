@@ -265,3 +265,108 @@ endforeach()
 if(KUANSONG_POPULATION)
     include("${KUANSONG_POPULATION}")
 endif()
+
+# All individuals share the compiled search. The league links three inherited
+# settings into each standalone binary and records the resulting digest.
+add_library(archipelago_seat STATIC EXCLUDE_FROM_ALL
+    long_night/kuansong_11_23.cpp long_night/kuansong_2026_11_24.cpp
+    long_night/kuansong_2026_11_25.cpp ${release_source}/champion.cpp ${release_source}/frozen.cpp)
+target_compile_features(archipelago_seat PRIVATE cxx_std_20)
+target_include_directories(archipelago_seat PRIVATE ../third_party ${release_source} ${release_source}/core)
+target_compile_options(archipelago_seat PRIVATE $<$<CXX_COMPILER_ID:GNU,Clang>:-O2>)
+target_compile_definitions(archipelago_seat PRIVATE ASTRA_TRACE_LAYERS KUANSONG_ARCHIPELAGO
+    KUANSONG_RULE_207
+    KUANSONG_ARENA KUANSONG_TRAITS=10555396 KUANSONG_LONG_TURN KUANSONG_ROLLING_FINISH
+    KUANSONG_OBSERVED_STOPS KUANSONG_SAMPLED_SETTLEMENT KUANSONG_SETTLEMENT_STEP)
+
+add_executable(kuansong_v72.1 EXCLUDE_FROM_ALL long_night/archipelago_profile.cpp)
+target_link_libraries(kuansong_v72.1 PRIVATE archipelago_seat)
+set_target_properties(kuansong_v72.1 PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/long_night")
+
+add_field_brain(kuansong_short_207 KUANSONG_RULE_207)
+foreach(version IN ITEMS 44 60)
+    set(target kuansong_v${version}.1)
+    add_evolution_strategy(${target} 10555396 kuansong_short_207)
+    target_compile_definitions(${target} PRIVATE KUANSONG_RULE_207 KUANSONG_MULTIPLAYER_207)
+endforeach()
+target_sources(kuansong_v60.1 PRIVATE long_night/kuansong_2026_11_25.cpp)
+target_compile_definitions(kuansong_v60.1 PRIVATE KUANSONG_OBSERVED_STOPS
+    KUANSONG_SAMPLED_SETTLEMENT KUANSONG_SETTLEMENT_STEP KUANSONG_DISCLOSED_HANDOVER)
+
+# Build this experimental family independently so previously locked binaries
+# and their shared archive can continue training during a new experiment.
+function(add_island_variant target parent definition)
+    get_target_property(sources ${parent} SOURCES)
+    add_library(${target} STATIC EXCLUDE_FROM_ALL ${sources})
+    foreach(prop IN ITEMS COMPILE_FEATURES INCLUDE_DIRECTORIES COMPILE_OPTIONS COMPILE_DEFINITIONS)
+        get_target_property(value ${parent} ${prop})
+        set_property(TARGET ${target} PROPERTY ${prop} "${value}")
+    endforeach()
+    target_compile_definitions(${target} PRIVATE ${definition})
+endfunction()
+add_island_variant(handover_seat archipelago_seat KUANSONG_HANDOVER_207)
+add_island_variant(contact_seat handover_seat KUANSONG_CONTACT_207)
+add_island_variant(public_edges_seat archipelago_seat KUANSONG_PUBLIC_EDGES_207)
+add_island_variant(public_catalog_seat public_edges_seat KUANSONG_PUBLIC_CATALOG_207)
+add_island_variant(trail_finish_seat archipelago_seat KUANSONG_TRAIL_FINISH_207)
+add_island_variant(score_bound_seat archipelago_seat KUANSONG_SCORE_BOUND_207)
+add_island_variant(outcome_finish_seat archipelago_seat KUANSONG_OUTCOME_FINISH)
+add_executable(2-Endgame-v007 EXCLUDE_FROM_ALL long_night/archipelago_profile.cpp)
+target_link_libraries(2-Endgame-v007 PRIVATE outcome_finish_seat)
+set_target_properties(2-Endgame-v007 PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/long_night")
+add_island_variant(consensus_finish_seat archipelago_seat KUANSONG_OUTCOME_CONSENSUS)
+add_executable(2-Endgame-v008 EXCLUDE_FROM_ALL long_night/archipelago_profile.cpp)
+target_link_libraries(2-Endgame-v008 PRIVATE consensus_finish_seat)
+set_target_properties(2-Endgame-v008 PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/long_night")
+add_island_variant(gate_return_seat consensus_finish_seat KUANSONG_GATE_RETURN)
+add_executable(2-Endgame-v009 EXCLUDE_FROM_ALL long_night/archipelago_profile.cpp)
+target_link_libraries(2-Endgame-v009 PRIVATE gate_return_seat)
+set_target_properties(2-Endgame-v009 PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/long_night")
+
+add_island_variant(quiet_continuation_seat trail_finish_seat KUANSONG_QUIET_CONTINUATION)
+add_executable(2-Endgame-v010 EXCLUDE_FROM_ALL long_night/archipelago_profile.cpp)
+target_compile_definitions(2-Endgame-v010 PRIVATE ISLAND_INITIATIVE=0 ISLAND_BEARING=0 ISLAND_FINISH=2)
+target_link_libraries(2-Endgame-v010 PRIVATE quiet_continuation_seat)
+set_target_properties(2-Endgame-v010 PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/long_night")
+add_executable(handover-scorebound EXCLUDE_FROM_ALL long_night/archipelago_profile.cpp)
+target_link_libraries(handover-scorebound PRIVATE score_bound_seat)
+set_target_properties(handover-scorebound PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/long_night")
+add_executable(finish-trail EXCLUDE_FROM_ALL long_night/archipelago_profile.cpp)
+target_compile_definitions(finish-trail PRIVATE ISLAND_INITIATIVE=0 ISLAND_BEARING=0 ISLAND_FINISH=2)
+target_link_libraries(finish-trail PRIVATE trail_finish_seat)
+set_target_properties(finish-trail PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/long_night")
+add_executable(bearing-public-catalog EXCLUDE_FROM_ALL long_night/archipelago_profile.cpp)
+target_compile_definitions(bearing-public-catalog PRIVATE ISLAND_INITIATIVE=0 ISLAND_BEARING=2 ISLAND_FINISH=0)
+target_link_libraries(bearing-public-catalog PRIVATE public_catalog_seat)
+set_target_properties(bearing-public-catalog PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/long_night")
+foreach(strength IN ITEMS 2 4)
+    set(target bearing-walltrace-${strength})
+    add_executable(${target} EXCLUDE_FROM_ALL long_night/archipelago_profile.cpp)
+    target_compile_definitions(${target} PRIVATE ISLAND_INITIATIVE=0 ISLAND_BEARING=${strength} ISLAND_FINISH=0)
+    target_link_libraries(${target} PRIVATE public_edges_seat)
+    set_target_properties(${target} PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/long_night")
+endforeach()
+foreach(percent IN ITEMS 60 78)
+    set(target handover-contact-${percent})
+    add_executable(${target} EXCLUDE_FROM_ALL long_night/archipelago_profile.cpp
+        long_night/handover_profile.cpp long_night/contact_profile.cpp)
+    target_compile_definitions(${target} PRIVATE KUANSONG_HANDOVER_207 KUANSONG_CONTACT_207
+        ISLAND_WALL_INFORMATION=5 ISLAND_CONTACT_PERCENT=${percent})
+    target_link_libraries(${target} PRIVATE contact_seat)
+    set_target_properties(${target} PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/long_night")
+endforeach()
+
+# The new names identify exact tournament ELFs, including the pre-tuning originals.
+set(active_catalog "${CMAKE_CURRENT_SOURCE_DIR}/../runtime/active_strategies.json")
+if(EXISTS "${active_catalog}")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${active_catalog}")
+    file(READ "${active_catalog}" roster)
+    string(REGEX MATCHALL "(2|3|4[+])-[A-Za-z]+-v[0-9]+" active_names "${roster}")
+    set(install_active python3 -m bench.install_active_strategies --output "${CMAKE_BINARY_DIR}/long_night")
+    add_custom_target(active_strategies COMMAND ${install_active}
+        WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/.." VERBATIM)
+    foreach(name IN LISTS active_names)
+        add_custom_target("${name}" COMMAND ${install_active} --name "${name}"
+            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/.." VERBATIM)
+    endforeach()
+endif()

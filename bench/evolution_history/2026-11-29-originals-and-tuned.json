@@ -1,0 +1,247 @@
+{
+  "referee": {
+    "source_archive_sha256": "6eb2e98dddf9c2d8326997893d56300c8b123e65f03dfef89acbb5f1a21b838d",
+    "source_file_count": 131,
+    "plugin_sha256": "d93c50af775d91304ece5713b7f1d777498e584471fc5674a0b53cbea83297cd",
+    "host_commit": "aca04e69f82d95d08c13546c9d9dd9fa51248f0d",
+    "compiler": "c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+  },
+  "entries": {
+    "kuansong_2026_11_27_v72": "7dd5cf2cda6f5241faf2a67d49f7ad34c9b704f326dc0d60bc8cb89b27ac0955",
+    "kuansong_v72.1": "f943e23d576d487dd5f3d82119d0d7b4672333079b038b55ba768fb94de26afa",
+    "kuansong_2026_11_25_v60": "9c7179f6501bd957aa34d399a48f796a26517bf426af8a144841514c616df89a",
+    "kuansong_v60.1": "e2f326c73dfb930ae93aab1a14372d827c0919f83373dffe3190ddcc0685ef34",
+    "kuansong_2026_11_24_v44": "e4a9be17116cbb4a39b8ba5a709116831e84d70739f4282d214f75bb8cdec44b",
+    "kuansong_v44.1": "bd82f7910eae7ec724e0ab0e57db4e855b0fb63426188d3826ddd59c8351d987"
+  },
+  "six_seat_rotations": [
+    {
+      "seed": 198000000,
+      "order": [
+        "kuansong_2026_11_27_v72",
+        "kuansong_v72.1",
+        "kuansong_2026_11_25_v60",
+        "kuansong_v60.1",
+        "kuansong_2026_11_24_v44",
+        "kuansong_v44.1"
+      ],
+      "raw": {
+        "1": -46,
+        "2": -57,
+        "3": 253,
+        "4": 173,
+        "5": 153,
+        "6": -64
+      }
+    },
+    {
+      "seed": 198000000,
+      "order": [
+        "kuansong_v72.1",
+        "kuansong_2026_11_25_v60",
+        "kuansong_v60.1",
+        "kuansong_2026_11_24_v44",
+        "kuansong_v44.1",
+        "kuansong_2026_11_27_v72"
+      ],
+      "raw": {
+        "1": -46,
+        "2": -57,
+        "3": 253,
+        "4": 173,
+        "5": 153,
+        "6": -64
+      }
+    },
+    {
+      "seed": 198000000,
+      "order": [
+        "kuansong_2026_11_25_v60",
+        "kuansong_v60.1",
+        "kuansong_2026_11_24_v44",
+        "kuansong_v44.1",
+        "kuansong_2026_11_27_v72",
+        "kuansong_v72.1"
+      ],
+      "raw": {
+        "1": -46,
+        "2": -57,
+        "3": 253,
+        "4": 173,
+        "5": 153,
+        "6": -64
+      }
+    },
+    {
+      "seed": 198000000,
+      "order": [
+        "kuansong_v60.1",
+        "kuansong_2026_11_24_v44",
+        "kuansong_v44.1",
+        "kuansong_2026_11_27_v72",
+        "kuansong_v72.1",
+        "kuansong_2026_11_25_v60"
+      ],
+      "raw": {
+        "1": -46,
+        "2": -57,
+        "3": 253,
+        "4": 173,
+        "5": 153,
+        "6": -64
+      }
+    },
+    {
+      "seed": 198000000,
+      "order": [
+        "kuansong_2026_11_24_v44",
+        "kuansong_v44.1",
+        "kuansong_2026_11_27_v72",
+        "kuansong_v72.1",
+        "kuansong_2026_11_25_v60",
+        "kuansong_v60.1"
+      ],
+      "raw": {
+        "1": -46,
+        "2": -57,
+        "3": 253,
+        "4": 173,
+        "5": 153,
+        "6": -64
+      }
+    },
+    {
+      "seed": 198000000,
+      "order": [
+        "kuansong_v44.1",
+        "kuansong_2026_11_27_v72",
+        "kuansong_v72.1",
+        "kuansong_2026_11_25_v60",
+        "kuansong_v60.1",
+        "kuansong_2026_11_24_v44"
+      ],
+      "raw": {
+        "1": -46,
+        "2": -57,
+        "3": 253,
+        "4": 173,
+        "5": 153,
+        "6": -64
+      }
+    },
+    {
+      "seed": 198000001,
+      "order": [
+        "kuansong_2026_11_27_v72",
+        "kuansong_v72.1",
+        "kuansong_2026_11_25_v60",
+        "kuansong_v60.1",
+        "kuansong_2026_11_24_v44",
+        "kuansong_v44.1"
+      ],
+      "raw": {
+        "1": -73,
+        "2": -44,
+        "3": 183,
+        "4": -63,
+        "5": 144,
+        "6": 253
+      }
+    },
+    {
+      "seed": 198000001,
+      "order": [
+        "kuansong_v72.1",
+        "kuansong_2026_11_25_v60",
+        "kuansong_v60.1",
+        "kuansong_2026_11_24_v44",
+        "kuansong_v44.1",
+        "kuansong_2026_11_27_v72"
+      ],
+      "raw": {
+        "1": -73,
+        "2": -44,
+        "3": 183,
+        "4": -63,
+        "5": 144,
+        "6": 253
+      }
+    },
+    {
+      "seed": 198000001,
+      "order": [
+        "kuansong_2026_11_25_v60",
+        "kuansong_v60.1",
+        "kuansong_2026_11_24_v44",
+        "kuansong_v44.1",
+        "kuansong_2026_11_27_v72",
+        "kuansong_v72.1"
+      ],
+      "raw": {
+        "1": -73,
+        "2": -44,
+        "3": 183,
+        "4": -63,
+        "5": 144,
+        "6": 253
+      }
+    },
+    {
+      "seed": 198000001,
+      "order": [
+        "kuansong_v60.1",
+        "kuansong_2026_11_24_v44",
+        "kuansong_v44.1",
+        "kuansong_2026_11_27_v72",
+        "kuansong_v72.1",
+        "kuansong_2026_11_25_v60"
+      ],
+      "raw": {
+        "1": -73,
+        "2": -44,
+        "3": 183,
+        "4": -63,
+        "5": 144,
+        "6": 253
+      }
+    },
+    {
+      "seed": 198000001,
+      "order": [
+        "kuansong_2026_11_24_v44",
+        "kuansong_v44.1",
+        "kuansong_2026_11_27_v72",
+        "kuansong_v72.1",
+        "kuansong_2026_11_25_v60",
+        "kuansong_v60.1"
+      ],
+      "raw": {
+        "1": -73,
+        "2": -44,
+        "3": 183,
+        "4": -63,
+        "5": 144,
+        "6": 253
+      }
+    },
+    {
+      "seed": 198000001,
+      "order": [
+        "kuansong_v44.1",
+        "kuansong_2026_11_27_v72",
+        "kuansong_v72.1",
+        "kuansong_2026_11_25_v60",
+        "kuansong_v60.1",
+        "kuansong_2026_11_24_v44"
+      ],
+      "raw": {
+        "1": -73,
+        "2": -44,
+        "3": 183,
+        "4": -63,
+        "5": 144,
+        "6": 253
+      }
+    }
+  ]
+}

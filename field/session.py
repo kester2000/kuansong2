@@ -11,6 +11,7 @@ from state.games.long_night.parser import canonical_turn_parts
 from field.media import enrich, settlement_images
 from field.clues import aligned_view, private_history
 from field.controls import Controls
+from field.record import SEND_UNKNOWN, WAIT_FOR_PROMPT
 from runtime.alert import alert
 
 
@@ -108,6 +109,7 @@ class Session:
         self.handle = self.stack.enter_context(player(self.config["player"]))
         self.table = Table(["self"])
         db = self.journal.db
+        skip_missing_before = 0
         for seq, body in db.execute("SELECT seq,frame FROM events WHERE seq>=? ORDER BY seq",(self.origin,)):
             record = json.loads(body)
             if seq == self.origin:
@@ -118,11 +120,16 @@ class Session:
             if not view:
                 continue
             row = db.execute("SELECT view,response,receipt FROM actions WHERE seq=?",(seq,)).fetchone()
-            if json.loads(body).get('historical') and not row:
+            if not row and (record.get('historical') or seq < skip_missing_before):
                 continue
-            if not row or not row[1] or not row[2]:
+            if not row or not row[1]:
                 self.journal.mark("paused","动作或回执待核对")
                 break
+            if row[2] is None:
+                advanced = db.execute("SELECT advanced_at FROM superseded_sends WHERE seq=?", (seq,)).fetchone()
+                skip_missing_before = advanced[0] if advanced else float("inf")
+                if not advanced and self.journal.flag("paused") in ("", SEND_UNKNOWN, WAIT_FOR_PROMPT, "动作或回执待核对", "历史缺口"):
+                    self.journal.mark("paused", SEND_UNKNOWN)
             reproduced = decide(self.handle,json.loads(row[0]))
             if reproduced != json.loads(row[1]):
                 self.journal.mark("paused","策略重放输出发生变化")
@@ -198,7 +205,26 @@ class Session:
             alert("本局房规超出默认规则",self.config.get("webhook"))
         self.table.ingest({**event,"id":seq})
         view = self.table.decision()
-        if replaying or not view or self.journal.flag("paused"):
+        if replaying or not view:
+            return
+        paused = self.journal.flag("paused")
+        supersedes = None
+        if paused == WAIT_FOR_PROMPT:
+            pending = self.journal.db.execute(
+                "SELECT a.seq,a.view FROM actions a LEFT JOIN superseded_sends s ON a.seq=s.seq "
+                "WHERE a.seq>=? AND a.receipt IS NULL AND a.response IS NOT NULL AND s.seq IS NULL "
+                "ORDER BY a.seq DESC LIMIT 1", (self.origin,)).fetchone()
+            if not pending:
+                return
+            old = json.loads(pending[1])
+            # A repeated reminder is not proof that the preceding move was accepted.
+            steps = re.findall(r"\[第\s*(\d+)\s*步\]", text)
+            progressed = (view["round"] == old["round"] and steps and "self" in mentions
+                          and "请继续行动" in text and int(steps[-1]) == view["step"] > old["step"])
+            if not (progressed or view["round"] > old["round"]):
+                return
+            supersedes = pending[0]
+        elif paused:
             return
         # A prompt triggers one action. Reconcile the independent private
         # stream first, including messages never pushed over the WebSocket.
@@ -222,7 +248,7 @@ class Session:
             if not missing or attempt or self.table.step:
                 break
             await asyncio.sleep(0.35)
-        self.journal.start(view)
+        self.journal.start(view, supersedes)
         try:
             response = decide(self.handle,view)
         except (OSError, ValueError, KeyError, TimeoutError):
@@ -232,7 +258,8 @@ class Session:
                 self.stack.close()
                 self.handle = self.stack.enter_context(player(self.config["player"]))
                 for old,expected in self.journal.db.execute(
-                        "SELECT view,response FROM actions WHERE seq>=? AND seq<? AND receipt IS NOT NULL ORDER BY seq",
+                        "SELECT view,response FROM actions WHERE seq>=? AND seq<? AND "
+                        "(receipt IS NOT NULL OR seq IN (SELECT seq FROM superseded_sends)) ORDER BY seq",
                         (self.origin,seq)):
                     if decide(self.handle,json.loads(old)) != json.loads(expected):
                         raise ValueError("strategy replay diverged")
@@ -248,6 +275,6 @@ class Session:
             else:
                 receipt = await driver.send_group(group,response["action"])
         except Exception:
-            self.journal.mark("paused","最后一次发送结果未知")
+            self.journal.mark("paused",SEND_UNKNOWN)
             raise
         self.journal.ack(seq,receipt)

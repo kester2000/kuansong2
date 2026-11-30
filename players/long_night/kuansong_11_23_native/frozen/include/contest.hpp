@@ -1,5 +1,8 @@
 #pragma once
 #include "pursuit.hpp"
+#ifdef KUANSONG_PUBLIC_CATALOG_207
+#include "public_catalog.hpp"
+#endif
 namespace night {
 // Continuation value after handing over the turn. Works in estimated win probability.
 // Estimates of the opponent's knowledge derive from the public trace in this hypothesis.
@@ -9,8 +12,20 @@ struct ContestMap {
     int margin,opponentExit=99,baseTiles=0;
     double riskExit=0,knowledge=0;
     float terminal[81]{},ifHeard[81]{};
+#ifdef KUANSONG_ARCHIPELAGO
+    bitset<81> bearingsAt[81];
+#endif
     vector<array<float,12>> guide;
+#ifdef KUANSONG_PUBLIC_CATALOG_207
+    Disclosure listener;
+    const Disclosure& publicHistory()const{return listener;}
+    ContestMap(const Scenario& s,const Record& rec,const bitset<81>& offsets):
+        s(s),r(rec),margin(score(s.w,s.board,0)-score(s.w,s.board,1)),listener(s.w.revealed){
+        listener.possible=offsets;
+#else
+    const Disclosure& publicHistory()const{return s.w.revealed;}
     ContestMap(const Scenario& s,const Record& rec):s(s),r(rec),margin(score(s.w,s.board,0)-score(s.w,s.board,1)){
+#endif
         for(int k=0;k<9;++k)baseTiles+=sizeOf(s.w.scored[0][k]);
         int exit=0;for(int p=0;p<81;++p)if(s.board.ground[p]==4)exit=p;
         opponentExit=s.enemyDistance[exit];
@@ -19,6 +34,13 @@ struct ContestMap {
         if(opponentExit<12)riskExit=(.20+.63*sqrt(seenExit)+.10*knowledge)*exp(-.12*(opponentExit-1));
         for(int p=0;p<81;++p){
             terminal[p]=estimate(p,false,margin);ifHeard[p]=estimate(p,true,margin);
+#ifdef KUANSONG_ARCHIPELAGO
+            if(archipelago::bearing){
+                auto compatible=publicHistory();
+                compatible.sound(p,s.enemyPos);
+                bearingsAt[p]=compatible.possible;
+            }
+#endif
         }
         guide.resize(s.go.size());
         for(int left=0;left<12;++left)for(int i=0;i<int(s.go.size());++i){
@@ -34,7 +56,7 @@ struct ContestMap {
         }
     }
     float estimate(int p,bool heard,int lead)const{
-        double pin=s.w.revealed.riskEstimate(p,s.enemyPos,heard);
+        double pin=publicHistory().riskEstimate(p,s.enemyPos,heard);
         int distance=s.enemyDistance[p];
         double reach=distance>11?.025:exp(-(.125-.040*knowledge)*distance);
         double danger=(.10+.87*pin)*reach;
@@ -51,6 +73,12 @@ struct Walker {
     uint64_t lo=0;unsigned hi=0;unsigned blocks=0;
     int bonus=0,newTiles=0;
     bool noise=false,emitted=false;
+#ifdef KUANSONG_ARCHIPELAGO
+    bitset<81> listenerOffsets;
+#endif
+#ifdef KUANSONG_PUBLIC_EDGES_207
+    int lastPublicDirection=-1;
+#endif
     uint64_t oddLo=0;unsigned oddHi=0;
     bool odd(int p)const{return p<64?bool((oddLo>>p)&1):bool((oddHi>>(p-64))&1);}
     bool saw(int p)const{return p<64?bool((lo>>p)&1):bool((hi>>(p-64))&1);}
@@ -64,7 +92,17 @@ struct MatchSearch {
     int totalDepth;
     MatchSearch(BeliefSearch& b):belief(b),rec(b.pl.rec),totalDepth(11-rec.requests){
         maps.reserve(b.boards.size());
+#ifdef KUANSONG_PUBLIC_CATALOG_207
+        PublicCatalog catalogue(b.pl.pool);
+        map<const State*,bitset<81>> cache;
+        for(const auto& scenario:b.boards){
+            auto [it,inserted]=cache.try_emplace(&scenario.w);
+            if(inserted)it->second=catalogue.offsets(scenario.w.revealed);
+            maps.emplace_back(scenario,rec,it->second);
+        }
+#else
         for(const auto& s:b.boards)maps.emplace_back(s,rec);
+#endif
     }
     float stop(const Walker& x,bool immediate=true)const{
         auto& m=maps[x.id];auto& s=m.s;int p=s.position(x.node);
@@ -74,6 +112,21 @@ struct MatchSearch {
         if(rec.pid==1&&rec.round==20)return lead>0?.999:lead<0?.001:.5;
         if(immediate&&x.bonus==0&&belief.enemyStayed&&rec.pid==1&&!rec.requests&&rec.fromStart)return lead>0?1:lead<0?0:.5;
         float base=x.noise?m.ifHeard[p]:m.terminal[p];
+#ifdef KUANSONG_ARCHIPELAGO
+        bool disclosed=x.noise;
+#ifdef KUANSONG_PUBLIC_EDGES_207
+        disclosed=disclosed || x.listenerOffsets!=m.publicHistory().possible;
+#endif
+        if(archipelago::bearing && disclosed){
+            // Retain every emitted bearing at its actual source, even after walking
+            // to a silent square. An additional identical bearing gives no new clue.
+            double before=max(size_t(1),m.publicHistory().possible.count());
+            double after=max(size_t(1),x.listenerOffsets.count());
+            double reach=exp(-.13*s.enemyDistance[p]);
+            double exposure=reach*(1/sqrt(after)-1/sqrt(before));
+            base=m.terminal[p]-.18*archipelago::bearing*exposure;
+        }
+#endif
         double scoreChange=.20*(tanh(lead/20.)-tanh(m.margin/20.));
         return clamp(float(base+scoreChange),.005f,.985f);
     }
@@ -92,14 +145,30 @@ struct MatchSearch {
             double wt=s.weight;
             for(int d=0;d<4;++d){
                 auto& a=options[d];int next=s.go[x.node][d];
+#ifdef KUANSONG_PUBLIC_EDGES_207
+                Walker nextWalker=x;
+                const int origin=s.position(x.node);
+                if(!s.nodes[x.node%s.baseCount].phase && s.board.edge[origin][d]<3)
+                    s.w.revealed.filterEdges(nextWalker.listenerOffsets,0,origin,d,x.lastPublicDirection==d,next<0);
+                nextWalker.lastPublicDirection=d;
+#endif
                 if(next<0){
                     double hint=.010/(1+.22*s.w.revealed.observed[0]);
                     if(rec.requests==0&&depth==0)hint=0;
+#ifdef KUANSONG_PUBLIC_EDGES_207
+                    a.terminal+=wt*(stop(nextWalker,false)+hint);continue;
+#else
                     a.terminal+=wt*(stop(x,false)+hint);continue;
+#endif
                 }
                 int q=s.position(next);
                 if(s.board.ground[q]==4){a.terminal+=wt;continue;}
-                Walker y=x;y.node=next;
+#ifdef KUANSONG_PUBLIC_EDGES_207
+                Walker y=nextWalker;
+#else
+                Walker y=x;
+#endif
+                y.node=next;
                 bool land=s.nodes[x.node%s.baseCount].phase!=2;
                 int tone=s.observed(next,x.node,x.odd(q));
                 if(land){
@@ -120,7 +189,12 @@ struct MatchSearch {
                     }
                     if(tone==GRASS||tone==WET||tone==BERRY){
                         // A first unmasked sound is public but does not disclose a bearing.
-                        if((s.w.revealed.everSound || x.emitted) && (rec.heart!=1 || (rec.requests+depth)%3!=0))y.noise=true;
+                        if((s.w.revealed.everSound || x.emitted) && (rec.heart!=1 || (rec.requests+depth)%3!=0)){
+                            y.noise=true;
+#ifdef KUANSONG_ARCHIPELAGO
+                            if(archipelago::bearing)y.listenerOffsets &= m.bearingsAt[q];
+#endif
+                        }
                         y.emitted=true;
                     }
                 }
@@ -146,6 +220,12 @@ struct MatchSearch {
     }
     void run(){
         vector<Walker> row;for(int i=0;i<int(maps.size());++i)row.push_back({i,maps[i].s.start});
+#ifdef KUANSONG_ARCHIPELAGO
+        for(auto& x:row)x.listenerOffsets=maps[x.id].publicHistory().possible;
+#endif
+#ifdef KUANSONG_PUBLIC_EDGES_207
+        for(auto& x:row)x.lastPublicDirection=rec.dash;
+#endif
         evaluate(row,totalDepth,0);
     }
 };

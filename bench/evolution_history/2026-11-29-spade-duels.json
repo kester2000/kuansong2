@@ -1,0 +1,4434 @@
+{
+  "finished_duels": 80,
+  "resolved_duels": 80,
+  "games": [
+    {
+      "origin": 1616,
+      "day": "2026-11-24",
+      "own": 1,
+      "scores": {
+        "0": 193,
+        "1": 35
+      },
+      "identity": "group_member_name",
+      "start": 1795533630,
+      "end": 1795533985,
+      "remarks": [],
+      "post_remarks": [
+        [
+          53,
+          "运气有点好，直接吃到逃生舱"
+        ]
+      ],
+      "history_covers_start": true,
+      "board": null,
+      "routes": null,
+      "receipts": [
+        {
+          "r": 1,
+          "s": 0,
+          "m": "左上上左左",
+          "hit": "上",
+          "terrain": "?..?.",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            47,
+            56,
+            75,
+            102,
+            148,
+            188
+          ],
+          "seconds": 4
+        },
+        {
+          "r": 1,
+          "s": 1,
+          "m": "",
+          "hit": "",
+          "terrain": "",
+          "stop": true,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [],
+          "seconds": 191
+        },
+        {
+          "r": 2,
+          "s": 0,
+          "m": "左上",
+          "hit": "",
+          "terrain": "?.",
+          "stop": true,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            233,
+            242
+          ],
+          "seconds": 198
+        },
+        {
+          "r": 2,
+          "s": 1,
+          "m": "下上上上下下下下右左上下",
+          "hit": "",
+          "terrain": "?W.?..?..?..",
+          "stop": true,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            258,
+            261,
+            263,
+            265,
+            267,
+            270,
+            273,
+            275,
+            278,
+            280,
+            282,
+            284
+          ],
+          "seconds": 256
+        },
+        {
+          "r": 3,
+          "s": 0,
+          "m": "左左",
+          "hit": "下",
+          "terrain": "?.",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            297,
+            304,
+            309
+          ],
+          "seconds": 292
+        },
+        {
+          "r": 3,
+          "s": 1,
+          "m": "下",
+          "hit": "下",
+          "terrain": "?",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            313,
+            315
+          ],
+          "seconds": 311
+        },
+        {
+          "r": 4,
+          "s": 0,
+          "m": "右上上上右",
+          "hit": "",
+          "terrain": "?.W?.",
+          "stop": false,
+          "capture": false,
+          "escape": true,
+          "trap": false,
+          "sound": [
+            3
+          ],
+          "move_seconds": [
+            329,
+            334,
+            339,
+            345,
+            346
+          ],
+          "seconds": 320
+        }
+      ],
+      "prompts": 16,
+      "differences_to_v72": {
+        "kuansong_2026_11_27_v72": [],
+        "kuansong_v72.1": [
+          {
+            "round": 2,
+            "step": 9,
+            "original": "右",
+            "candidate": "左",
+            "reason": "向左试走。按地形与公开步数，剩余 2 步内有路线可能抵达逃生舱或完成点杀。"
+          },
+          {
+            "round": 2,
+            "step": 10,
+            "original": "下",
+            "candidate": "上",
+            "reason": "向上探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。"
+          }
+        ],
+        "initiative-3-3-1": [
+          {
+            "round": 1,
+            "step": 0,
+            "original": "停止",
+            "candidate": "上",
+            "reason": "向上试走。按开局墙形和已走路线，约 100% 的候选允许这一方向，争取探索分并控制发声。"
+          },
+          {
+            "round": 2,
+            "step": 9,
+            "original": "右",
+            "candidate": "左",
+            "reason": "向左试走。按地形与公开步数，剩余 2 步内有路线可能抵达逃生舱或完成点杀。"
+          },
+          {
+            "round": 2,
+            "step": 10,
+            "original": "下",
+            "candidate": "上",
+            "reason": "向上探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。"
+          },
+          {
+            "round": 2,
+            "step": 12,
+            "original": "停止",
+            "candidate": "上",
+            "reason": "当回合仍有行动时间，多张相容图的逃生或捕捉路线共享这一步，走后再核对回执。"
+          },
+          {
+            "round": 3,
+            "step": 0,
+            "original": "下",
+            "candidate": "右",
+            "reason": "向右探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。"
+          },
+          {
+            "round": 3,
+            "step": 1,
+            "original": "下",
+            "candidate": "上",
+            "reason": "向上探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。"
+          }
+        ],
+        "bearing-0-2-0": [
+          {
+            "round": 2,
+            "step": 9,
+            "original": "右",
+            "candidate": "左",
+            "reason": "向左试走。按地形与公开步数，剩余 2 步内有路线可能抵达逃生舱或完成点杀。"
+          },
+          {
+            "round": 2,
+            "step": 10,
+            "original": "下",
+            "candidate": "上",
+            "reason": "向上探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。"
+          }
+        ],
+        "finish-3-0-4": [
+          {
+            "round": 1,
+            "step": 0,
+            "original": "停止",
+            "candidate": "上",
+            "reason": "向上试走。按开局墙形和已走路线，约 100% 的候选允许这一方向，争取探索分并控制发声。"
+          },
+          {
+            "round": 2,
+            "step": 0,
+            "original": "下",
+            "candidate": "上",
+            "reason": "向上探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。"
+          },
+          {
+            "round": 2,
+            "step": 9,
+            "original": "右",
+            "candidate": "左",
+            "reason": "向左试走。按地形与公开步数，剩余 2 步内有路线可能抵达逃生舱或完成点杀。"
+          },
+          {
+            "round": 2,
+            "step": 10,
+            "original": "下",
+            "candidate": "上",
+            "reason": "向上试走。按地形与公开步数，剩余 1 步内有路线可能抵达逃生舱或完成点杀。"
+          },
+          {
+            "round": 2,
+            "step": 12,
+            "original": "停止",
+            "candidate": "上",
+            "reason": "当回合仍有行动时间，多张相容图的逃生或捕捉路线共享这一步，走后再核对回执。"
+          },
+          {
+            "round": 3,
+            "step": 0,
+            "original": "下",
+            "candidate": "右",
+            "reason": "向右探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。"
+          },
+          {
+            "round": 3,
+            "step": 1,
+            "original": "下",
+            "candidate": "上",
+            "reason": "向上探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。"
+          }
+        ],
+        "handover-5-0-0-0": [
+          {
+            "round": 2,
+            "step": 9,
+            "original": "右",
+            "candidate": "左",
+            "reason": "向左试走。按地形与公开步数，剩余 2 步内有路线可能抵达逃生舱或完成点杀。"
+          },
+          {
+            "round": 2,
+            "step": 10,
+            "original": "下",
+            "candidate": "上",
+            "reason": "向上探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。"
+          }
+        ],
+        "handover-contact-60": [
+          {
+            "round": 2,
+            "step": 9,
+            "original": "右",
+            "candidate": "左",
+            "reason": "向左试走。按地形与公开步数，剩余 2 步内有路线可能抵达逃生舱或完成点杀。"
+          },
+          {
+            "round": 2,
+            "step": 10,
+            "original": "下",
+            "candidate": "上",
+            "reason": "向上探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。"
+          }
+        ],
+        "bearing-walltrace-2": [
+          {
+            "round": 2,
+            "step": 9,
+            "original": "右",
+            "candidate": "左",
+            "reason": "向左试走。按地形与公开步数，剩余 2 步内有路线可能抵达逃生舱或完成点杀。"
+          },
+          {
+            "round": 2,
+            "step": 10,
+            "original": "下",
+            "candidate": "上",
+            "reason": "向上探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。"
+          }
+        ],
+        "bearing-walltrace-4": [
+          {
+            "round": 2,
+            "step": 9,
+            "original": "右",
+            "candidate": "左",
+            "reason": "向左试走。按地形与公开步数，剩余 2 步内有路线可能抵达逃生舱或完成点杀。"
+          },
+          {
+            "round": 2,
+            "step": 10,
+            "original": "下",
+            "candidate": "上",
+            "reason": "向上探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。"
+          }
+        ],
+        "bearing-0-4-0": [
+          {
+            "round": 2,
+            "step": 9,
+            "original": "右",
+            "candidate": "左",
+            "reason": "向左试走。按地形与公开步数，剩余 2 步内有路线可能抵达逃生舱或完成点杀。"
+          },
+          {
+            "round": 2,
+            "step": 10,
+            "original": "下",
+            "candidate": "上",
+            "reason": "向上探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。"
+          }
+        ],
+        "bearing-public-catalog": [
+          {
+            "round": 2,
+            "step": 9,
+            "original": "右",
+            "candidate": "左",
+            "reason": "向左试走。按地形与公开步数，剩余 2 步内有路线可能抵达逃生舱或完成点杀。"
+          },
+          {
+            "round": 2,
+            "step": 10,
+            "original": "下",
+            "candidate": "上",
+            "reason": "向上探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。"
+          }
+        ],
+        "finish-0-0-2": [
+          {
+            "round": 2,
+            "step": 9,
+            "original": "右",
+            "candidate": "左",
+            "reason": "向左试走。按地形与公开步数，剩余 2 步内有路线可能抵达逃生舱或完成点杀。"
+          },
+          {
+            "round": 2,
+            "step": 10,
+            "original": "下",
+            "candidate": "上",
+            "reason": "向上探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。"
+          },
+          {
+            "round": 2,
+            "step": 12,
+            "original": "停止",
+            "candidate": "上",
+            "reason": "当回合仍有行动时间，多张相容图的逃生或捕捉路线共享这一步，走后再核对回执。"
+          },
+          {
+            "round": 3,
+            "step": 0,
+            "original": "下",
+            "candidate": "右",
+            "reason": "向右探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。"
+          },
+          {
+            "round": 3,
+            "step": 1,
+            "original": "下",
+            "candidate": "上",
+            "reason": "向上探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。"
+          }
+        ],
+        "finish-trail": [
+          {
+            "round": 2,
+            "step": 9,
+            "original": "右",
+            "candidate": "左",
+            "reason": "向左试走。按地形与公开步数，剩余 2 步内有路线可能抵达逃生舱或完成点杀。"
+          },
+          {
+            "round": 2,
+            "step": 10,
+            "original": "下",
+            "candidate": "上",
+            "reason": "向上探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。"
+          },
+          {
+            "round": 2,
+            "step": 12,
+            "original": "停止",
+            "candidate": "上",
+            "reason": "当回合仍有行动时间，多张相容图的逃生或捕捉路线共享这一步，走后再核对回执。"
+          },
+          {
+            "round": 3,
+            "step": 0,
+            "original": "下",
+            "candidate": "右",
+            "reason": "向右探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。"
+          },
+          {
+            "round": 3,
+            "step": 1,
+            "original": "下",
+            "candidate": "上",
+            "reason": "向上探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。"
+          }
+        ],
+        "handover-scorebound": [
+          {
+            "round": 2,
+            "step": 9,
+            "original": "右",
+            "candidate": "左",
+            "reason": "向左试走。按地形与公开步数，剩余 2 步内有路线可能抵达逃生舱或完成点杀。"
+          },
+          {
+            "round": 2,
+            "step": 10,
+            "original": "下",
+            "candidate": "上",
+            "reason": "向上探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。"
+          }
+        ]
+      }
+    },
+    {
+      "origin": 5986,
+      "day": "2026-11-28",
+      "own": 0,
+      "scores": {
+        "0": -47,
+        "1": 130
+      },
+      "identity": "group_member_name",
+      "start": 1795870196,
+      "end": 1795870722,
+      "remarks": [
+        [
+          113,
+          "就看撞的树篱还是墙了"
+        ],
+        [
+          261,
+          "应该是后花园吧"
+        ],
+        [
+          476,
+          "要赌吗"
+        ],
+        [
+          479,
+          "还是要赌"
+        ]
+      ],
+      "post_remarks": [
+        [
+          26,
+          "猜对了"
+        ]
+      ],
+      "history_covers_start": true,
+      "board": {
+        "start": [
+          [
+            6,
+            5
+          ],
+          [
+            5,
+            8
+          ]
+        ],
+        "end": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "portals": [
+          [
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              1
+            ],
+            true,
+            true
+          ],
+          [
+            [
+              7,
+              3
+            ],
+            [
+              9,
+              1
+            ],
+            true,
+            true
+          ],
+          [
+            [
+              7,
+              4
+            ],
+            [
+              9,
+              6
+            ],
+            true,
+            true
+          ]
+        ],
+        "exits": [
+          [
+            8,
+            2
+          ]
+        ],
+        "edges": {
+          "1,1": "ooxo",
+          "1,2": "xxox",
+          "1,3": "xoxx",
+          "1,4": "ooxx",
+          "1,5": "xoxx",
+          "1,6": "ooxx",
+          "1,7": "ooxx",
+          "1,8": "xxxo",
+          "1,9": "ooox",
+          "2,1": "ooox",
+          "2,2": "xxxx",
+          "2,3": "ooxo",
+          "2,4": "oooo",
+          "2,5": "oooo",
+          "2,6": "oooo",
+          "2,7": "oooo",
+          "2,8": "xxoo",
+          "2,9": "oooo",
+          "3,1": "oxox",
+          "3,2": "xoxo",
+          "3,3": "ooox",
+          "3,4": "ooxx",
+          "3,5": "ooxx",
+          "3,6": "ooxx",
+          "3,7": "ooxo",
+          "3,8": "xxox",
+          "3,9": "ooxo",
+          "4,1": "xoxo",
+          "4,2": "oooo",
+          "4,3": "oooo",
+          "4,4": "oooh",
+          "4,5": "oohh",
+          "4,6": "ooho",
+          "4,7": "ooox",
+          "4,8": "xoxo",
+          "4,9": "ooox",
+          "5,1": "oooo",
+          "5,2": "oooo",
+          "5,3": "oxoo",
+          "5,4": "oooh",
+          "5,5": "oohh",
+          "5,6": "ooho",
+          "5,7": "ooox",
+          "5,8": "ooxx",
+          "5,9": "ooxo",
+          "6,1": "oooo",
+          "6,2": "oxox",
+          "6,3": "xoxx",
+          "6,4": "ooxo",
+          "6,5": "oxoo",
+          "6,6": "oxox",
+          "6,7": "ooxo",
+          "6,8": "oxox",
+          "6,9": "ooxo",
+          "7,1": "oooo",
+          "7,2": "xxoo",
+          "7,3": "oooo",
+          "7,4": "oooo",
+          "7,5": "xxoo",
+          "7,6": "x?oo",
+          "7,7": "oooh",
+          "7,8": "xohh",
+          "7,9": "ooho",
+          "8,1": "oxox",
+          "8,2": "xoxx",
+          "8,3": "oxxo",
+          "8,4": "ooox",
+          "8,5": "x?x?",
+          "8,6": "?o?o",
+          "8,7": "oooo",
+          "8,8": "oooo",
+          "8,9": "oooo",
+          "9,1": "xooo",
+          "9,2": "oxox",
+          "9,3": "xxxx",
+          "9,4": "oox?",
+          "9,5": "?x?o",
+          "9,6": "oooo",
+          "9,7": "oooh",
+          "9,8": "oxhh",
+          "9,9": "ooho"
+        }
+      },
+      "routes": [
+        {
+          "round": 1,
+          "role": "宽松",
+          "moves": "上上",
+          "wall": "左",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "in_transit": [
+            0,
+            0,
+            0
+          ],
+          "other": [
+            5,
+            8
+          ],
+          "sounds": [],
+          "move_seconds": [
+            10,
+            13,
+            15
+          ]
+        },
+        {
+          "round": 1,
+          "role": "黑桃三",
+          "moves": "上",
+          "wall": "上",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              5,
+              8
+            ],
+            [
+              4,
+              8
+            ]
+          ],
+          "in_transit": [
+            0,
+            0
+          ],
+          "other": [
+            4,
+            5
+          ],
+          "sounds": [],
+          "move_seconds": [
+            144,
+            151
+          ]
+        },
+        {
+          "round": 2,
+          "role": "宽松",
+          "moves": "上下",
+          "wall": "左",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              4,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "in_transit": [
+            0,
+            0,
+            0
+          ],
+          "other": [
+            4,
+            8
+          ],
+          "sounds": [],
+          "move_seconds": [
+            160,
+            162,
+            165
+          ]
+        },
+        {
+          "round": 2,
+          "role": "黑桃三",
+          "moves": "",
+          "wall": "上",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              4,
+              8
+            ]
+          ],
+          "in_transit": [
+            0
+          ],
+          "other": [
+            4,
+            5
+          ],
+          "sounds": [],
+          "move_seconds": [
+            224
+          ]
+        },
+        {
+          "round": 3,
+          "role": "宽松",
+          "moves": "下下",
+          "wall": "下",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              5
+            ]
+          ],
+          "in_transit": [
+            0,
+            0,
+            0
+          ],
+          "other": [
+            4,
+            8
+          ],
+          "sounds": [],
+          "move_seconds": [
+            232,
+            234,
+            237
+          ]
+        },
+        {
+          "round": 3,
+          "role": "黑桃三",
+          "moves": "",
+          "wall": "上",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              4,
+              8
+            ]
+          ],
+          "in_transit": [
+            0
+          ],
+          "other": [
+            6,
+            5
+          ],
+          "sounds": [],
+          "move_seconds": [
+            279
+          ]
+        },
+        {
+          "round": 4,
+          "role": "宽松",
+          "moves": "左下右右上右上上上左下",
+          "wall": "",
+          "stop": true,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              6,
+              5
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              8,
+              7
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "in_transit": [
+            0,
+            0,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "other": [
+            4,
+            8
+          ],
+          "sounds": [
+            {
+              "step": 4,
+              "source": [
+                9,
+                6
+              ]
+            }
+          ],
+          "move_seconds": [
+            287,
+            289,
+            291,
+            294,
+            296,
+            299,
+            301,
+            303,
+            306,
+            310,
+            313
+          ]
+        },
+        {
+          "round": 4,
+          "role": "黑桃三",
+          "moves": "下下左上左下",
+          "wall": "下",
+          "stop": false,
+          "capture": true,
+          "escape": false,
+          "route": [
+            [
+              4,
+              8
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "in_transit": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "other": [
+            6,
+            6
+          ],
+          "sounds": [],
+          "move_seconds": [
+            486,
+            492,
+            494,
+            499,
+            504,
+            511,
+            514
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "r": 1,
+          "s": 0,
+          "m": "上上",
+          "hit": "左",
+          "terrain": "..",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            10,
+            13,
+            15
+          ],
+          "seconds": 5
+        },
+        {
+          "r": 1,
+          "s": 1,
+          "m": "上",
+          "hit": "上",
+          "terrain": ".",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            144,
+            151
+          ],
+          "seconds": 18
+        },
+        {
+          "r": 2,
+          "s": 0,
+          "m": "上下",
+          "hit": "左",
+          "terrain": "..",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            160,
+            162,
+            165
+          ],
+          "seconds": 157
+        },
+        {
+          "r": 2,
+          "s": 1,
+          "m": "",
+          "hit": "上",
+          "terrain": "",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            224
+          ],
+          "seconds": 167
+        },
+        {
+          "r": 3,
+          "s": 0,
+          "m": "下下",
+          "hit": "下",
+          "terrain": "..",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            232,
+            234,
+            237
+          ],
+          "seconds": 230
+        },
+        {
+          "r": 3,
+          "s": 1,
+          "m": "",
+          "hit": "上",
+          "terrain": "",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            279
+          ],
+          "seconds": 239
+        },
+        {
+          "r": 4,
+          "s": 0,
+          "m": "左下右右上右上上上左下",
+          "hit": "",
+          "terrain": ".W.W.......",
+          "stop": true,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [
+            4
+          ],
+          "move_seconds": [
+            287,
+            289,
+            291,
+            294,
+            296,
+            299,
+            301,
+            303,
+            306,
+            310,
+            313
+          ],
+          "seconds": 284
+        },
+        {
+          "r": 4,
+          "s": 1,
+          "m": "下下左上左下",
+          "hit": "下",
+          "terrain": "G.....",
+          "stop": false,
+          "capture": true,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            486,
+            492,
+            494,
+            499,
+            504,
+            511,
+            514
+          ],
+          "seconds": 319
+        }
+      ],
+      "prompts": 21,
+      "differences_to_v72": {
+        "kuansong_2026_11_27_v72": [],
+        "kuansong_v72.1": [],
+        "initiative-3-3-1": [],
+        "bearing-0-2-0": [],
+        "finish-3-0-4": [],
+        "handover-5-0-0-0": [
+          {
+            "round": 2,
+            "step": 2,
+            "original": "左",
+            "candidate": "停止",
+            "reason": "双方的公开轨迹支持我方得分领先；当前当轮制胜机会有限，暂时收步。"
+          },
+          {
+            "round": 3,
+            "step": 2,
+            "original": "下",
+            "candidate": "停止",
+            "reason": "双方的公开轨迹支持我方得分领先；当前当轮制胜机会有限，暂时收步。"
+          }
+        ],
+        "handover-contact-60": [
+          {
+            "round": 2,
+            "step": 2,
+            "original": "左",
+            "candidate": "停止",
+            "reason": "双方的公开轨迹支持我方得分领先；当前当轮制胜机会有限，暂时收步。"
+          },
+          {
+            "round": 3,
+            "step": 2,
+            "original": "下",
+            "candidate": "停止",
+            "reason": "双方的公开轨迹支持我方得分领先；当前当轮制胜机会有限，暂时收步。"
+          }
+        ],
+        "bearing-walltrace-2": [],
+        "bearing-walltrace-4": [],
+        "bearing-0-4-0": [],
+        "bearing-public-catalog": [],
+        "finish-0-0-2": [],
+        "finish-trail": [],
+        "handover-scorebound": []
+      }
+    },
+    {
+      "origin": 6060,
+      "day": "2026-11-28",
+      "own": 1,
+      "scores": {
+        "0": 158,
+        "1": -86
+      },
+      "identity": "group_member_name",
+      "start": 1795871668,
+      "end": 1795872078,
+      "remarks": [
+        [
+          36,
+          "很糟糕，开局全空"
+        ]
+      ],
+      "post_remarks": [
+        [
+          5,
+          "刚好没有下一个回合"
+        ],
+        [
+          46,
+          "这是我专门研究出来无伤抓树篱对手的招数"
+        ]
+      ],
+      "history_covers_start": true,
+      "board": {
+        "start": [
+          [
+            4,
+            3
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "end": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "portals": [
+          [
+            [
+              1,
+              4
+            ],
+            [
+              3,
+              6
+            ],
+            true,
+            true
+          ],
+          [
+            [
+              4,
+              9
+            ],
+            [
+              6,
+              7
+            ],
+            true,
+            true
+          ],
+          [
+            [
+              7,
+              1
+            ],
+            [
+              9,
+              3
+            ],
+            true,
+            true
+          ]
+        ],
+        "exits": [
+          [
+            9,
+            8
+          ]
+        ],
+        "edges": {
+          "1,1": "ooxo",
+          "1,2": "xooh",
+          "1,3": "xoho",
+          "1,4": "oooo",
+          "1,5": "x?o?",
+          "1,6": "oo?x",
+          "1,7": "ooxx",
+          "1,8": "xxxo",
+          "1,9": "ooox",
+          "2,1": "oooh",
+          "2,2": "oohh",
+          "2,3": "oohx",
+          "2,4": "o?x?",
+          "2,5": "?x?x",
+          "2,6": "ooxo",
+          "2,7": "oooo",
+          "2,8": "xxoo",
+          "2,9": "oooo",
+          "3,1": "oxoh",
+          "3,2": "ooho",
+          "3,3": "ooox",
+          "3,4": "?xxo",
+          "3,5": "xxoo",
+          "3,6": "ooox",
+          "3,7": "ooxo",
+          "3,8": "xxox",
+          "3,9": "oxxo",
+          "4,1": "xxox",
+          "4,2": "ooxo",
+          "4,3": "oooo",
+          "4,4": "xooh",
+          "4,5": "xohh",
+          "4,6": "ooho",
+          "4,7": "oxoo",
+          "4,8": "xoox",
+          "4,9": "xoxo",
+          "5,1": "xooo",
+          "5,2": "oooo",
+          "5,3": "oooo",
+          "5,4": "oooo",
+          "5,5": "oooo",
+          "5,6": "oooo",
+          "5,7": "xoox",
+          "5,8": "ooxx",
+          "5,9": "oxxo",
+          "6,1": "oooo",
+          "6,2": "oooo",
+          "6,3": "oxox",
+          "6,4": "ooxh",
+          "6,5": "oxhh",
+          "6,6": "ooho",
+          "6,7": "oxox",
+          "6,8": "o?xo",
+          "6,9": "xooo",
+          "7,1": "oooo",
+          "7,2": "oxoo",
+          "7,3": "x?oo",
+          "7,4": "oooo",
+          "7,5": "xxoo",
+          "7,6": "oooo",
+          "7,7": "xhoo",
+          "7,8": "?hoo",
+          "7,9": "oxoo",
+          "8,1": "ooox",
+          "8,2": "x?x?",
+          "8,3": "?o?o",
+          "8,4": "ooox",
+          "8,5": "xxxx",
+          "8,6": "ooxo",
+          "8,7": "hoo?",
+          "8,8": "hh?o",
+          "8,9": "xooo",
+          "9,1": "oox?",
+          "9,2": "?x?o",
+          "9,3": "oxoo",
+          "9,4": "oooo",
+          "9,5": "xxoo",
+          "9,6": "oooo",
+          "9,7": "ooox",
+          "9,8": "hxxx",
+          "9,9": "ooxx"
+        }
+      },
+      "routes": [
+        {
+          "round": 1,
+          "role": "黑桃三",
+          "moves": "右下下",
+          "wall": "右",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "in_transit": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "other": [
+            6,
+            6
+          ],
+          "sounds": [],
+          "move_seconds": [
+            67,
+            120,
+            185,
+            219
+          ]
+        },
+        {
+          "round": 1,
+          "role": "宽松",
+          "moves": "上左上",
+          "wall": "",
+          "stop": true,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              6,
+              6
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "in_transit": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "other": [
+            6,
+            4
+          ],
+          "sounds": [],
+          "move_seconds": [
+            225,
+            227,
+            230
+          ]
+        },
+        {
+          "round": 2,
+          "role": "黑桃三",
+          "moves": "上上左右右",
+          "wall": "左",
+          "stop": false,
+          "capture": true,
+          "escape": false,
+          "route": [
+            [
+              6,
+              4
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "in_transit": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "other": [
+            4,
+            5
+          ],
+          "sounds": [],
+          "move_seconds": [
+            375,
+            377,
+            378,
+            387,
+            388,
+            394
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "r": 1,
+          "s": 0,
+          "m": "右下下",
+          "hit": "右",
+          "terrain": "?..",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            67,
+            120,
+            185,
+            219
+          ],
+          "seconds": 4
+        },
+        {
+          "r": 1,
+          "s": 1,
+          "m": "上左上",
+          "hit": "",
+          "terrain": "?G.",
+          "stop": true,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            225,
+            227,
+            230
+          ],
+          "seconds": 222
+        },
+        {
+          "r": 2,
+          "s": 0,
+          "m": "上上左右右",
+          "hit": "左",
+          "terrain": "?..?.",
+          "stop": false,
+          "capture": true,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            375,
+            377,
+            378,
+            387,
+            388,
+            394
+          ],
+          "seconds": 240
+        }
+      ],
+      "prompts": 4,
+      "differences_to_v72": {
+        "kuansong_2026_11_27_v72": [],
+        "kuansong_v72.1": [],
+        "initiative-3-3-1": [],
+        "bearing-0-2-0": [],
+        "finish-3-0-4": [],
+        "handover-5-0-0-0": [],
+        "handover-contact-60": [],
+        "bearing-walltrace-2": [],
+        "bearing-walltrace-4": [],
+        "bearing-0-4-0": [],
+        "bearing-public-catalog": [],
+        "finish-0-0-2": [],
+        "finish-trail": [],
+        "handover-scorebound": []
+      }
+    },
+    {
+      "origin": 6100,
+      "day": "2026-11-28",
+      "own": 0,
+      "scores": {
+        "0": 33,
+        "1": 211
+      },
+      "identity": "group_member_name",
+      "start": 1795872187,
+      "end": 1795873762,
+      "remarks": [
+        [
+          102,
+          "但还是有可能是全空"
+        ],
+        [
+          156,
+          "也有可能啪了"
+        ],
+        [
+          168,
+          "先左，没撞就停"
+        ],
+        [
+          397,
+          "我感觉应该是进双竖了"
+        ],
+        [
+          505,
+          "缠绕A和捕鸟B"
+        ],
+        [
+          520,
+          "感觉有可能是这个二择"
+        ],
+        [
+          609,
+          "要不要小赌一下探路"
+        ],
+        [
+          703,
+          "我后手"
+        ],
+        [
+          709,
+          "坏了看不到按钮"
+        ],
+        [
+          1021,
+          "没按按钮"
+        ],
+        [
+          1167,
+          "哦宽松到逃生舱了"
+        ],
+        [
+          1173,
+          "等我按按钮呢"
+        ]
+      ],
+      "post_remarks": [
+        [
+          35,
+          "运到了，吃到了横树篱"
+        ],
+        [
+          65,
+          "宽松果然会把自己区块信息漏光"
+        ],
+        [
+          92,
+          "会尽量选择本区块的位置走，而不是冒险"
+        ]
+      ],
+      "history_covers_start": true,
+      "board": {
+        "start": [
+          [
+            8,
+            5
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "end": [
+          [
+            8,
+            3
+          ],
+          [
+            6,
+            8
+          ]
+        ],
+        "portals": [
+          [
+            [
+              4,
+              3
+            ],
+            [
+              6,
+              1
+            ],
+            true,
+            true
+          ],
+          [
+            [
+              7,
+              1
+            ],
+            [
+              9,
+              3
+            ],
+            true,
+            true
+          ],
+          [
+            [
+              7,
+              9
+            ],
+            [
+              9,
+              7
+            ],
+            true,
+            true
+          ]
+        ],
+        "exits": [
+          [
+            6,
+            8
+          ]
+        ],
+        "edges": {
+          "1,1": "xoxo",
+          "1,2": "oooo",
+          "1,3": "xoox",
+          "1,4": "ooxo",
+          "1,5": "xoox",
+          "1,6": "xoxo",
+          "1,7": "xooo",
+          "1,8": "oxoo",
+          "1,9": "ooox",
+          "2,1": "oooo",
+          "2,2": "oooo",
+          "2,3": "oxoo",
+          "2,4": "ooox",
+          "2,5": "ooxx",
+          "2,6": "ooxo",
+          "2,7": "ooox",
+          "2,8": "xxxx",
+          "2,9": "ooxo",
+          "3,1": "oooo",
+          "3,2": "ooox",
+          "3,3": "xxxo",
+          "3,4": "ooox",
+          "3,5": "oxxo",
+          "3,6": "ooox",
+          "3,7": "ooxo",
+          "3,8": "x?oo",
+          "3,9": "oooo",
+          "4,1": "oooo",
+          "4,2": "oxox",
+          "4,3": "xoxx",
+          "4,4": "ooxx",
+          "4,5": "xoxx",
+          "4,6": "ooxx",
+          "4,7": "ohxo",
+          "4,8": "?hoo",
+          "4,9": "oxoo",
+          "5,1": "ooox",
+          "5,2": "xxxx",
+          "5,3": "ooxo",
+          "5,4": "oooo",
+          "5,5": "oooo",
+          "5,6": "oooo",
+          "5,7": "hoo?",
+          "5,8": "hh?o",
+          "5,9": "xooo",
+          "6,1": "oxox",
+          "6,2": "xoxo",
+          "6,3": "ooox",
+          "6,4": "ooxx",
+          "6,5": "ooxx",
+          "6,6": "ooxx",
+          "6,7": "ooxx",
+          "6,8": "hxxx",
+          "6,9": "oxxo",
+          "7,1": "xoox",
+          "7,2": "ooxo",
+          "7,3": "oxoo",
+          "7,4": "oxox",
+          "7,5": "ooxo",
+          "7,6": "oooo",
+          "7,7": "oxoo",
+          "7,8": "xoox",
+          "7,9": "xoxo",
+          "8,1": "oxox",
+          "8,2": "ooxx",
+          "8,3": "xoxo",
+          "8,4": "xooo",
+          "8,5": "oooo",
+          "8,6": "oooo",
+          "8,7": "xoox",
+          "8,8": "ooxx",
+          "8,9": "oxxo",
+          "9,1": "xxoo",
+          "9,2": "ooox",
+          "9,3": "oxxo",
+          "9,4": "oooo",
+          "9,5": "oxoo",
+          "9,6": "oxox",
+          "9,7": "oxxx",
+          "9,8": "ooxo",
+          "9,9": "xooo"
+        }
+      },
+      "routes": [
+        {
+          "round": 1,
+          "role": "宽松",
+          "moves": "上",
+          "wall": "左",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              8,
+              5
+            ],
+            [
+              7,
+              5
+            ]
+          ],
+          "in_transit": [
+            0,
+            0
+          ],
+          "other": [
+            2,
+            6
+          ],
+          "sounds": [],
+          "move_seconds": [
+            9,
+            12
+          ]
+        },
+        {
+          "round": 1,
+          "role": "黑桃三",
+          "moves": "下",
+          "wall": "右",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "in_transit": [
+            0,
+            0
+          ],
+          "other": [
+            7,
+            5
+          ],
+          "sounds": [],
+          "move_seconds": [
+            199,
+            227
+          ]
+        },
+        {
+          "round": 2,
+          "role": "宽松",
+          "moves": "下下右",
+          "wall": "右",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              7,
+              5
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              9,
+              6
+            ]
+          ],
+          "in_transit": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "other": [
+            3,
+            6
+          ],
+          "sounds": [],
+          "move_seconds": [
+            235,
+            237,
+            240,
+            243
+          ]
+        },
+        {
+          "round": 2,
+          "role": "黑桃三",
+          "moves": "下",
+          "wall": "左",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "in_transit": [
+            0,
+            0
+          ],
+          "other": [
+            9,
+            6
+          ],
+          "sounds": [],
+          "move_seconds": [
+            617,
+            622
+          ]
+        },
+        {
+          "round": 3,
+          "role": "宽松",
+          "moves": "左左上",
+          "wall": "上",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              9,
+              6
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              8,
+              4
+            ]
+          ],
+          "in_transit": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "other": [
+            4,
+            6
+          ],
+          "sounds": [],
+          "move_seconds": [
+            630,
+            633,
+            635,
+            638
+          ]
+        },
+        {
+          "round": 3,
+          "role": "黑桃三",
+          "moves": "下右",
+          "wall": "上",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              7
+            ]
+          ],
+          "in_transit": [
+            0,
+            0,
+            0
+          ],
+          "other": [
+            8,
+            4
+          ],
+          "sounds": [],
+          "move_seconds": [
+            867,
+            875,
+            965
+          ]
+        },
+        {
+          "round": 4,
+          "role": "宽松",
+          "moves": "左",
+          "wall": "上",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              8,
+              4
+            ],
+            [
+              8,
+              3
+            ]
+          ],
+          "in_transit": [
+            0,
+            0
+          ],
+          "other": [
+            5,
+            7
+          ],
+          "sounds": [],
+          "move_seconds": [
+            973,
+            975
+          ]
+        },
+        {
+          "round": 4,
+          "role": "黑桃三",
+          "moves": "右右",
+          "wall": "",
+          "stop": true,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              5,
+              9
+            ]
+          ],
+          "in_transit": [
+            0,
+            0,
+            0
+          ],
+          "other": [
+            8,
+            3
+          ],
+          "sounds": [],
+          "move_seconds": [
+            1074,
+            1080
+          ]
+        },
+        {
+          "round": 5,
+          "role": "宽松",
+          "moves": "",
+          "wall": "上",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              8,
+              3
+            ]
+          ],
+          "in_transit": [
+            0
+          ],
+          "other": [
+            5,
+            9
+          ],
+          "sounds": [],
+          "move_seconds": [
+            1093
+          ]
+        },
+        {
+          "round": 5,
+          "role": "黑桃三",
+          "moves": "右下上左下上左左上左下上右下右右下右右右右下上上右上下下下",
+          "wall": "",
+          "stop": false,
+          "capture": false,
+          "escape": true,
+          "route": [
+            [
+              5,
+              9
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              6,
+              8
+            ]
+          ],
+          "in_transit": [
+            0,
+            0,
+            2,
+            1,
+            0,
+            0,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "other": [
+            8,
+            3
+          ],
+          "sounds": [
+            {
+              "step": 2,
+              "source": [
+                6,
+                1
+              ]
+            },
+            {
+              "step": 6,
+              "source": [
+                4,
+                3
+              ]
+            },
+            {
+              "step": 8,
+              "source": [
+                6,
+                1
+              ]
+            },
+            {
+              "step": 14,
+              "source": [
+                6,
+                1
+              ]
+            },
+            {
+              "step": 28,
+              "source": [
+                5,
+                8
+              ]
+            }
+          ],
+          "move_seconds": [
+            1394,
+            1399,
+            1408,
+            1410,
+            1454,
+            1456,
+            1466,
+            1468,
+            1476,
+            1477,
+            1478,
+            1484,
+            1486,
+            1488,
+            1495,
+            1498,
+            1502,
+            1547,
+            1548,
+            1550,
+            1552,
+            1553,
+            1555,
+            1556,
+            1558,
+            1560,
+            1562,
+            1564,
+            1565
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "r": 1,
+          "s": 0,
+          "m": "上",
+          "hit": "左",
+          "terrain": "?",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            9,
+            12
+          ],
+          "seconds": 5
+        },
+        {
+          "r": 1,
+          "s": 1,
+          "m": "下",
+          "hit": "右",
+          "terrain": "?",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            199,
+            227
+          ],
+          "seconds": 14
+        },
+        {
+          "r": 2,
+          "s": 0,
+          "m": "下下右",
+          "hit": "右",
+          "terrain": "?..",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            235,
+            237,
+            240,
+            243
+          ],
+          "seconds": 232
+        },
+        {
+          "r": 2,
+          "s": 1,
+          "m": "下",
+          "hit": "左",
+          "terrain": "?",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            617,
+            622
+          ],
+          "seconds": 245
+        },
+        {
+          "r": 3,
+          "s": 0,
+          "m": "左左上",
+          "hit": "上",
+          "terrain": "?..",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            630,
+            633,
+            635,
+            638
+          ],
+          "seconds": 628
+        },
+        {
+          "r": 3,
+          "s": 1,
+          "m": "下右",
+          "hit": "上",
+          "terrain": "?.",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            867,
+            875,
+            965
+          ],
+          "seconds": 641
+        },
+        {
+          "r": 4,
+          "s": 0,
+          "m": "左",
+          "hit": "上",
+          "terrain": "?",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            973,
+            975
+          ],
+          "seconds": 970
+        },
+        {
+          "r": 4,
+          "s": 1,
+          "m": "右右",
+          "hit": "",
+          "terrain": "?.",
+          "stop": true,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            1074,
+            1080
+          ],
+          "seconds": 977
+        },
+        {
+          "r": 5,
+          "s": 0,
+          "m": "",
+          "hit": "上",
+          "terrain": "",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            1093
+          ],
+          "seconds": 1090
+        },
+        {
+          "r": 5,
+          "s": 1,
+          "m": "右下上左下上左左上左下上右下右右下右右右右下上上右上下下下",
+          "hit": "",
+          "terrain": "?W.?.W?W.?..?W.?..?........G.",
+          "stop": false,
+          "capture": false,
+          "escape": true,
+          "trap": false,
+          "sound": [
+            2,
+            6,
+            8,
+            14,
+            28
+          ],
+          "move_seconds": [
+            1394,
+            1399,
+            1408,
+            1410,
+            1454,
+            1456,
+            1466,
+            1468,
+            1476,
+            1477,
+            1478,
+            1484,
+            1486,
+            1488,
+            1495,
+            1498,
+            1502,
+            1547,
+            1548,
+            1550,
+            1552,
+            1553,
+            1555,
+            1556,
+            1558,
+            1560,
+            1562,
+            1564,
+            1565
+          ],
+          "seconds": 1095
+        }
+      ],
+      "prompts": 13,
+      "differences_to_v72": {
+        "kuansong_2026_11_27_v72": [],
+        "kuansong_v72.1": [],
+        "initiative-3-3-1": [],
+        "bearing-0-2-0": [],
+        "finish-3-0-4": [],
+        "handover-5-0-0-0": [
+          {
+            "round": 2,
+            "step": 2,
+            "original": "右",
+            "candidate": "停止",
+            "reason": "双方的公开轨迹支持我方得分领先；当前当轮制胜机会有限，暂时收步。"
+          },
+          {
+            "round": 2,
+            "step": 3,
+            "original": "右",
+            "candidate": "停止",
+            "reason": "双方的公开轨迹支持我方得分领先；当前当轮制胜机会有限，暂时收步。"
+          },
+          {
+            "round": 3,
+            "step": 2,
+            "original": "上",
+            "candidate": "停止",
+            "reason": "双方的公开轨迹支持我方得分领先；当前当轮制胜机会有限，暂时收步。"
+          }
+        ],
+        "handover-contact-60": [
+          {
+            "round": 2,
+            "step": 2,
+            "original": "右",
+            "candidate": "停止",
+            "reason": "双方的公开轨迹支持我方得分领先；当前当轮制胜机会有限，暂时收步。"
+          },
+          {
+            "round": 2,
+            "step": 3,
+            "original": "右",
+            "candidate": "停止",
+            "reason": "双方的公开轨迹支持我方得分领先；当前当轮制胜机会有限，暂时收步。"
+          },
+          {
+            "round": 3,
+            "step": 2,
+            "original": "上",
+            "candidate": "停止",
+            "reason": "双方的公开轨迹支持我方得分领先；当前当轮制胜机会有限，暂时收步。"
+          }
+        ],
+        "bearing-walltrace-2": [],
+        "bearing-walltrace-4": [],
+        "bearing-0-4-0": [],
+        "bearing-public-catalog": [],
+        "finish-0-0-2": [],
+        "finish-trail": [],
+        "handover-scorebound": []
+      }
+    },
+    {
+      "origin": 6202,
+      "day": "2026-11-28",
+      "own": 1,
+      "scores": {
+        "0": -47,
+        "1": 133
+      },
+      "identity": "group_member_name",
+      "start": 1795874161,
+      "end": 1795874992,
+      "remarks": [
+        [
+          115,
+          "宽松在干嘛"
+        ],
+        [
+          129,
+          "没获得金币"
+        ]
+      ],
+      "post_remarks": [],
+      "history_covers_start": true,
+      "board": {
+        "start": [
+          [
+            6,
+            4
+          ],
+          [
+            1,
+            8
+          ]
+        ],
+        "end": [
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            7
+          ]
+        ],
+        "portals": [
+          [
+            [
+              4,
+              1
+            ],
+            [
+              6,
+              3
+            ],
+            true,
+            true
+          ]
+        ],
+        "exits": [
+          [
+            7,
+            2
+          ]
+        ],
+        "edges": {
+          "1,1": "ooxo",
+          "1,2": "?oox",
+          "1,3": "ooxx",
+          "1,4": "ooxo",
+          "1,5": "xxox",
+          "1,6": "ooxo",
+          "1,7": "oooo",
+          "1,8": "oxoo",
+          "1,9": "ooox",
+          "2,1": "ooox",
+          "2,2": "ooxx",
+          "2,3": "ooxo",
+          "2,4": "oooo",
+          "2,5": "xxoo",
+          "2,6": "oooo",
+          "2,7": "ooox",
+          "2,8": "xxxx",
+          "2,9": "ooxo",
+          "3,1": "oxox",
+          "3,2": "oxxo",
+          "3,3": "ooox",
+          "3,4": "oxxx",
+          "3,5": "xxxo",
+          "3,6": "oxox",
+          "3,7": "ooxo",
+          "3,8": "xxoo",
+          "3,9": "oooo",
+          "4,1": "xoxx",
+          "4,2": "xoxo",
+          "4,3": "oxoo",
+          "4,4": "xxoo",
+          "4,5": "xooo",
+          "4,6": "xxox",
+          "4,7": "ooxo",
+          "4,8": "xooo",
+          "4,9": "ooox",
+          "5,1": "oxox",
+          "5,2": "ooxx",
+          "5,3": "xoxo",
+          "5,4": "xxoo",
+          "5,5": "oooo",
+          "5,6": "xxoo",
+          "5,7": "oooh",
+          "5,8": "oohh",
+          "5,9": "ooho",
+          "6,1": "xooo",
+          "6,2": "oxox",
+          "6,3": "oxxo",
+          "6,4": "xxoo",
+          "6,5": "oxoo",
+          "6,6": "xxoo",
+          "6,7": "oxoh",
+          "6,8": "oohh",
+          "6,9": "ooho",
+          "7,1": "ooox",
+          "7,2": "xhxx",
+          "7,3": "xoxo",
+          "7,4": "xoox",
+          "7,5": "xoxo",
+          "7,6": "xoox",
+          "7,7": "xoxo",
+          "7,8": "oooo",
+          "7,9": "oooo",
+          "8,1": "oxoo",
+          "8,2": "hho?",
+          "8,3": "oh?o",
+          "8,4": "ooox",
+          "8,5": "ooxx",
+          "8,6": "ooxo",
+          "8,7": "oooo",
+          "8,8": "oooo",
+          "8,9": "oxoo",
+          "9,1": "xooo",
+          "9,2": "h?oo",
+          "9,3": "hoox",
+          "9,4": "ooxo",
+          "9,5": "oxox",
+          "9,6": "ooxo",
+          "9,7": "oooo",
+          "9,8": "ooox",
+          "9,9": "xoxo"
+        }
+      },
+      "routes": [
+        {
+          "round": 1,
+          "role": "黑桃三",
+          "moves": "左上",
+          "wall": "",
+          "stop": true,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              6,
+              4
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              6,
+              3
+            ]
+          ],
+          "in_transit": [
+            0,
+            2,
+            1
+          ],
+          "other": [
+            1,
+            8
+          ],
+          "sounds": [],
+          "move_seconds": [
+            47,
+            79
+          ]
+        },
+        {
+          "round": 1,
+          "role": "宽松",
+          "moves": "上上上",
+          "wall": "",
+          "stop": true,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              1,
+              8
+            ],
+            [
+              9,
+              8
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "in_transit": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "other": [
+            6,
+            3
+          ],
+          "sounds": [],
+          "move_seconds": [
+            93,
+            96,
+            98
+          ]
+        },
+        {
+          "round": 2,
+          "role": "黑桃三",
+          "moves": "上下左下右右上上",
+          "wall": "上",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              6,
+              3
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "in_transit": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "other": [
+            7,
+            8
+          ],
+          "sounds": [],
+          "move_seconds": [
+            143,
+            292,
+            297,
+            317,
+            331,
+            337,
+            344,
+            350,
+            355
+          ]
+        },
+        {
+          "round": 2,
+          "role": "宽松",
+          "moves": "下",
+          "wall": "",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              7,
+              8
+            ],
+            [
+              8,
+              8
+            ]
+          ],
+          "in_transit": [
+            0,
+            0
+          ],
+          "other": [
+            4,
+            2
+          ],
+          "sounds": [],
+          "move_seconds": [
+            360
+          ]
+        },
+        {
+          "round": 3,
+          "role": "黑桃三",
+          "moves": "右右右下下",
+          "wall": "下",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              5
+            ]
+          ],
+          "in_transit": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "other": [
+            8,
+            8
+          ],
+          "sounds": [],
+          "move_seconds": [
+            591,
+            593,
+            595,
+            596,
+            597,
+            598
+          ]
+        },
+        {
+          "round": 3,
+          "role": "宽松",
+          "moves": "下下右",
+          "wall": "右",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              8,
+              8
+            ],
+            [
+              9,
+              8
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              1,
+              9
+            ]
+          ],
+          "in_transit": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "other": [
+            6,
+            5
+          ],
+          "sounds": [],
+          "move_seconds": [
+            604,
+            607,
+            610,
+            613
+          ]
+        },
+        {
+          "round": 4,
+          "role": "黑桃三",
+          "moves": "上右右上上上",
+          "wall": "右",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          "in_transit": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "other": [
+            1,
+            9
+          ],
+          "sounds": [],
+          "move_seconds": [
+            793,
+            795,
+            796,
+            797,
+            799,
+            801,
+            809
+          ]
+        },
+        {
+          "round": 4,
+          "role": "宽松",
+          "moves": "左左下",
+          "wall": "右",
+          "stop": false,
+          "capture": true,
+          "escape": false,
+          "route": [
+            [
+              1,
+              9
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          "in_transit": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "other": [
+            2,
+            7
+          ],
+          "sounds": [],
+          "move_seconds": [
+            815,
+            817,
+            818,
+            820
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "r": 1,
+          "s": 0,
+          "m": "左上",
+          "hit": "",
+          "terrain": "?.",
+          "stop": true,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            47,
+            79
+          ],
+          "seconds": 6
+        },
+        {
+          "r": 1,
+          "s": 1,
+          "m": "上上上",
+          "hit": "",
+          "terrain": "?G.",
+          "stop": true,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            93,
+            96,
+            98
+          ],
+          "seconds": 90
+        },
+        {
+          "r": 2,
+          "s": 0,
+          "m": "上下左下右右上上",
+          "hit": "上",
+          "terrain": "?..?..?.",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            143,
+            292,
+            297,
+            317,
+            331,
+            337,
+            344,
+            350,
+            355
+          ],
+          "seconds": 107
+        },
+        {
+          "r": 2,
+          "s": 1,
+          "m": "下",
+          "hit": "",
+          "terrain": "T",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "trap": true,
+          "sound": [],
+          "move_seconds": [
+            360
+          ],
+          "seconds": 357
+        },
+        {
+          "r": 3,
+          "s": 0,
+          "m": "右右右下下",
+          "hit": "下",
+          "terrain": "?..?.",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            591,
+            593,
+            595,
+            596,
+            597,
+            598
+          ],
+          "seconds": 366
+        },
+        {
+          "r": 3,
+          "s": 1,
+          "m": "下下右",
+          "hit": "右",
+          "terrain": "?..",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            604,
+            607,
+            610,
+            613
+          ],
+          "seconds": 601
+        },
+        {
+          "r": 4,
+          "s": 0,
+          "m": "上右右上上上",
+          "hit": "右",
+          "terrain": "?..?..",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            793,
+            795,
+            796,
+            797,
+            799,
+            801,
+            809
+          ],
+          "seconds": 618
+        },
+        {
+          "r": 4,
+          "s": 1,
+          "m": "左左下",
+          "hit": "右",
+          "terrain": "?..",
+          "stop": false,
+          "capture": true,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            815,
+            817,
+            818,
+            820
+          ],
+          "seconds": 811
+        }
+      ],
+      "prompts": 10,
+      "differences_to_v72": {
+        "kuansong_2026_11_27_v72": [],
+        "kuansong_v72.1": [],
+        "initiative-3-3-1": [],
+        "bearing-0-2-0": [],
+        "finish-3-0-4": [],
+        "handover-5-0-0-0": [],
+        "handover-contact-60": [],
+        "bearing-walltrace-2": [],
+        "bearing-walltrace-4": [],
+        "bearing-0-4-0": [],
+        "bearing-public-catalog": [],
+        "finish-0-0-2": [],
+        "finish-trail": [],
+        "handover-scorebound": []
+      }
+    },
+    {
+      "origin": 6613,
+      "day": "2026-11-29",
+      "own": 0,
+      "scores": {
+        "0": 17,
+        "1": 173
+      },
+      "identity": "group_member_name",
+      "start": 1795882815,
+      "end": 1795883331,
+      "remarks": [
+        [
+          255,
+          "噢不可能"
+        ],
+        [
+          318,
+          "有可能"
+        ],
+        [
+          323,
+          "开赌！"
+        ],
+        [
+          412,
+          "逃生舱"
+        ],
+        [
+          454,
+          "会不会不是逃生舱"
+        ],
+        [
+          503,
+          "赌了"
+        ]
+      ],
+      "post_remarks": [
+        [
+          44,
+          "更新了一下宽松的行动逻辑"
+        ]
+      ],
+      "history_covers_start": true,
+      "board": {
+        "start": [
+          [
+            7,
+            4
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "end": [
+          [
+            7,
+            1
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "portals": [
+          [
+            [
+              1,
+              6
+            ],
+            [
+              3,
+              4
+            ],
+            true,
+            true
+          ],
+          [
+            [
+              4,
+              4
+            ],
+            [
+              6,
+              6
+            ],
+            true,
+            true
+          ]
+        ],
+        "exits": [
+          [
+            2,
+            5
+          ]
+        ],
+        "edges": {
+          "1,1": "xoxo",
+          "1,2": "xoox",
+          "1,3": "ooxo",
+          "1,4": "oxoo",
+          "1,5": "xxoo",
+          "1,6": "ooox",
+          "1,7": "ooxo",
+          "1,8": "xxox",
+          "1,9": "ooxx",
+          "2,1": "ooox",
+          "2,2": "ooxx",
+          "2,3": "ooxx",
+          "2,4": "xoxo",
+          "2,5": "xxoo",
+          "2,6": "oxox",
+          "2,7": "ooxo",
+          "2,8": "xxoo",
+          "2,9": "oooo",
+          "3,1": "ooxx",
+          "3,2": "oxxo",
+          "3,3": "ooox",
+          "3,4": "ooxo",
+          "3,5": "xxoo",
+          "3,6": "xooo",
+          "3,7": "oxox",
+          "3,8": "xxxo",
+          "3,9": "ooox",
+          "4,1": "ooxo",
+          "4,2": "xooo",
+          "4,3": "ooox",
+          "4,4": "ooxo",
+          "4,5": "x?o?",
+          "4,6": "oo?x",
+          "4,7": "xoxo",
+          "4,8": "xooo",
+          "4,9": "ooox",
+          "5,1": "oooh",
+          "5,2": "oohh",
+          "5,3": "oohx",
+          "5,4": "o?x?",
+          "5,5": "?x?x",
+          "5,6": "ooxo",
+          "5,7": "oooo",
+          "5,8": "oooo",
+          "5,9": "oxoo",
+          "6,1": "oooh",
+          "6,2": "oohh",
+          "6,3": "oxho",
+          "6,4": "?xoo",
+          "6,5": "xxoo",
+          "6,6": "oooo",
+          "6,7": "oooo",
+          "6,8": "ooox",
+          "6,9": "xoxo",
+          "7,1": "ooxo",
+          "7,2": "oooh",
+          "7,3": "xoho",
+          "7,4": "xoox",
+          "7,5": "xoxo",
+          "7,6": "ooox",
+          "7,7": "oxxx",
+          "7,8": "ooxx",
+          "7,9": "oxxx",
+          "8,1": "oooh",
+          "8,2": "oohh",
+          "8,3": "ooho",
+          "8,4": "ooox",
+          "8,5": "ooxx",
+          "8,6": "ooxo",
+          "8,7": "xxoo",
+          "8,8": "oooo",
+          "8,9": "xxoo",
+          "9,1": "oxoh",
+          "9,2": "oxho",
+          "9,3": "ooox",
+          "9,4": "ooxo",
+          "9,5": "oxox",
+          "9,6": "ooxo",
+          "9,7": "xoox",
+          "9,8": "oxxx",
+          "9,9": "xoxo"
+        }
+      },
+      "routes": [
+        {
+          "round": 1,
+          "role": "宽松",
+          "moves": "左左左",
+          "wall": "左",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              7,
+              4
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              7,
+              1
+            ]
+          ],
+          "in_transit": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "other": [
+            3,
+            7
+          ],
+          "sounds": [],
+          "move_seconds": [
+            7,
+            9,
+            12,
+            14
+          ]
+        },
+        {
+          "round": 1,
+          "role": "黑桃三",
+          "moves": "左左左左上下左",
+          "wall": "",
+          "stop": false,
+          "capture": false,
+          "escape": true,
+          "route": [
+            [
+              3,
+              7
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "in_transit": [
+            0,
+            0,
+            0,
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          "other": [
+            7,
+            1
+          ],
+          "sounds": [
+            {
+              "step": 3,
+              "source": [
+                3,
+                4
+              ]
+            },
+            {
+              "step": 5,
+              "source": [
+                1,
+                6
+              ]
+            }
+          ],
+          "move_seconds": [
+            131,
+            171,
+            206,
+            330,
+            406,
+            502,
+            507
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "r": 1,
+          "s": 0,
+          "m": "左左左",
+          "hit": "左",
+          "terrain": "...",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            7,
+            9,
+            12,
+            14
+          ],
+          "seconds": 4
+        },
+        {
+          "r": 1,
+          "s": 1,
+          "m": "左左左左上下左",
+          "hit": "",
+          "terrain": "W.W.W..",
+          "stop": false,
+          "capture": false,
+          "escape": true,
+          "trap": false,
+          "sound": [
+            3,
+            5
+          ],
+          "move_seconds": [
+            131,
+            171,
+            206,
+            330,
+            406,
+            502,
+            507
+          ],
+          "seconds": 16
+        }
+      ],
+      "prompts": 4,
+      "differences_to_v72": {
+        "kuansong_2026_11_27_v72": [],
+        "kuansong_v72.1": [],
+        "initiative-3-3-1": [],
+        "bearing-0-2-0": [],
+        "finish-3-0-4": [],
+        "handover-5-0-0-0": [
+          {
+            "round": 1,
+            "step": 2,
+            "original": "左",
+            "candidate": "停止",
+            "reason": "首轮再走一步的探索收益有限，收步并减少公开轨迹。"
+          },
+          {
+            "round": 1,
+            "step": 3,
+            "original": "左",
+            "candidate": "停止",
+            "reason": "首轮再走一步的探索收益有限，收步并减少公开轨迹。"
+          }
+        ],
+        "handover-contact-60": [
+          {
+            "round": 1,
+            "step": 2,
+            "original": "左",
+            "candidate": "停止",
+            "reason": "首轮再走一步的探索收益有限，收步并减少公开轨迹。"
+          },
+          {
+            "round": 1,
+            "step": 3,
+            "original": "左",
+            "candidate": "停止",
+            "reason": "首轮再走一步的探索收益有限，收步并减少公开轨迹。"
+          }
+        ],
+        "bearing-walltrace-2": [],
+        "bearing-walltrace-4": [],
+        "bearing-0-4-0": [],
+        "bearing-public-catalog": [],
+        "finish-0-0-2": [],
+        "finish-trail": [],
+        "handover-scorebound": []
+      }
+    },
+    {
+      "origin": 6641,
+      "day": "2026-11-29",
+      "own": 0,
+      "scores": {
+        "0": -53,
+        "1": 172
+      },
+      "identity": "group_member_name",
+      "start": 1795883668,
+      "end": 1795884430,
+      "remarks": [
+        [
+          46,
+          "待会不会按钮亮了吧"
+        ],
+        [
+          101,
+          "那就是树篱/捕鸟了"
+        ],
+        [
+          264,
+          "不会跑了吧"
+        ]
+      ],
+      "post_remarks": [
+        [
+          59,
+          "逃生舱还真在左边啊，还好不是D"
+        ]
+      ],
+      "history_covers_start": true,
+      "board": {
+        "start": [
+          [
+            5,
+            6
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "end": [
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            8
+          ]
+        ],
+        "portals": [
+          [
+            [
+              4,
+              7
+            ],
+            [
+              6,
+              9
+            ],
+            true,
+            true
+          ],
+          [
+            [
+              7,
+              3
+            ],
+            [
+              9,
+              1
+            ],
+            true,
+            true
+          ],
+          [
+            [
+              7,
+              4
+            ],
+            [
+              9,
+              6
+            ],
+            true,
+            true
+          ]
+        ],
+        "exits": [
+          [
+            5,
+            2
+          ]
+        ],
+        "edges": {
+          "1,1": "xxxx",
+          "1,2": "ooxo",
+          "1,3": "ooox",
+          "1,4": "xoxo",
+          "1,5": "oooo",
+          "1,6": "xoox",
+          "1,7": "ooxo",
+          "1,8": "xooo",
+          "1,9": "ooox",
+          "2,1": "xooo",
+          "2,2": "oooo",
+          "2,3": "oooo",
+          "2,4": "oooo",
+          "2,5": "oooo",
+          "2,6": "oxoo",
+          "2,7": "oooh",
+          "2,8": "oohh",
+          "2,9": "ooho",
+          "3,1": "oooo",
+          "3,2": "oxoo",
+          "3,3": "oxox",
+          "3,4": "ooxo",
+          "3,5": "oxox",
+          "3,6": "xoxo",
+          "3,7": "oooh",
+          "3,8": "oohh",
+          "3,9": "oxho",
+          "4,1": "oooo",
+          "4,2": "xoox",
+          "4,3": "xoxo",
+          "4,4": "oooh",
+          "4,5": "xohh",
+          "4,6": "ooho",
+          "4,7": "oooo",
+          "4,8": "oxoo",
+          "4,9": "x?oo",
+          "5,1": "ooxx",
+          "5,2": "oxxx",
+          "5,3": "ooxo",
+          "5,4": "oooo",
+          "5,5": "oooo",
+          "5,6": "oooo",
+          "5,7": "ooox",
+          "5,8": "x?x?",
+          "5,9": "?o?x",
+          "6,1": "oooo",
+          "6,2": "xxoo",
+          "6,3": "oxoo",
+          "6,4": "oxoh",
+          "6,5": "oxhh",
+          "6,6": "oohx",
+          "6,7": "oox?",
+          "6,8": "?x?o",
+          "6,9": "oooo",
+          "7,1": "oooo",
+          "7,2": "xxox",
+          "7,3": "xoxo",
+          "7,4": "xoox",
+          "7,5": "xxxo",
+          "7,6": "oooo",
+          "7,7": "oxox",
+          "7,8": "xoxx",
+          "7,9": "oxxo",
+          "8,1": "ooox",
+          "8,2": "xxxx",
+          "8,3": "ooxo",
+          "8,4": "ooox",
+          "8,5": "xxxx",
+          "8,6": "ooxo",
+          "8,7": "xxoo",
+          "8,8": "oooo",
+          "8,9": "xxoo",
+          "9,1": "oxox",
+          "9,2": "xoxo",
+          "9,3": "oooo",
+          "9,4": "oxoo",
+          "9,5": "xoox",
+          "9,6": "oxxo",
+          "9,7": "xoox",
+          "9,8": "oxxx",
+          "9,9": "xoxo"
+        }
+      },
+      "routes": [
+        {
+          "round": 1,
+          "role": "宽松",
+          "moves": "下",
+          "wall": "右",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "in_transit": [
+            0,
+            0
+          ],
+          "other": [
+            3,
+            5
+          ],
+          "sounds": [],
+          "move_seconds": [
+            8,
+            10
+          ]
+        },
+        {
+          "round": 1,
+          "role": "黑桃三",
+          "moves": "左下上",
+          "wall": "左",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "in_transit": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "other": [
+            6,
+            6
+          ],
+          "sounds": [],
+          "move_seconds": [
+            152,
+            181,
+            237,
+            238
+          ]
+        },
+        {
+          "round": 2,
+          "role": "宽松",
+          "moves": "上下下右上上上上上上左",
+          "wall": "",
+          "stop": true,
+          "capture": false,
+          "escape": false,
+          "route": [
+            [
+              6,
+              6
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              5,
+              8
+            ]
+          ],
+          "in_transit": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          "other": [
+            3,
+            4
+          ],
+          "sounds": [
+            {
+              "step": 4,
+              "source": [
+                7,
+                7
+              ]
+            },
+            {
+              "step": 7,
+              "source": [
+                4,
+                7
+              ]
+            },
+            {
+              "step": 9,
+              "source": [
+                6,
+                9
+              ]
+            }
+          ],
+          "move_seconds": [
+            245,
+            247,
+            249,
+            251,
+            254,
+            256,
+            258,
+            260,
+            262,
+            264,
+            266
+          ]
+        },
+        {
+          "round": 2,
+          "role": "黑桃三",
+          "moves": "下下左右右右右上上上上左",
+          "wall": "",
+          "stop": true,
+          "capture": true,
+          "escape": false,
+          "route": [
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              5,
+              8
+            ]
+          ],
+          "in_transit": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          "other": [
+            5,
+            8
+          ],
+          "sounds": [
+            {
+              "step": 8,
+              "source": [
+                4,
+                7
+              ]
+            },
+            {
+              "step": 10,
+              "source": [
+                6,
+                9
+              ]
+            }
+          ],
+          "move_seconds": [
+            679,
+            681,
+            682,
+            691,
+            692,
+            719,
+            720,
+            726,
+            731,
+            732,
+            743,
+            745
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "r": 1,
+          "s": 0,
+          "m": "下",
+          "hit": "右",
+          "terrain": ".",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            8,
+            10
+          ],
+          "seconds": 4
+        },
+        {
+          "r": 1,
+          "s": 1,
+          "m": "左下上",
+          "hit": "左",
+          "terrain": "...",
+          "stop": false,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [],
+          "move_seconds": [
+            152,
+            181,
+            237,
+            238
+          ],
+          "seconds": 12
+        },
+        {
+          "r": 2,
+          "s": 0,
+          "m": "上下下右上上上上上上左",
+          "hit": "",
+          "terrain": "..WW..W.W..",
+          "stop": true,
+          "capture": false,
+          "escape": false,
+          "trap": false,
+          "sound": [
+            4,
+            7,
+            9
+          ],
+          "move_seconds": [
+            245,
+            247,
+            249,
+            251,
+            254,
+            256,
+            258,
+            260,
+            262,
+            264,
+            266
+          ],
+          "seconds": 243
+        },
+        {
+          "r": 2,
+          "s": 1,
+          "m": "下下左右右右右上上上上左",
+          "hit": "",
+          "terrain": "....G..W.W..",
+          "stop": true,
+          "capture": true,
+          "escape": false,
+          "trap": false,
+          "sound": [
+            8,
+            10
+          ],
+          "move_seconds": [
+            679,
+            681,
+            682,
+            691,
+            692,
+            719,
+            720,
+            726,
+            731,
+            732,
+            743,
+            745
+          ],
+          "seconds": 271
+        }
+      ],
+      "prompts": 14,
+      "differences_to_v72": {
+        "kuansong_2026_11_27_v72": [],
+        "kuansong_v72.1": [],
+        "initiative-3-3-1": [],
+        "bearing-0-2-0": [],
+        "finish-3-0-4": [],
+        "handover-5-0-0-0": [
+          {
+            "round": 2,
+            "step": 4,
+            "original": "上",
+            "candidate": "停止",
+            "reason": "双方的公开轨迹支持我方得分领先；当前当轮制胜机会有限，暂时收步。"
+          }
+        ],
+        "handover-contact-60": [
+          {
+            "round": 2,
+            "step": 4,
+            "original": "上",
+            "candidate": "停止",
+            "reason": "双方的公开轨迹支持我方得分领先；当前当轮制胜机会有限，暂时收步。"
+          }
+        ],
+        "bearing-walltrace-2": [],
+        "bearing-walltrace-4": [
+          {
+            "round": 2,
+            "step": 6,
+            "original": "上",
+            "candidate": "左",
+            "reason": "向左探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。"
+          }
+        ],
+        "bearing-0-4-0": [
+          {
+            "round": 2,
+            "step": 6,
+            "original": "上",
+            "candidate": "左",
+            "reason": "向左探索。结合历史墙形和公开轨迹，约 100% 的候选允许该步，继续寻找得分位置。"
+          }
+        ],
+        "bearing-public-catalog": [],
+        "finish-0-0-2": [],
+        "finish-trail": [],
+        "handover-scorebound": []
+      }
+    }
+  ]
+}

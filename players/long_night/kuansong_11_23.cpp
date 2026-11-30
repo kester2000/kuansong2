@@ -218,10 +218,16 @@ json decide(const json& view, std::optional<Checkpoint>& checkpoint) {
     }
 
 #ifdef KUANSONG_SAMPLED_SETTLEMENT
+#ifdef KUANSONG_RULE_207
+    input["estimate_settlement"] = seat == 1 && step == 1;
+#else
     input["estimate_settlement"] = seat == 1;
 #endif
+#endif
 #ifdef KUANSONG_SETTLEMENT_STEP
+#ifndef KUANSONG_RULE_207
     input["compare_settlement_step"] = step <= 12;
+#endif
 #endif
 #ifdef KUANSONG_TRY_FINISH
     input["compare_finish"]=true;

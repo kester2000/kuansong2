@@ -1,8 +1,23 @@
 #include "knowledge.hpp"
 #include "numbered-sounds.hpp"
+#ifdef KUANSONG_TRAIL_FINISH_207
+#include "trail_finish.hpp"
+#endif
+#if defined(KUANSONG_OUTCOME_FINISH) || defined(KUANSONG_OUTCOME_CONSENSUS)
+#include "outcome_finish.hpp"
+#endif
+#ifdef KUANSONG_GATE_RETURN
+#include "gate_return.hpp"
+#endif
+#ifdef KUANSONG_QUIET_CONTINUATION
+#include "quiet_continuation.hpp"
+#endif
 #include <iostream>
 
 using namespace night;
+#ifdef KUANSONG_ARCHIPELAGO
+#include "../archipelago.hpp"
+#endif
 #ifdef KUANSONG_ISLAND
 #include "island.hpp"
 #endif
@@ -51,14 +66,27 @@ static double sampledSettlement(const Ensemble& ensemble,int* next=nullptr) {
     array<double,4> nextWins{};
     for(const auto& sample:ensemble.samples) {
         const auto& world=ensemble.states[sample.state];
+#ifdef KUANSONG_RULE_207
+        int tiles[2]{};
+        int gap=3*(sizeOf(world.firstBlocks[0])-sizeOf(world.firstBlocks[1]));
+#else
         int gap=world.firstCells[0]-world.firstCells[1];
+#endif
         for(int z=0;z<9;++z) {
+#ifdef KUANSONG_RULE_207
+            for(int a=0;a<2;++a)tiles[a]+=sizeOf(world.scored[a][z]);
+            gap+=2*(int(world.scored[0][z]!=0)-int(world.scored[1][z]!=0));
+#else
             gap+=sizeOf(world.scored[0][z])-sizeOf(world.scored[1][z]);
+#endif
             each(world.claimed[0][z]|world.claimed[1][z],[&](int cell){
                 if(ensemble.pool.tile(sample.layout.id[z],place(z,cell)).item==1)
                     gap+=(world.claimed[0][z]&(1<<cell))?30:-30;
             });
         }
+#ifdef KUANSONG_RULE_207
+        gap+=int(explorationScore(tiles[0])-explorationScore(tiles[1]));
+#endif
         const bool capture=world.pos[0]==world.pos[1];
         // First-round capture relocates both players and cancels all-stop.
         const double equity=stopEquity(gap,capture,record.round);
@@ -74,6 +102,38 @@ static double sampledSettlement(const Ensemble& ensemble,int* next=nullptr) {
     }
     return wins/weight;
 }
+
+#ifdef KUANSONG_CONTACT_207
+// A player can walk straight through the target in the default end-of-turn
+// capture mode. Compare stopping here to the first destination of the old move.
+static bool holdLikelyContact(const Ensemble& ensemble, const string& action) {
+    const auto& rec = ensemble.rec;
+    if(rec.round < 2 || rec.requests == 0 || !rec.fromStart || rec.recovery || ensemble.valid < 24)
+        return false;
+    auto direction = find(labels.begin(), labels.begin()+4, action);
+    if(direction == labels.begin()+4) return false;
+    const int d = direction-labels.begin();
+    double total = 0., squared = 0., here = 0., after = 0.;
+    for(const auto& sample : ensemble.samples) {
+        const auto& world = ensemble.states[sample.state];
+        const double weight = sample.weight;
+        total += weight;
+        squared += weight*weight;
+        if(world.phase[0] || world.phase[1]) continue;
+        int p = world.pos[0], q = step(p,d);
+        if(p == world.pos[1]) here += weight;
+        const auto& ids = sample.layout.id;
+        int wall = ensemble.pool.wallType(world,ids[slot(p)],ids[slot(q)],p,d);
+        if(!Pool::pass(wall,rec.dash == d)) q = p;
+        const auto& tile = ensemble.pool.tile(ids[slot(q)],q);
+        // Credit a step onto a possible target even when another command would
+        // be needed to finish, and credit every route into an escape pod.
+        if(q == world.pos[1] || tile.ground == 4) after += weight;
+    }
+    return total > 0. && total*total >= 16.*squared
+        && 100.*here >= archipelago::contact_percent*total && here-after >= .20*total;
+}
+#endif
 
 json interval(const json& input,int begin,int end,const json& memory,int round,int turn){
     json ob={{"player_id",input.at("player_id")},{"round",round},{"turn_id",turn},
@@ -225,8 +285,17 @@ json respond(json input) {
 #ifdef KUANSONG_ROUTE_AUDIT
         audit["finish_values"]=finish.value;
 #endif
-        if(best<4 && action!=labels.end() && finish.value[best]>.35 &&
-           finish.value[best]>finish.value[action-labels.begin()]+.14){
+        double threshold=.35, improvement=.14;
+#ifdef KUANSONG_ARCHIPELAGO
+        // Once the old horizon is spent, passing gives away remaining moves.
+        // Lower the hurdle only for continuing an otherwise abandoned route.
+        if(incumbent=="停止" && record.requests>=10){
+            threshold-=.045*archipelago::finish;
+            improvement-=.018*archipelago::finish;
+        }
+#endif
+        if(best<4 && action!=labels.end() && finish.value[best]>threshold &&
+           finish.value[best]>finish.value[action-labels.begin()]+improvement){
             result["action"]=labels[best];
             result["reason"]="当回合仍有行动时间，多张相容图的逃生或捕捉路线共享这一步，走后再核对回执。";
         }
@@ -234,6 +303,34 @@ json respond(json input) {
 #endif
 #ifdef KUANSONG_ISLAND
     if(!together && route.first.empty()) islandDecision(mapPlanner,result,turnBudget,islandFinish);
+#endif
+#if defined(KUANSONG_OUTCOME_FINISH) || defined(KUANSONG_OUTCOME_CONSENSUS)
+    if(!together && route.first.empty())
+        earlyOutcomeFinish(mapPlanner,turnBudget-record.requests,result,analysis["calculation"]);
+#endif
+#ifdef KUANSONG_GATE_RETURN
+    if(!together && route.first.empty())
+        considerGateReturn(mapPlanner,turnBudget-record.requests,result,analysis["calculation"]);
+#endif
+#ifdef KUANSONG_TRAIL_FINISH_207
+    if(!together && route.first.empty() && result.at("action")=="停止"){
+        const int d=trailFinish(mapPlanner,turnBudget-record.requests);
+        if(d>=0 && find(legal.begin(),legal.end(),labels[d])!=legal.end()){
+            result["action"]=labels[d];
+            result["reason"]="多份相容布局支持复走对方上一回合的末段抵达目标，先走一步，再根据回执判断。";
+        }
+    }
+#endif
+#ifdef KUANSONG_CONTACT_207
+    if(!together && route.first.empty() && find(legal.begin(),legal.end(),"停止") != legal.end()
+       && holdLikelyContact(ensemble,result.at("action").get<string>())) {
+        result["action"]="停止";
+        result["reason"]="多份符合本席回执的布局显示目标在当前格，继续这一步容易走过目标，停步检查捕捉。";
+    }
+#endif
+#ifdef KUANSONG_QUIET_CONTINUATION
+    if(!together && route.first.empty())
+        considerQuietContinuation(mapPlanner,turnBudget-record.requests,legal,result,analysis["calculation"]);
 #endif
     if(together && find(legal.begin(),legal.end(),"停止")!=legal.end()){
         result["action"]="停止";

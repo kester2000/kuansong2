@@ -1,8 +1,13 @@
 import unittest
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import AsyncMock
 
 from field.record import Journal
 from field.session import Session
+from field.controls import strategy_version
+from bench.strategy_router import write_versions
 
 
 RULES = """模式 幻变
@@ -65,6 +70,37 @@ class ControlsTests(unittest.IsolatedAsyncioTestCase):
         parts = self.driver.call.await_args.args[1]["message"]
         self.assertEqual(parts[-1]["data"]["text"].strip(),"当前 C++ 策略：kuansong_11_23")
         self.driver.referee_command.assert_not_awaited()
+
+    async def test_version_lists_all_sizes_with_exact_override(self):
+        with TemporaryDirectory() as directory:
+            player = Path(directory) / "round-80"
+            self.config["player"] = str(player)
+            # The previously deployed router wrote only the old version numbers.
+            sidecar = Path(str(player) + ".versions.json")
+            sidecar.write_text(json.dumps({"2":"v72", "3":"v60", **{str(n):"v44" for n in range(4,9)}}))
+            await self.send("#宽松 版本")
+            parts = self.driver.call.await_args.args[1]["message"]
+            self.assertEqual(parts[-1]["data"]["text"].strip(),
+                             "当前 C++ 策略\n2 人：2-Endgame-v001\n3 人：3-Orbit-v002\n4+ 人：4+-Orbit-v001")
+            # An exact-size override still gets its own line.
+            versions = json.loads(sidecar.read_text())
+            versions["2"] = "2-Endgame-v002"
+            versions["4"] = "4+-Orbit-v001"
+            versions["5"] = "v78"
+            sidecar.write_text(json.dumps(versions))
+            await self.send("#宽松 版本")
+        parts = self.driver.call.await_args.args[1]["message"]
+        self.assertEqual(parts[-1]["data"]["text"].strip(),
+                         "当前 C++ 策略\n2 人：2-Endgame-v002\n3 人：3-Orbit-v002\n4 人：4+-Orbit-v001\n5 人：v78\n6 人：4+-Orbit-v001\n7 人：4+-Orbit-v001\n8 人：4+-Orbit-v001")
+        self.driver.referee_command.assert_not_awaited()
+
+    def test_direct_tuned_names_and_registered_binary_identity(self):
+        with TemporaryDirectory() as directory:
+            player = Path(directory) / "kuansong_v72.1"
+            self.assertEqual(strategy_version(player), "当前 C++ 策略：2-Endgame-v002")
+            player.write_bytes(b"different binary")
+            with self.assertRaisesRegex(ValueError, "digest differs"):
+                write_versions(Path(directory)/"router", [player, player, player], {})
 
     async def test_multi_group_shares_one_reservation(self):
         del self.config["group"]

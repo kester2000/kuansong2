@@ -1,0 +1,806 @@
+{
+  "summary": {
+    "other_bot": {
+      "maps": 37,
+      "maps_with_choices": 10,
+      "choices": 22,
+      "followed": 21,
+      "uniform_expectation": 8.416666666666666
+    },
+    "other_opponent": {
+      "maps": 37,
+      "maps_with_choices": 4,
+      "choices": 14,
+      "followed": 8,
+      "uniform_expectation": 5.083333333333333
+    },
+    "spade_bot": {
+      "maps": 6,
+      "maps_with_choices": 0,
+      "choices": 0,
+      "followed": 0,
+      "uniform_expectation": 0
+    },
+    "spade_opponent": {
+      "maps": 6,
+      "maps_with_choices": 2,
+      "choices": 6,
+      "followed": 5,
+      "uniform_expectation": 1.75
+    }
+  },
+  "games": {
+    "1568": [],
+    "1800": [
+      {
+        "role": "bot",
+        "round": 3,
+        "step": 3,
+        "position": [
+          4,
+          4
+        ],
+        "legal": [
+          "上",
+          "下",
+          "右"
+        ],
+        "followed": true,
+        "trace_direction": "上",
+        "actual_direction": "上"
+      },
+      {
+        "role": "bot",
+        "round": 3,
+        "step": 4,
+        "position": [
+          3,
+          4
+        ],
+        "legal": [
+          "上",
+          "下",
+          "左"
+        ],
+        "followed": true,
+        "trace_direction": "上",
+        "actual_direction": "上"
+      },
+      {
+        "role": "bot",
+        "round": 3,
+        "step": 5,
+        "position": [
+          2,
+          4
+        ],
+        "legal": [
+          "上",
+          "下",
+          "左"
+        ],
+        "followed": true,
+        "trace_direction": "上",
+        "actual_direction": "上"
+      }
+    ],
+    "2265": [],
+    "2286": [],
+    "2380": [],
+    "2414": [],
+    "2479": [],
+    "2533": [
+      {
+        "role": "opponent",
+        "round": 3,
+        "step": 8,
+        "position": [
+          5,
+          9
+        ],
+        "legal": [
+          "上",
+          "下",
+          "左",
+          "右"
+        ],
+        "followed": true,
+        "trace_direction": "下",
+        "actual_direction": "下"
+      }
+    ],
+    "2591": [],
+    "2639": [
+      {
+        "role": "bot",
+        "round": 2,
+        "step": 8,
+        "position": [
+          3,
+          2
+        ],
+        "legal": [
+          "上",
+          "右"
+        ],
+        "followed": true,
+        "trace_direction": "上",
+        "actual_direction": "上"
+      },
+      {
+        "role": "bot",
+        "round": 2,
+        "step": 9,
+        "position": [
+          2,
+          2
+        ],
+        "legal": [
+          "上",
+          "下"
+        ],
+        "followed": false,
+        "trace_direction": "上",
+        "actual_direction": "下"
+      },
+      {
+        "role": "bot",
+        "round": 2,
+        "step": 10,
+        "position": [
+          3,
+          2
+        ],
+        "legal": [
+          "上",
+          "右"
+        ],
+        "followed": true,
+        "trace_direction": "上",
+        "actual_direction": "上"
+      },
+      {
+        "role": "bot",
+        "round": 2,
+        "step": 11,
+        "position": [
+          2,
+          2
+        ],
+        "legal": [
+          "上",
+          "下"
+        ],
+        "followed": true,
+        "trace_direction": "上",
+        "actual_direction": "上"
+      }
+    ],
+    "2834": [],
+    "2891": [],
+    "3148": [
+      {
+        "role": "opponent",
+        "round": 2,
+        "step": 13,
+        "position": [
+          9,
+          3
+        ],
+        "legal": [
+          "上",
+          "下",
+          "右"
+        ],
+        "followed": true,
+        "trace_direction": "右",
+        "actual_direction": "右"
+      },
+      {
+        "role": "opponent",
+        "round": 2,
+        "step": 16,
+        "position": [
+          7,
+          6
+        ],
+        "legal": [
+          "下",
+          "右"
+        ],
+        "followed": true,
+        "trace_direction": "右",
+        "actual_direction": "右"
+      }
+    ],
+    "3214": [],
+    "3272": [],
+    "3313": [],
+    "3421": [],
+    "3481": [],
+    "3523": [],
+    "3570": [
+      {
+        "role": "bot",
+        "round": 4,
+        "step": 4,
+        "position": [
+          6,
+          6
+        ],
+        "legal": [
+          "上",
+          "下",
+          "左",
+          "右"
+        ],
+        "followed": true,
+        "trace_direction": "下",
+        "actual_direction": "下"
+      }
+    ],
+    "3662": [],
+    "3736": [],
+    "3821": [],
+    "3969": [
+      {
+        "role": "opponent",
+        "round": 2,
+        "step": 4,
+        "position": [
+          1,
+          2
+        ],
+        "legal": [
+          "上",
+          "下",
+          "左",
+          "右"
+        ],
+        "followed": true,
+        "trace_direction": "下",
+        "actual_direction": "下"
+      },
+      {
+        "role": "opponent",
+        "round": 2,
+        "step": 6,
+        "position": [
+          1,
+          2
+        ],
+        "legal": [
+          "上",
+          "下",
+          "左"
+        ],
+        "followed": false,
+        "trace_direction": "下",
+        "actual_direction": "上"
+      },
+      {
+        "role": "opponent",
+        "round": 2,
+        "step": 7,
+        "position": [
+          9,
+          2
+        ],
+        "legal": [
+          "上",
+          "下"
+        ],
+        "followed": false,
+        "trace_direction": "下",
+        "actual_direction": "上"
+      },
+      {
+        "role": "opponent",
+        "round": 2,
+        "step": 8,
+        "position": [
+          8,
+          2
+        ],
+        "legal": [
+          "上",
+          "下",
+          "左",
+          "右"
+        ],
+        "followed": false,
+        "trace_direction": "下",
+        "actual_direction": "右"
+      },
+      {
+        "role": "opponent",
+        "round": 2,
+        "step": 9,
+        "position": [
+          8,
+          3
+        ],
+        "legal": [
+          "左",
+          "右"
+        ],
+        "followed": false,
+        "trace_direction": "左",
+        "actual_direction": "右"
+      },
+      {
+        "role": "opponent",
+        "round": 2,
+        "step": 11,
+        "position": [
+          8,
+          3
+        ],
+        "legal": [
+          "左",
+          "右"
+        ],
+        "followed": true,
+        "trace_direction": "左",
+        "actual_direction": "左"
+      },
+      {
+        "role": "opponent",
+        "round": 2,
+        "step": 12,
+        "position": [
+          8,
+          2
+        ],
+        "legal": [
+          "上",
+          "下",
+          "左",
+          "右"
+        ],
+        "followed": true,
+        "trace_direction": "下",
+        "actual_direction": "下"
+      },
+      {
+        "role": "opponent",
+        "round": 2,
+        "step": 13,
+        "position": [
+          9,
+          2
+        ],
+        "legal": [
+          "上",
+          "下"
+        ],
+        "followed": true,
+        "trace_direction": "下",
+        "actual_direction": "下"
+      },
+      {
+        "role": "opponent",
+        "round": 2,
+        "step": 14,
+        "position": [
+          1,
+          2
+        ],
+        "legal": [
+          "上",
+          "下",
+          "左"
+        ],
+        "followed": true,
+        "trace_direction": "下",
+        "actual_direction": "下"
+      }
+    ],
+    "4034": [],
+    "4109": [
+      {
+        "role": "bot",
+        "round": 3,
+        "step": 7,
+        "position": [
+          8,
+          3
+        ],
+        "legal": [
+          "上",
+          "下",
+          "右"
+        ],
+        "followed": true,
+        "trace_direction": "下",
+        "actual_direction": "下"
+      },
+      {
+        "role": "bot",
+        "round": 3,
+        "step": 8,
+        "position": [
+          9,
+          3
+        ],
+        "legal": [
+          "上",
+          "下",
+          "左",
+          "右"
+        ],
+        "followed": true,
+        "trace_direction": "左",
+        "actual_direction": "左"
+      },
+      {
+        "role": "bot",
+        "round": 3,
+        "step": 9,
+        "position": [
+          9,
+          2
+        ],
+        "legal": [
+          "左",
+          "右"
+        ],
+        "followed": true,
+        "trace_direction": "左",
+        "actual_direction": "左"
+      },
+      {
+        "role": "bot",
+        "round": 3,
+        "step": 10,
+        "position": [
+          9,
+          1
+        ],
+        "legal": [
+          "上",
+          "下",
+          "左",
+          "右"
+        ],
+        "followed": true,
+        "trace_direction": "上",
+        "actual_direction": "上"
+      }
+    ],
+    "4193": [
+      {
+        "role": "bot",
+        "round": 2,
+        "step": 10,
+        "position": [
+          3,
+          4
+        ],
+        "legal": [
+          "上",
+          "左"
+        ],
+        "followed": true,
+        "trace_direction": "上",
+        "actual_direction": "上"
+      },
+      {
+        "role": "bot",
+        "round": 2,
+        "step": 11,
+        "position": [
+          2,
+          4
+        ],
+        "legal": [
+          "下",
+          "左"
+        ],
+        "followed": true,
+        "trace_direction": "左",
+        "actual_direction": "左"
+      }
+    ],
+    "4245": [],
+    "4286": [
+      {
+        "role": "bot",
+        "round": 5,
+        "step": 11,
+        "position": [
+          2,
+          6
+        ],
+        "legal": [
+          "上",
+          "下",
+          "左",
+          "右"
+        ],
+        "followed": true,
+        "trace_direction": "下",
+        "actual_direction": "下"
+      }
+    ],
+    "4385": [
+      {
+        "role": "bot",
+        "round": 2,
+        "step": 5,
+        "position": [
+          4,
+          1
+        ],
+        "legal": [
+          "下",
+          "右"
+        ],
+        "followed": true,
+        "trace_direction": "下",
+        "actual_direction": "下"
+      },
+      {
+        "role": "bot",
+        "round": 2,
+        "step": 10,
+        "position": [
+          9,
+          3
+        ],
+        "legal": [
+          "上",
+          "左",
+          "右"
+        ],
+        "followed": true,
+        "trace_direction": "左",
+        "actual_direction": "左"
+      }
+    ],
+    "4445": [
+      {
+        "role": "bot",
+        "round": 4,
+        "step": 9,
+        "position": [
+          4,
+          1
+        ],
+        "legal": [
+          "上",
+          "下"
+        ],
+        "followed": true,
+        "trace_direction": "下",
+        "actual_direction": "下"
+      },
+      {
+        "role": "bot",
+        "round": 4,
+        "step": 10,
+        "position": [
+          5,
+          1
+        ],
+        "legal": [
+          "上",
+          "下",
+          "左",
+          "右"
+        ],
+        "followed": true,
+        "trace_direction": "左",
+        "actual_direction": "左"
+      }
+    ],
+    "4520": [
+      {
+        "role": "bot",
+        "round": 5,
+        "step": 6,
+        "position": [
+          6,
+          6
+        ],
+        "legal": [
+          "上",
+          "下",
+          "左"
+        ],
+        "followed": true,
+        "trace_direction": "下",
+        "actual_direction": "下"
+      },
+      {
+        "role": "bot",
+        "round": 5,
+        "step": 10,
+        "position": [
+          6,
+          6
+        ],
+        "legal": [
+          "上",
+          "下",
+          "左"
+        ],
+        "followed": true,
+        "trace_direction": "下",
+        "actual_direction": "下"
+      }
+    ],
+    "4606": [],
+    "4670": [
+      {
+        "role": "bot",
+        "round": 3,
+        "step": 4,
+        "position": [
+          3,
+          6
+        ],
+        "legal": [
+          "上",
+          "下",
+          "右"
+        ],
+        "followed": true,
+        "trace_direction": "右",
+        "actual_direction": "右"
+      }
+    ],
+    "4722": [],
+    "4928": [],
+    "5343": [
+      {
+        "role": "opponent",
+        "round": 2,
+        "step": 9,
+        "position": [
+          1,
+          6
+        ],
+        "legal": [
+          "上",
+          "下",
+          "左",
+          "右"
+        ],
+        "followed": false,
+        "trace_direction": "右",
+        "actual_direction": "上"
+      },
+      {
+        "role": "opponent",
+        "round": 2,
+        "step": 10,
+        "position": [
+          9,
+          6
+        ],
+        "legal": [
+          "上",
+          "下",
+          "右"
+        ],
+        "followed": false,
+        "trace_direction": "下",
+        "actual_direction": "右"
+      }
+    ],
+    "5986": [
+      {
+        "role": "opponent",
+        "round": 4,
+        "step": 4,
+        "position": [
+          6,
+          7
+        ],
+        "legal": [
+          "上",
+          "下",
+          "右"
+        ],
+        "followed": true,
+        "trace_direction": "上",
+        "actual_direction": "上"
+      },
+      {
+        "role": "opponent",
+        "round": 4,
+        "step": 5,
+        "position": [
+          5,
+          7
+        ],
+        "legal": [
+          "上",
+          "下",
+          "左"
+        ],
+        "followed": true,
+        "trace_direction": "左",
+        "actual_direction": "左"
+      },
+      {
+        "role": "opponent",
+        "round": 4,
+        "step": 6,
+        "position": [
+          5,
+          6
+        ],
+        "legal": [
+          "上",
+          "下",
+          "左",
+          "右"
+        ],
+        "followed": true,
+        "trace_direction": "下",
+        "actual_direction": "下"
+      }
+    ],
+    "6060": [],
+    "6100": [],
+    "6202": [],
+    "6613": [],
+    "6641": [
+      {
+        "role": "opponent",
+        "round": 2,
+        "step": 7,
+        "position": [
+          5,
+          6
+        ],
+        "legal": [
+          "上",
+          "下",
+          "左",
+          "右"
+        ],
+        "followed": false,
+        "trace_direction": "下",
+        "actual_direction": "右"
+      },
+      {
+        "role": "opponent",
+        "round": 2,
+        "step": 8,
+        "position": [
+          5,
+          7
+        ],
+        "legal": [
+          "上",
+          "下",
+          "左"
+        ],
+        "followed": true,
+        "trace_direction": "上",
+        "actual_direction": "上"
+      },
+      {
+        "role": "opponent",
+        "round": 2,
+        "step": 11,
+        "position": [
+          6,
+          9
+        ],
+        "legal": [
+          "上",
+          "下",
+          "左",
+          "右"
+        ],
+        "followed": true,
+        "trace_direction": "上",
+        "actual_direction": "上"
+      }
+    ]
+  }
+}

@@ -1,0 +1,985 @@
+{
+  "games": [
+    {
+      "game": "3272",
+      "beijing_start": "2026-11-27T11:52:57+08:00",
+      "seat": 0,
+      "own_score": 137,
+      "opponent_score": -78,
+      "outcome": "capture",
+      "terminal_player": 0,
+      "round": 2,
+      "terminal_successful_moves": "左左下右左左上上左左",
+      "terminal_wall": "左",
+      "terminal_stop": false,
+      "start": [
+        [
+          6,
+          3
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "end": [
+        [
+          9,
+          1
+        ],
+        [
+          9,
+          1
+        ]
+      ],
+      "exits": [
+        [
+          8,
+          5
+        ]
+      ],
+      "history_matches_both_endpoints": true,
+      "tactical_remarks": [],
+      "own_replay_decisions": 11,
+      "recorded_first_step_disagreements": 2,
+      "differences": {
+        "kuansong_2026_11_25_v59": 0,
+        "kuansong_2026_11_27_v72": 0,
+        "kuansong_2026_11_27_v84": 0,
+        "kuansong_2026_11_27_v83": 3
+      },
+      "own_turns": [
+        {
+          "round": 1,
+          "successful": "右",
+          "wall": "上",
+          "explicit_stop": false
+        },
+        {
+          "round": 2,
+          "successful": "左左下右左左上上左左",
+          "wall": "左",
+          "explicit_stop": false
+        }
+      ]
+    },
+    {
+      "game": "3313",
+      "beijing_start": "2026-11-27T14:09:09+08:00",
+      "seat": 1,
+      "own_score": 151,
+      "opponent_score": -83,
+      "outcome": "capture",
+      "terminal_player": 1,
+      "round": 4,
+      "terminal_successful_moves": "下下下左上下",
+      "terminal_wall": "下",
+      "terminal_stop": false,
+      "start": [
+        [
+          6,
+          6
+        ],
+        [
+          1,
+          7
+        ]
+      ],
+      "end": [
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "exits": [
+        [
+          8,
+          2
+        ]
+      ],
+      "history_matches_both_endpoints": true,
+      "tactical_remarks": [],
+      "own_replay_decisions": 17,
+      "recorded_first_step_disagreements": 1,
+      "differences": {
+        "kuansong_2026_11_25_v59": 0,
+        "kuansong_2026_11_27_v72": 0,
+        "kuansong_2026_11_27_v84": 0,
+        "kuansong_2026_11_27_v83": 0
+      },
+      "own_turns": [
+        {
+          "round": 1,
+          "successful": "",
+          "wall": "",
+          "explicit_stop": true
+        },
+        {
+          "round": 2,
+          "successful": "上下下下",
+          "wall": "",
+          "explicit_stop": true
+        },
+        {
+          "round": 3,
+          "successful": "下左上",
+          "wall": "上",
+          "explicit_stop": false
+        },
+        {
+          "round": 4,
+          "successful": "下下下左上下",
+          "wall": "下",
+          "explicit_stop": false
+        }
+      ]
+    },
+    {
+      "game": "3421",
+      "beijing_start": "2026-11-27T14:43:59+08:00",
+      "seat": 1,
+      "own_score": 25,
+      "opponent_score": 202,
+      "outcome": "escape",
+      "terminal_player": 0,
+      "round": 3,
+      "terminal_successful_moves": "下下右下下下下下右下",
+      "terminal_wall": "",
+      "terminal_stop": false,
+      "start": [
+        [
+          3,
+          6
+        ],
+        [
+          2,
+          8
+        ]
+      ],
+      "end": [
+        [
+          8,
+          8
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "exits": [
+        [
+          8,
+          8
+        ]
+      ],
+      "history_matches_both_endpoints": true,
+      "tactical_remarks": [],
+      "own_replay_decisions": 9,
+      "recorded_first_step_disagreements": 1,
+      "differences": {
+        "kuansong_2026_11_25_v59": 0,
+        "kuansong_2026_11_27_v72": 0,
+        "kuansong_2026_11_27_v84": 0,
+        "kuansong_2026_11_27_v83": 0
+      },
+      "own_turns": [
+        {
+          "round": 1,
+          "successful": "",
+          "wall": "",
+          "explicit_stop": true
+        },
+        {
+          "round": 2,
+          "successful": "下上上右上左左",
+          "wall": "上",
+          "explicit_stop": false
+        }
+      ]
+    },
+    {
+      "game": "3481",
+      "beijing_start": "2026-11-27T15:10:23+08:00",
+      "seat": 0,
+      "own_score": 145,
+      "opponent_score": -83,
+      "outcome": "capture",
+      "terminal_player": 0,
+      "round": 2,
+      "terminal_successful_moves": "上上右上上右左上上上",
+      "terminal_wall": "右",
+      "terminal_stop": false,
+      "start": [
+        [
+          4,
+          5
+        ],
+        [
+          8,
+          3
+        ]
+      ],
+      "end": [
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          6
+        ]
+      ],
+      "exits": [
+        [
+          5,
+          2
+        ]
+      ],
+      "history_matches_both_endpoints": true,
+      "tactical_remarks": [],
+      "own_replay_decisions": 14,
+      "recorded_first_step_disagreements": 1,
+      "differences": {
+        "kuansong_2026_11_25_v59": 0,
+        "kuansong_2026_11_27_v72": 0,
+        "kuansong_2026_11_27_v84": 0,
+        "kuansong_2026_11_27_v83": 2
+      },
+      "own_turns": [
+        {
+          "round": 1,
+          "successful": "下下",
+          "wall": "右",
+          "explicit_stop": false
+        },
+        {
+          "round": 2,
+          "successful": "上上右上上右左上上上",
+          "wall": "右",
+          "explicit_stop": false
+        }
+      ]
+    },
+    {
+      "game": "3523",
+      "beijing_start": "2026-11-27T15:15:25+08:00",
+      "seat": 1,
+      "own_score": 132,
+      "opponent_score": -78,
+      "outcome": "capture",
+      "terminal_player": 1,
+      "round": 2,
+      "terminal_successful_moves": "左下下下右下下上上",
+      "terminal_wall": "",
+      "terminal_stop": true,
+      "start": [
+        [
+          5,
+          8
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "end": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "exits": [
+        [
+          5,
+          2
+        ]
+      ],
+      "history_matches_both_endpoints": true,
+      "tactical_remarks": [],
+      "own_replay_decisions": 13,
+      "recorded_first_step_disagreements": 0,
+      "differences": {
+        "kuansong_2026_11_25_v59": 0,
+        "kuansong_2026_11_27_v72": 0,
+        "kuansong_2026_11_27_v84": 0,
+        "kuansong_2026_11_27_v83": 0
+      },
+      "own_turns": [
+        {
+          "round": 1,
+          "successful": "上右",
+          "wall": "上",
+          "explicit_stop": false
+        },
+        {
+          "round": 2,
+          "successful": "左下下下右下下上上",
+          "wall": "",
+          "explicit_stop": true
+        }
+      ]
+    },
+    {
+      "game": "3570",
+      "beijing_start": "2026-11-27T15:20:13+08:00",
+      "seat": 1,
+      "own_score": 161,
+      "opponent_score": -60,
+      "outcome": "capture",
+      "terminal_player": 1,
+      "round": 4,
+      "terminal_successful_moves": "左上左下",
+      "terminal_wall": "右",
+      "terminal_stop": false,
+      "start": [
+        [
+          3,
+          2
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "end": [
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "exits": [
+        [
+          8,
+          5
+        ]
+      ],
+      "history_matches_both_endpoints": true,
+      "tactical_remarks": [
+        [
+          765,
+          "天天赌"
+        ]
+      ],
+      "own_replay_decisions": 24,
+      "recorded_first_step_disagreements": 2,
+      "differences": {
+        "kuansong_2026_11_25_v59": 0,
+        "kuansong_2026_11_27_v72": 0,
+        "kuansong_2026_11_27_v84": 0,
+        "kuansong_2026_11_27_v83": 2
+      },
+      "own_turns": [
+        {
+          "round": 1,
+          "successful": "左下右",
+          "wall": "",
+          "explicit_stop": true
+        },
+        {
+          "round": 2,
+          "successful": "上上右",
+          "wall": "右",
+          "explicit_stop": false
+        },
+        {
+          "round": 3,
+          "successful": "下上上上上右左上上左左",
+          "wall": "",
+          "explicit_stop": true
+        },
+        {
+          "round": 4,
+          "successful": "左上左下",
+          "wall": "右",
+          "explicit_stop": false
+        }
+      ]
+    },
+    {
+      "game": "3662",
+      "beijing_start": "2026-11-27T15:34:33+08:00",
+      "seat": 0,
+      "own_score": 148,
+      "opponent_score": -64,
+      "outcome": "capture",
+      "terminal_player": 0,
+      "round": 4,
+      "terminal_successful_moves": "左上左上",
+      "terminal_wall": "上",
+      "terminal_stop": false,
+      "start": [
+        [
+          3,
+          1
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "end": [
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "exits": [
+        [
+          8,
+          5
+        ]
+      ],
+      "history_matches_both_endpoints": true,
+      "tactical_remarks": [],
+      "own_replay_decisions": 19,
+      "recorded_first_step_disagreements": 0,
+      "differences": {
+        "kuansong_2026_11_25_v59": 0,
+        "kuansong_2026_11_27_v72": 0,
+        "kuansong_2026_11_27_v84": 0,
+        "kuansong_2026_11_27_v83": 2
+      },
+      "own_turns": [
+        {
+          "round": 1,
+          "successful": "下右右",
+          "wall": "右",
+          "explicit_stop": false
+        },
+        {
+          "round": 2,
+          "successful": "下下下",
+          "wall": "",
+          "explicit_stop": true
+        },
+        {
+          "round": 3,
+          "successful": "下下上上左",
+          "wall": "下",
+          "explicit_stop": false
+        },
+        {
+          "round": 4,
+          "successful": "左上左上",
+          "wall": "上",
+          "explicit_stop": false
+        }
+      ]
+    },
+    {
+      "game": "3736",
+      "beijing_start": "2026-11-27T15:41:44+08:00",
+      "seat": 1,
+      "own_score": 138,
+      "opponent_score": -52,
+      "outcome": "capture",
+      "terminal_player": 1,
+      "round": 4,
+      "terminal_successful_moves": "下下左左左左",
+      "terminal_wall": "上",
+      "terminal_stop": false,
+      "start": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "end": [
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          9
+        ]
+      ],
+      "exits": [
+        [
+          8,
+          2
+        ]
+      ],
+      "history_matches_both_endpoints": true,
+      "tactical_remarks": [],
+      "own_replay_decisions": 12,
+      "recorded_first_step_disagreements": 2,
+      "differences": {
+        "kuansong_2026_11_25_v59": 0,
+        "kuansong_2026_11_27_v72": 0,
+        "kuansong_2026_11_27_v84": 0,
+        "kuansong_2026_11_27_v83": 1
+      },
+      "own_turns": [
+        {
+          "round": 1,
+          "successful": "",
+          "wall": "",
+          "explicit_stop": true
+        },
+        {
+          "round": 2,
+          "successful": "上下左下",
+          "wall": "右",
+          "explicit_stop": false
+        },
+        {
+          "round": 3,
+          "successful": "上上右上",
+          "wall": "右",
+          "explicit_stop": false
+        },
+        {
+          "round": 4,
+          "successful": "下下左左左左",
+          "wall": "上",
+          "explicit_stop": false
+        }
+      ]
+    },
+    {
+      "game": "3821",
+      "beijing_start": "2026-11-27T15:51:32+08:00",
+      "seat": 1,
+      "own_score": 22,
+      "opponent_score": 222,
+      "outcome": "escape",
+      "terminal_player": 0,
+      "round": 8,
+      "terminal_successful_moves": "上右右右右右上",
+      "terminal_wall": "",
+      "terminal_stop": false,
+      "start": [
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "end": [
+        [
+          2,
+          8
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "exits": [
+        [
+          2,
+          8
+        ]
+      ],
+      "history_matches_both_endpoints": true,
+      "tactical_remarks": [
+        [
+          1471,
+          "根本没有逃生舱"
+        ],
+        [
+          725,
+          "他不会继撞墙装糖后学会了挂机装糖吧"
+        ]
+      ],
+      "own_replay_decisions": 5,
+      "recorded_first_step_disagreements": 0,
+      "differences": {
+        "kuansong_2026_11_25_v59": 0,
+        "kuansong_2026_11_27_v72": 0,
+        "kuansong_2026_11_27_v84": 0,
+        "kuansong_2026_11_27_v83": 0
+      },
+      "own_turns": [
+        {
+          "round": 1,
+          "successful": "下右",
+          "wall": "",
+          "explicit_stop": true
+        },
+        {
+          "round": 2,
+          "successful": "左上",
+          "wall": "",
+          "explicit_stop": false
+        },
+        {
+          "round": 3,
+          "successful": "",
+          "wall": "",
+          "explicit_stop": false
+        },
+        {
+          "round": 4,
+          "successful": "",
+          "wall": "",
+          "explicit_stop": false
+        },
+        {
+          "round": 5,
+          "successful": "",
+          "wall": "",
+          "explicit_stop": false
+        },
+        {
+          "round": 6,
+          "successful": "",
+          "wall": "",
+          "explicit_stop": false
+        },
+        {
+          "round": 7,
+          "successful": "",
+          "wall": "",
+          "explicit_stop": false
+        }
+      ]
+    },
+    {
+      "game": "3969",
+      "beijing_start": "2026-11-27T16:24:24+08:00",
+      "seat": 0,
+      "own_score": -75,
+      "opponent_score": 153,
+      "outcome": "capture",
+      "terminal_player": 1,
+      "round": 2,
+      "terminal_successful_moves": "上上右下上上上右右左左下下下",
+      "terminal_wall": "左",
+      "terminal_stop": false,
+      "start": [
+        [
+          8,
+          4
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "end": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "exits": [
+        [
+          5,
+          2
+        ]
+      ],
+      "history_matches_both_endpoints": true,
+      "tactical_remarks": [],
+      "own_replay_decisions": 7,
+      "recorded_first_step_disagreements": 0,
+      "differences": {
+        "kuansong_2026_11_25_v59": 0,
+        "kuansong_2026_11_27_v72": 0,
+        "kuansong_2026_11_27_v84": 0,
+        "kuansong_2026_11_27_v83": 1
+      },
+      "own_turns": [
+        {
+          "round": 1,
+          "successful": "左",
+          "wall": "上",
+          "explicit_stop": false
+        },
+        {
+          "round": 2,
+          "successful": "左下下下",
+          "wall": "左",
+          "explicit_stop": false
+        }
+      ]
+    },
+    {
+      "game": "4034",
+      "beijing_start": "2026-11-27T16:50:53+08:00",
+      "seat": 1,
+      "own_score": 140,
+      "opponent_score": -60,
+      "outcome": "capture",
+      "terminal_player": 1,
+      "round": 3,
+      "terminal_successful_moves": "右上",
+      "terminal_wall": "左",
+      "terminal_stop": false,
+      "start": [
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "end": [
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "exits": [
+        [
+          8,
+          2
+        ]
+      ],
+      "history_matches_both_endpoints": true,
+      "tactical_remarks": [],
+      "own_replay_decisions": 15,
+      "recorded_first_step_disagreements": 0,
+      "differences": {
+        "kuansong_2026_11_25_v59": 0,
+        "kuansong_2026_11_27_v72": 0,
+        "kuansong_2026_11_27_v84": 0,
+        "kuansong_2026_11_27_v83": 3
+      },
+      "own_turns": [
+        {
+          "round": 1,
+          "successful": "左上",
+          "wall": "",
+          "explicit_stop": true
+        },
+        {
+          "round": 2,
+          "successful": "下右下左右上上下",
+          "wall": "左",
+          "explicit_stop": false
+        },
+        {
+          "round": 3,
+          "successful": "右上",
+          "wall": "左",
+          "explicit_stop": false
+        }
+      ]
+    },
+    {
+      "game": "4109",
+      "beijing_start": "2026-11-27T17:04:41+08:00",
+      "seat": 0,
+      "own_score": 158,
+      "opponent_score": -51,
+      "outcome": "capture",
+      "terminal_player": 0,
+      "round": 3,
+      "terminal_successful_moves": "下左左下下左下左左上左",
+      "terminal_wall": "",
+      "terminal_stop": true,
+      "start": [
+        [
+          6,
+          9
+        ],
+        [
+          8,
+          5
+        ]
+      ],
+      "end": [
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "exits": [
+        [
+          2,
+          2
+        ]
+      ],
+      "history_matches_both_endpoints": true,
+      "tactical_remarks": [],
+      "own_replay_decisions": 22,
+      "recorded_first_step_disagreements": 0,
+      "differences": {
+        "kuansong_2026_11_25_v59": 0,
+        "kuansong_2026_11_27_v72": 0,
+        "kuansong_2026_11_27_v84": 0,
+        "kuansong_2026_11_27_v83": 0
+      },
+      "own_turns": [
+        {
+          "round": 1,
+          "successful": "右",
+          "wall": "上",
+          "explicit_stop": false
+        },
+        {
+          "round": 2,
+          "successful": "左左上上左左下",
+          "wall": "左",
+          "explicit_stop": false
+        },
+        {
+          "round": 3,
+          "successful": "下左左下下左下左左上左",
+          "wall": "",
+          "explicit_stop": true
+        }
+      ]
+    },
+    {
+      "game": "4193",
+      "beijing_start": "2026-11-27T17:15:45+08:00",
+      "seat": 1,
+      "own_score": 136,
+      "opponent_score": -67,
+      "outcome": "capture",
+      "terminal_player": 1,
+      "round": 2,
+      "terminal_successful_moves": "下上上下下下左上上上左",
+      "terminal_wall": "",
+      "terminal_stop": true,
+      "start": [
+        [
+          1,
+          6
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "end": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "exits": [
+        [
+          5,
+          8
+        ]
+      ],
+      "history_matches_both_endpoints": true,
+      "tactical_remarks": [],
+      "own_replay_decisions": 14,
+      "recorded_first_step_disagreements": 1,
+      "differences": {
+        "kuansong_2026_11_25_v59": 0,
+        "kuansong_2026_11_27_v72": 0,
+        "kuansong_2026_11_27_v84": 0,
+        "kuansong_2026_11_27_v83": 1
+      },
+      "own_turns": [
+        {
+          "round": 1,
+          "successful": "下",
+          "wall": "左",
+          "explicit_stop": false
+        },
+        {
+          "round": 2,
+          "successful": "下上上下下下左上上上左",
+          "wall": "",
+          "explicit_stop": true
+        }
+      ]
+    }
+  ],
+  "step_checks": {
+    "validated": 178,
+    "unknown_edge": 4
+  },
+  "alternatives": {
+    "kuansong_2026_11_25_v59": {
+      "prefixes": 182,
+      "moves": 138,
+      "comparable": 180,
+      "stop": 10,
+      "wall": 16,
+      "lands_on_rival": 9,
+      "wall_capture": 4,
+      "stop_capture": 3,
+      "unknown": 2
+    },
+    "kuansong_2026_11_27_v72": {
+      "prefixes": 182,
+      "moves": 138,
+      "comparable": 180,
+      "stop": 10,
+      "wall": 16,
+      "lands_on_rival": 9,
+      "wall_capture": 4,
+      "stop_capture": 3,
+      "unknown": 2
+    },
+    "kuansong_2026_11_27_v84": {
+      "prefixes": 182,
+      "moves": 138,
+      "comparable": 180,
+      "stop": 10,
+      "wall": 16,
+      "lands_on_rival": 9,
+      "wall_capture": 4,
+      "stop_capture": 3,
+      "unknown": 2
+    },
+    "kuansong_2026_11_27_v83": {
+      "prefixes": 182,
+      "moves": 140,
+      "comparable": 178,
+      "unknown": 4,
+      "different_action": 15,
+      "stop": 9,
+      "wall": 13,
+      "lands_on_rival": 9,
+      "wall_capture": 4,
+      "avoids_baseline_wall": 3,
+      "stop_capture": 3,
+      "introduces_wall": 1
+    }
+  },
+  "manually_read_labels": {
+    "3421": "end seat 1 at row 7 col 7",
+    "4034": "start seat 1 at row 4 col 4",
+    "4193": "start seat 0 at row 1 col 6"
+  }
+}

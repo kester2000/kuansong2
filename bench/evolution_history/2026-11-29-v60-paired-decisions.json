@@ -1,0 +1,54 @@
+{
+  "gain": {
+    "seed": 206030011,
+    "seat": 1,
+    "opponents": [
+      "kuansong_2026_11_25_v54",
+      "kuansong_11_23"
+    ],
+    "candidate_raw": {
+      "1": 191,
+      "2": 89,
+      "3": -45
+    },
+    "incumbent_raw": {
+      "1": 88,
+      "2": 89,
+      "3": 61
+    },
+    "zero_sum_seat_gain": 661,
+    "round": 6,
+    "step": 2,
+    "normalized_view_sha256": "dc34c49938ff58b970945c8a0db8a11068bc963d1d453a2ed2411104faf9b605",
+    "candidate_action": "下",
+    "incumbent_action": "停止",
+    "candidate_reason": "当前猎物为1号，向下推进并根据墙壁和声响更新判断。",
+    "incumbent_reason": "当前猎物为1号，结束行动并核对捕捉结果。"
+  },
+  "loss": {
+    "seed": 206030031,
+    "seat": 2,
+    "opponents": [
+      "kuansong_field_earlier_sparring",
+      "greedy_walk"
+    ],
+    "candidate_raw": {
+      "1": 214,
+      "2": 138,
+      "3": -65
+    },
+    "incumbent_raw": {
+      "1": 123,
+      "2": 304,
+      "3": -65
+    },
+    "zero_sum_seat_gain": -1086,
+    "round": 2,
+    "step": 1,
+    "normalized_view_sha256": "87a8bb1a9c2fad7ec95a6535ac30c484c2210385ea8fdfb5b20a184434aef92f",
+    "candidate_action": "右",
+    "incumbent_action": "停止",
+    "candidate_reason": "当前猎物为1号，向右推进并根据墙壁和声响更新判断。",
+    "incumbent_reason": "当前猎物为1号，结束行动并核对捕捉结果。"
+  }
+}

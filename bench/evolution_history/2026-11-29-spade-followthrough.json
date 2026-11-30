@@ -1,0 +1,2475 @@
+{
+  "date": "2026-11-29",
+  "track": "two_player",
+  "candidate": "2-Endgame-v009",
+  "direct_parent": "2-Endgame-v008",
+  "promotion": false,
+  "versions_sha256": {
+    "2-Endgame-v009": "594e6e5be6cfe3823f20b1a1a3ff34f120d07c503cc884c5578e314aa0c0ac35",
+    "2-Endgame-v008": "6803b5a9fd0a1251585e5758a7e5bc4411a19ec30119480d596ccedfcc0ecc3d",
+    "2-Echo-v002": "a4d01ef89f2ecf45c8ba295655311a29c1143591db3d66024c676a465e8e4e46"
+  },
+  "environment": {
+    "referee_sha256": "4cb01e3c8055e7a84ff5d1776ed9000dd78b00d09a51f0b596a756debccf72aa",
+    "plugin_sha256": "d93c50af775d91304ece5713b7f1d777498e584471fc5674a0b53cbea83297cd",
+    "public_sheet_renderer_sha256": "c038d234cc18a40e357dced7b136401198ef424a515a4bc0f3007423ff9c9b3d",
+    "core_sha256": "115ce661f963683e9e7ea394f0c65027d9beac0aceb1eb6738733f5518b33cb5",
+    "game_runner_sha256": "d01a9ff9b895a1f697273e55f51852b930262887ce1f5a3526aae81be881b66f"
+  },
+  "real_games_fixed_seat_replay": {
+    "source": "Archived own-seat histories. Restore the recorded prefix after deviating; scores cannot be assigned here.",
+    "prompts": {
+      "1616": 16,
+      "5986": 21,
+      "6060": 4,
+      "6100": 13,
+      "6202": 10,
+      "6613": 4,
+      "6641": 14,
+      "7176": 12,
+      "7241": 6,
+      "7307": 11
+    },
+    "vs_direct_parent": {
+      "checked": 111,
+      "changed": 0,
+      "changes": []
+    },
+    "vs_v002": {
+      "checked": 111,
+      "changed": 2,
+      "changes": [
+        {
+          "game": "6100",
+          "round": 3,
+          "attempt": 3,
+          "parent": "上",
+          "candidate": "左",
+          "field": "上",
+          "candidate_reason": "整组及两个分开的布局样本都优先选择此方向，两组相对原动作的折扣终局值分别增加 0.153921、0.217450。先试一步再判断捕捉或逃生。"
+        },
+        {
+          "game": "7307",
+          "round": 2,
+          "attempt": 6,
+          "parent": "左",
+          "candidate": "右",
+          "field": "左",
+          "candidate_reason": "整组及两个分开的布局样本都优先选择此方向，两组相对原动作的折扣终局值分别增加 0.039024、0.027331。先试一步再判断捕捉或逃生。"
+        }
+      ]
+    },
+    "critical_prompts": {
+      "7307 round 2 attempt 5": {
+        "parent-archive": "下",
+        "field": "下",
+        "parent-rebuilt": "下",
+        "candidate-v009": "下"
+      },
+      "7307 round 2 attempt 6": {
+        "parent-archive": "左",
+        "field": "左",
+        "parent-rebuilt": "左",
+        "candidate-v009": "右"
+      },
+      "6202 round 4 attempt 1": {
+        "parent-archive": "左左下右",
+        "field": "左左下右",
+        "parent-rebuilt": "左左下右",
+        "candidate-v009": "左左下右"
+      }
+    }
+  },
+  "7307_same_turn": {
+    "source": "Single-turn counterfactual from observed 7307 round 2 step 5. E8 is its reconstructed field and E7 a tested compatible substitute. No new game or opponent turn is played.",
+    "v009_identical_own_inputs_after_steps": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "autonomous_outcomes": [
+      {
+        "version": "v008",
+        "center": "E8",
+        "route": "右左左左下",
+        "last_step": 10,
+        "outcome": "撞墙，交权",
+        "sha256": "6803b5a9fd0a1251585e5758a7e5bc4411a19ec30119480d596ccedfcc0ecc3d"
+      },
+      {
+        "version": "v008",
+        "center": "E7",
+        "route": "右左左左下",
+        "last_step": 10,
+        "outcome": "到达逃生舱",
+        "sha256": "6803b5a9fd0a1251585e5758a7e5bc4411a19ec30119480d596ccedfcc0ecc3d"
+      },
+      {
+        "version": "v009",
+        "center": "E8",
+        "route": "右左左左右上上右左上上左右上上右上",
+        "last_step": 22,
+        "outcome": "到达逃生舱",
+        "sha256": "594e6e5be6cfe3823f20b1a1a3ff34f120d07c503cc884c5578e314aa0c0ac35"
+      },
+      {
+        "version": "v009",
+        "center": "E7",
+        "route": "右左左左右上上右左上上左右上上右上",
+        "last_step": 22,
+        "outcome": "撞墙，交权",
+        "sha256": "594e6e5be6cfe3823f20b1a1a3ff34f120d07c503cc884c5578e314aa0c0ac35"
+      }
+    ],
+    "local_step14_intervention": {
+      "E7": {
+        "decision_input_sha256": "c97adbdc9d048af081c8c72e22c6b8bfc9b4b2fa79b60d88f886a335f1966c8a",
+        "from": [
+          6,
+          5
+        ],
+        "forced_step": 14,
+        "action": "上",
+        "edge": "普通",
+        "at": [
+          6,
+          5
+        ],
+        "outcome": "撞墙，交权",
+        "unmodified_outcome_step": 22,
+        "steps_saved": 8
+      },
+      "E8": {
+        "decision_input_sha256": "c97adbdc9d048af081c8c72e22c6b8bfc9b4b2fa79b60d88f886a335f1966c8a",
+        "from": [
+          6,
+          5
+        ],
+        "forced_step": 14,
+        "action": "上",
+        "edge": "空",
+        "at": [
+          5,
+          5
+        ],
+        "outcome": "到达逃生舱",
+        "unmodified_outcome_step": 22,
+        "steps_saved": 8
+      }
+    },
+    "v009_unmodified_steps14_21": [
+      {
+        "step": 14,
+        "cell": [
+          6,
+          4
+        ],
+        "effect": "对手收到方位",
+        "direction_to_opponent": "正下"
+      },
+      {
+        "step": 15,
+        "cell": [
+          6,
+          4
+        ],
+        "effect": "亚空间，无地形声",
+        "direction_to_opponent": null
+      },
+      {
+        "step": 16,
+        "cell": [
+          4,
+          6
+        ],
+        "effect": "心跳掩盖门声",
+        "direction_to_opponent": null
+      },
+      {
+        "step": 17,
+        "cell": [
+          4,
+          5
+        ],
+        "effect": "空地，无地形声",
+        "direction_to_opponent": null
+      },
+      {
+        "step": 18,
+        "cell": [
+          4,
+          6
+        ],
+        "effect": "对手收到方位",
+        "direction_to_opponent": "右上"
+      },
+      {
+        "step": 19,
+        "cell": [
+          4,
+          6
+        ],
+        "effect": "亚空间，无地形声",
+        "direction_to_opponent": null
+      },
+      {
+        "step": 20,
+        "cell": [
+          6,
+          4
+        ],
+        "effect": "对手收到方位",
+        "direction_to_opponent": "正下"
+      },
+      {
+        "step": 21,
+        "cell": [
+          6,
+          5
+        ],
+        "effect": "空地，无地形声",
+        "direction_to_opponent": null
+      }
+    ],
+    "geometric_opponent_opportunities_after_handoff": {
+      "E8": {
+        "opponent_start": [
+          5,
+          4
+        ],
+        "our_wall_collision_site": [
+          4,
+          5
+        ],
+        "movement_to_site_before_stop": "上右",
+        "movement_count": 2
+      },
+      "E7": {
+        "opponent_start": [
+          5,
+          4
+        ],
+        "our_wall_collision_site": [
+          6,
+          5
+        ],
+        "movement_to_site_before_stop": "下上上左右上上右",
+        "movement_count": 8,
+        "alternative_opponent_escape": "下上上左下"
+      }
+    },
+    "opportunity_scope": "The fixed opponent location and map are used only for evaluation. A route to the wall-collision cell requires a further stop to catch. No opponent behavior, information or win probability is inferred.",
+    "sound_scope": "Receiver position is taken from the reconstructed field for evaluation only. Both layouts have no jammer. The counterfactual stops before these eight steps and yields no portal sound."
+  },
+  "7307_counterpart_validation": {
+    "construction": "Only replace the central E8 with E7, in the public candidate pool. Keep the eight other blocks and both starts. Own starting/post-collision wall reports, both players' first turn, own R2 through step 9, including position, terrain, collision and portal phase, match. The two central templates share all nine grounds and paired gates; only E7 has a north entrance, only E8 a south entrance.",
+    "start_constraints_by_central_module": {
+      "E7": {
+        "largest_component": 78,
+        "own_to_other": 6,
+        "own_to_exit": 8,
+        "other_to_exit": 11
+      },
+      "E8": {
+        "largest_component": 78,
+        "own_to_other": 6,
+        "own_to_exit": 9,
+        "other_to_exit": 6
+      }
+    }
+  },
+  "7307_own_samples": {
+    "before_attempt_10": {
+      "audible": [
+        0.0,
+        0.0,
+        0.4966670210880179,
+        1.0
+      ],
+      "base": "下",
+      "base_reason": "向下试走。按地形与公开步数，剩余 2 步内有路线可能抵达逃生舱或完成点杀。",
+      "diagnostic_halves": [
+        [
+          0.0,
+          0.49895701912472534,
+          0.40224880446929867,
+          0.539933692498032,
+          0.0
+        ],
+        [
+          0.0,
+          0.4804940463172885,
+          0.4179155457530279,
+          0.44143101748549785,
+          0.0
+        ]
+      ],
+      "diagnostic_values": [
+        0.0,
+        0.4897429884813585,
+        0.4100673630392294,
+        0.43314122947456923,
+        0.0
+      ],
+      "enter_rolling": true,
+      "finish_values": [
+        0.0,
+        0.4897429884813585,
+        0.4100673630392294,
+        0.43314122947456923,
+        0.0
+      ],
+      "from_start": true,
+      "horizons": {
+        "10": [
+          0.0,
+          0.4897429884813585,
+          0.4100673630392294,
+          0.43314122947456923,
+          0.0
+        ],
+        "11": [
+          0.0,
+          0.4897429884813585,
+          0.4100673630392294,
+          0.43314122947456923,
+          0.0
+        ],
+        "2": [
+          0.0,
+          0.4897429884813585,
+          0.2057279000514378,
+          0.0,
+          0.0
+        ],
+        "3": [
+          0.0,
+          0.4897429884813585,
+          0.2057279000514378,
+          0.0,
+          0.0
+        ],
+        "4": [
+          0.0,
+          0.4897429884813585,
+          0.2057279000514378,
+          0.17168812519352558,
+          0.0
+        ],
+        "5": [
+          0.0,
+          0.4897429884813585,
+          0.2057279000514378,
+          0.43314122947456923,
+          0.0
+        ],
+        "6": [
+          0.0,
+          0.4897429884813585,
+          0.2057279000514378,
+          0.43314122947456923,
+          0.0
+        ],
+        "7": [
+          0.0,
+          0.4897429884813585,
+          0.4100673630392294,
+          0.43314122947456923,
+          0.0
+        ],
+        "8": [
+          0.0,
+          0.4897429884813585,
+          0.4100673630392294,
+          0.43314122947456923,
+          0.0
+        ],
+        "9": [
+          0.0,
+          0.4897429884813585,
+          0.4100673630392294,
+          0.43314122947456923,
+          0.0
+        ]
+      },
+      "in_transit": 0.0,
+      "instant_exit": [
+        0.0,
+        0.503332978911982,
+        0.0,
+        0.0
+      ],
+      "local_tile_mass": {
+        "E7_loc1": 0.503332978911982,
+        "E8_loc1": 0.4966670210880179
+      },
+      "open": [
+        0.0,
+        0.503332978911982,
+        0.4966670210880179,
+        1.0
+      ],
+      "portal_entry": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "recovery": 0,
+      "requests": 9,
+      "round": 2,
+      "route": "",
+      "selected": "下",
+      "together": false,
+      "turn_budget": 24,
+      "valid": 160,
+      "visited_loud": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "wall_no_capture": [
+        1.0,
+        0.4966670210880179,
+        0.503332978911982,
+        0.0
+      ]
+    },
+    "return_decisions": [
+      {
+        "attempt": 10,
+        "remaining": 15,
+        "horizon": 11,
+        "modules": {
+          "E7": 0.503332978911982,
+          "E8": 0.4966670210880179
+        },
+        "mass": [
+          0.5009454468970729,
+          0.49905455310292707
+        ],
+        "halves": [
+          {
+            "gate": 0.539933692498032,
+            "parent": 0.49895701912472534,
+            "penalty": 0.22111957612877825,
+            "wall": 0.487197308196582
+          },
+          {
+            "gate": 0.44143101748549785,
+            "parent": 0.4804940463172885,
+            "penalty": 0.24040884114492536,
+            "wall": 0.5061726142679459
+          }
+        ],
+        "wall": 0.49666702108801775,
+        "parentValue": 0.4897429884813585,
+        "penalty": 0.23074597166109545,
+        "gateValue": 0.43314122947456923,
+        "alternative5Cost": 0.2110971848525809,
+        "alternative5Wall": 0.503332978911982,
+        "parent_net": 0.25899701682026305,
+        "gate_value_minus_fixed_route_delayed_collision_cost": 0.24393570941738071
+      },
+      {
+        "attempt": 14,
+        "remaining": 11,
+        "horizon": 11,
+        "modules": {
+          "E7": 0.5035053631318895,
+          "E8": 0.49649463686811124
+        },
+        "mass": [
+          0.448942301599747,
+          0.5510576984002539
+        ],
+        "halves": [
+          {
+            "gate": 0.43801514978140665,
+            "parent": 0.4843051404964888,
+            "penalty": 0.3166558471197125,
+            "wall": 0.5022557651629097
+          },
+          {
+            "gate": 0.43999274515783277,
+            "parent": 0.48209873120877395,
+            "penalty": 0.37181372276797536,
+            "wall": 0.5045234006076317
+          }
+        ],
+        "wall": 0.5035053631318894,
+        "parentValue": 0.48308928167267223,
+        "penalty": 0.34705101912309194,
+        "gateValue": 0.4391049189379075,
+        "alternative5Cost": 0.40331501141609327,
+        "alternative5Wall": 0.49649463686811124,
+        "parent_net": 0.1360382625495803,
+        "gate_value_minus_fixed_route_delayed_collision_cost": 0.07761536835416416
+      },
+      {
+        "attempt": 18,
+        "remaining": 7,
+        "horizon": 7,
+        "modules": {
+          "E7": 0.5054312704762173,
+          "E8": 0.49456872952378306
+        },
+        "mass": [
+          0.5640744392619557,
+          0.4359255607380444
+        ],
+        "halves": [
+          {
+            "gate": 0.4385171963870849,
+            "parent": 0.483745005543284,
+            "penalty": 0.39379471900271645,
+            "wall": 0.5028314434293081
+          },
+          {
+            "gate": 0.42198713059411735,
+            "parent": 0.5021876511556772,
+            "penalty": 0.35467624319824637,
+            "wall": 0.48387702861698134
+          }
+        ],
+        "wall": 0.4945687295237831,
+        "parentValue": 0.4917846261733594,
+        "penalty": 0.3767419755024352,
+        "gateValue": 0.4313113181872487,
+        "alternative5Cost": 0.3498840409783712,
+        "alternative5Wall": 0.5054312704762173,
+        "parent_net": 0.11504265067092417,
+        "gate_value_minus_fixed_route_delayed_collision_cost": 0.11771172196689189
+      },
+      {
+        "attempt": 22,
+        "remaining": 3,
+        "horizon": 3,
+        "modules": {
+          "E7": 0.5423128093225152,
+          "E8": 0.45768719067748564
+        },
+        "mass": [
+          0.42607384485997424,
+          0.5739261551400265
+        ],
+        "halves": [
+          {
+            "gate": 0.0,
+            "parent": 0.47944805610093183,
+            "penalty": 0.36377645083182314,
+            "wall": 0.5072476299065449
+          },
+          {
+            "gate": 0.0,
+            "parent": 0.42000065286590327,
+            "penalty": 0.4138262506920983,
+            "wall": 0.5683446527585784
+          }
+        ],
+        "wall": 0.5423128093225152,
+        "parentValue": 0.4453296365291935,
+        "penalty": 0.392501340031159,
+        "gateValue": 0.0,
+        "alternative5Cost": 0.3673346947401334,
+        "alternative5Wall": 0.45768719067748564,
+        "parent_net": 0.0528282964980345
+      }
+    ],
+    "units": "Values are discounted turn-terminal opportunity, not game win probabilities. Half values/costs are normalized by half mass. Collision cost weights the probability of an empty collision by the sampled rival's reachability, distance discount and the existing public disclosure heuristic. A separate fixed-route sensitivity check subtracts the expected fifth-command empty-collision cost from return value with four extra discounts, holding current disclosure fixed. It does not model disclosure along that future route."
+  },
+  "one_command_interventions": {
+    "scope": "Official referee on the two prior sample maps; same strategies, opponents, maps and seats. Intervene on v008 only once. Resume autonomous play on actual subsequent observations. Prefix actions and normalized input were verified against unmodified controls. No human opponent.",
+    "cases": [
+      {
+        "seed": 38729203,
+        "host": 1,
+        "actual_player_number": 1,
+        "after_R2_steps": null,
+        "replaced": null,
+        "with_action": null,
+        "score_ours_then_rival": [
+          -53,
+          135
+        ],
+        "ours_acted_in_round3": false
+      },
+      {
+        "seed": 38729203,
+        "host": 1,
+        "actual_player_number": 1,
+        "after_R2_steps": 5,
+        "replaced": "右",
+        "with_action": "下",
+        "score_ours_then_rival": [
+          147,
+          -72
+        ],
+        "ours_acted_in_round3": true
+      },
+      {
+        "seed": 38729203,
+        "host": 1,
+        "actual_player_number": 1,
+        "after_R2_steps": 5,
+        "replaced": "右",
+        "with_action": "停止",
+        "score_ours_then_rival": [
+          147,
+          -72
+        ],
+        "ours_acted_in_round3": true
+      },
+      {
+        "seed": 38729203,
+        "host": 1,
+        "actual_player_number": 1,
+        "after_R2_steps": 6,
+        "replaced": "上",
+        "with_action": "停止",
+        "score_ours_then_rival": [
+          -59,
+          156
+        ],
+        "ours_acted_in_round3": true
+      },
+      {
+        "seed": 38729203,
+        "host": 1,
+        "actual_player_number": 1,
+        "after_R2_steps": 7,
+        "replaced": "上",
+        "with_action": "停止",
+        "score_ours_then_rival": [
+          156,
+          -62
+        ],
+        "ours_acted_in_round3": true
+      },
+      {
+        "seed": 38729203,
+        "host": 1,
+        "actual_player_number": 1,
+        "after_R2_steps": 8,
+        "replaced": "左",
+        "with_action": "停止",
+        "score_ours_then_rival": [
+          152,
+          -67
+        ],
+        "ours_acted_in_round3": true
+      },
+      {
+        "seed": 38729203,
+        "host": 1,
+        "actual_player_number": 1,
+        "after_R2_steps": 9,
+        "replaced": "左",
+        "with_action": "停止",
+        "score_ours_then_rival": [
+          154,
+          -61
+        ],
+        "ours_acted_in_round3": true
+      },
+      {
+        "seed": 38729203,
+        "host": 1,
+        "actual_player_number": 1,
+        "after_R2_steps": 10,
+        "replaced": "左",
+        "with_action": "停止",
+        "score_ours_then_rival": [
+          -55,
+          137
+        ],
+        "ours_acted_in_round3": false
+      },
+      {
+        "seed": 38729203,
+        "host": 1,
+        "actual_player_number": 1,
+        "after_R2_steps": 11,
+        "replaced": "停止",
+        "with_action": "停止",
+        "score_ours_then_rival": [
+          -53,
+          135
+        ],
+        "ours_acted_in_round3": false
+      },
+      {
+        "seed": 38729211,
+        "host": 2,
+        "actual_player_number": 0,
+        "after_R2_steps": null,
+        "replaced": null,
+        "with_action": null,
+        "score_ours_then_rival": [
+          142,
+          -63
+        ],
+        "ours_acted_in_round3": true
+      },
+      {
+        "seed": 38729211,
+        "host": 2,
+        "actual_player_number": 0,
+        "after_R2_steps": 2,
+        "replaced": "下",
+        "with_action": "右",
+        "score_ours_then_rival": [
+          -80,
+          128
+        ],
+        "ours_acted_in_round3": false
+      },
+      {
+        "seed": 38729211,
+        "host": 2,
+        "actual_player_number": 0,
+        "after_R2_steps": 2,
+        "replaced": "下",
+        "with_action": "停止",
+        "score_ours_then_rival": [
+          123,
+          -75
+        ],
+        "ours_acted_in_round3": true
+      },
+      {
+        "seed": 38729211,
+        "host": 2,
+        "actual_player_number": 0,
+        "after_R2_steps": 3,
+        "replaced": "右",
+        "with_action": "停止",
+        "score_ours_then_rival": [
+          -72,
+          132
+        ],
+        "ours_acted_in_round3": false
+      }
+    ]
+  },
+  "private_bearing_interventions": {
+    "seed": 38729203,
+    "recipient": "2-Echo-v002 (host 2, player 0)",
+    "actor": "2-Endgame-v008 (host 1, player 1)",
+    "scope": "Preserve actual referee, state, history, public sounds, event IDs, timing sequence, and sound kind. In the rival's own inputs replace only the indicated private direction(s) with 不明方位. Once changed, keep the same masked event for all following requests. All actions through v008 ending R2 and the natural next-decision inputs match the control; elapsed countdown is normalized in comparisons. Artificial cue ablation tests this Echo program only.",
+    "cases": [
+      {
+        "private_directions_masked_at_steps": [],
+        "private_event_ids": {
+          "6": 53,
+          "10": 62
+        },
+        "scores_ours_then_rival": [
+          -53,
+          135
+        ],
+        "rival_R3": [
+          "下",
+          "下",
+          "右",
+          "上",
+          "右",
+          "停止"
+        ],
+        "ours_got_R3": false
+      },
+      {
+        "private_directions_masked_at_steps": [
+          6
+        ],
+        "private_event_ids": {
+          "6": 53,
+          "10": 62
+        },
+        "scores_ours_then_rival": [
+          -53,
+          137
+        ],
+        "rival_R3": [
+          "上",
+          "下",
+          "下",
+          "下",
+          "右",
+          "上",
+          "右",
+          "下",
+          "上",
+          "右"
+        ],
+        "ours_got_R3": false
+      },
+      {
+        "private_directions_masked_at_steps": [
+          10
+        ],
+        "private_event_ids": {
+          "6": 53,
+          "10": 62
+        },
+        "scores_ours_then_rival": [
+          207,
+          45
+        ],
+        "rival_R3": [
+          "上",
+          "上",
+          "下",
+          "下",
+          "下",
+          "下",
+          "左",
+          "上",
+          "左",
+          "左",
+          "左",
+          "停止"
+        ],
+        "ours_got_R3": true
+      },
+      {
+        "private_directions_masked_at_steps": [
+          6,
+          10
+        ],
+        "private_event_ids": {
+          "6": 53,
+          "10": 62
+        },
+        "scores_ours_then_rival": [
+          207,
+          45
+        ],
+        "rival_R3": [
+          "上",
+          "上",
+          "下",
+          "下",
+          "下",
+          "下",
+          "左",
+          "上",
+          "左",
+          "左",
+          "左",
+          "停止"
+        ],
+        "ours_got_R3": true
+      }
+    ]
+  },
+  "previous_cases_against_Echo": {
+    "scope": "Two known flip cases, excluded from the independent holdout. Actual seat number 0 played first on each map.",
+    "checks": [
+      {
+        "seed": 38729203,
+        "host": 1,
+        "actual_player_number": 1,
+        "raw": {
+          "2-Endgame-v008": {
+            "1": -53,
+            "2": 135
+          },
+          "2-Endgame-v009": {
+            "1": -53,
+            "2": 135
+          }
+        },
+        "first_action_difference": null
+      },
+      {
+        "seed": 38729211,
+        "host": 2,
+        "actual_player_number": 0,
+        "raw": {
+          "2-Endgame-v008": {
+            "1": -63,
+            "2": 142
+          },
+          "2-Endgame-v009": {
+            "1": -63,
+            "2": 142
+          }
+        },
+        "first_action_difference": null
+      }
+    ]
+  },
+  "holdout": {
+    "start_seed": 38729400,
+    "end_seed": 38729431,
+    "design": "bench.field_challenge",
+    "design_file_sha256": "407c49cf5691c9175bcb3d73828e3331eaff602b9c129c8fc9fd244b1ccf6f09",
+    "manifest_file_sha256": "c7d4c40e726e734fbc05b86ca4941dbf1101a2cbf82c79a7dffd2ef510593546",
+    "score": {
+      "direct_candidate": {
+        "win": 17,
+        "loss": 15
+      },
+      "fixed_opponent": {
+        "2-Endgame-v009": {
+          "loss": 15,
+          "win": 17
+        },
+        "2-Endgame-v008": {
+          "loss": 15,
+          "win": 17
+        }
+      },
+      "different_raw_score_pairs": [
+        {
+          "seed": 38729403,
+          "host": 2,
+          "candidate_scores": {
+            "1": 151,
+            "2": -67
+          },
+          "parent_scores": {
+            "1": 197,
+            "2": 36
+          },
+          "zero_sum_delta": 0
+        },
+        {
+          "seed": 38729413,
+          "host": 1,
+          "candidate_scores": {
+            "1": 147,
+            "2": -78
+          },
+          "parent_scores": {
+            "1": 154,
+            "2": -78
+          },
+          "zero_sum_delta": 0
+        },
+        {
+          "seed": 38729421,
+          "host": 2,
+          "candidate_scores": {
+            "1": -64,
+            "2": 148
+          },
+          "parent_scores": {
+            "1": -64,
+            "2": 149
+          },
+          "zero_sum_delta": 0
+        }
+      ],
+      "games": 96,
+      "maps": 32,
+      "mean_gain": 62.5,
+      "lower_995": 0.0,
+      "by_matchup": {
+        "head_to_head": 125,
+        "same_opponents": 0
+      },
+      "changed_seeds": 1
+    },
+    "pass_gate": false,
+    "maps": [
+      {
+        "seed": 38729400,
+        "direct": true,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": 148,
+              "2": -62
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": 148,
+              "2": -62
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729401,
+        "direct": false,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": 13,
+              "2": 194
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": 13,
+              "2": 194
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": 13,
+              "2": 194
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": 13,
+              "2": 194
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729402,
+        "direct": true,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": -56,
+              "2": 125
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": -56,
+              "2": 125
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729403,
+        "direct": false,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": 22,
+              "2": 190
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": 22,
+              "2": 190
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": 151,
+              "2": -67
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": 197,
+              "2": 36
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729404,
+        "direct": true,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": -58,
+              "2": 181
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": -58,
+              "2": 181
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729405,
+        "direct": false,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": -75,
+              "2": 136
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": -75,
+              "2": 136
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": -75,
+              "2": 136
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": -75,
+              "2": 136
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729406,
+        "direct": true,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": 141,
+              "2": -75
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": 141,
+              "2": -75
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729407,
+        "direct": false,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": -75,
+              "2": 127
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": -75,
+              "2": 127
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": -75,
+              "2": 127
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": -75,
+              "2": 127
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729408,
+        "direct": true,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": -28,
+              "2": 139
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": -28,
+              "2": 139
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729409,
+        "direct": false,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": 139,
+              "2": -83
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": 139,
+              "2": -83
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": 132,
+              "2": -83
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": 132,
+              "2": -83
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729410,
+        "direct": true,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": -72,
+              "2": 156
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": -72,
+              "2": 156
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729411,
+        "direct": false,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": 148,
+              "2": -46
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": 148,
+              "2": -46
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": -56,
+              "2": 153
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": -56,
+              "2": 153
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729412,
+        "direct": true,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": -72,
+              "2": 141
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": -72,
+              "2": 141
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729413,
+        "direct": false,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": 147,
+              "2": -78
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": 154,
+              "2": -78
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": -53,
+              "2": 141
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": -53,
+              "2": 141
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729414,
+        "direct": true,
+        "gain": 2000,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": 139,
+              "2": -63
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": -67,
+              "2": 137
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729415,
+        "direct": false,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": -94,
+              "2": 143
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": -94,
+              "2": 143
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": -94,
+              "2": 143
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": -94,
+              "2": 143
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729416,
+        "direct": true,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": 179,
+              "2": -56
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": 179,
+              "2": -56
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729417,
+        "direct": false,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": -67,
+              "2": 143
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": -67,
+              "2": 143
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": -67,
+              "2": 143
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": -67,
+              "2": 143
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729418,
+        "direct": true,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": 212,
+              "2": 35
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": 212,
+              "2": 35
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729419,
+        "direct": false,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": 173,
+              "2": 26
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": 173,
+              "2": 26
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": 173,
+              "2": 26
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": 173,
+              "2": 26
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729420,
+        "direct": true,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": 18,
+              "2": 192
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": 18,
+              "2": 192
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729421,
+        "direct": false,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": -64,
+              "2": 149
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": -64,
+              "2": 149
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": -64,
+              "2": 148
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": -64,
+              "2": 149
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729422,
+        "direct": true,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": 135,
+              "2": -58
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": 135,
+              "2": -58
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729423,
+        "direct": false,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": 144,
+              "2": -75
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": 144,
+              "2": -75
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": 144,
+              "2": -75
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": 144,
+              "2": -75
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729424,
+        "direct": true,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": -78,
+              "2": 137
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": -78,
+              "2": 137
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729425,
+        "direct": false,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": -75,
+              "2": 139
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": -75,
+              "2": 139
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": -67,
+              "2": 137
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": -67,
+              "2": 137
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729426,
+        "direct": true,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": -78,
+              "2": 132
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": -78,
+              "2": 132
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729427,
+        "direct": false,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": -60,
+              "2": 146
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": -60,
+              "2": 146
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": -60,
+              "2": 146
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": -60,
+              "2": 146
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729428,
+        "direct": true,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": -55,
+              "2": 141
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": -56,
+              "2": 147
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729429,
+        "direct": false,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": 52,
+              "2": 198
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": 52,
+              "2": 198
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": 52,
+              "2": 198
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": 52,
+              "2": 198
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729430,
+        "direct": true,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": -67,
+              "2": 157
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": -67,
+              "2": 157
+            }
+          }
+        ]
+      },
+      {
+        "seed": 38729431,
+        "direct": false,
+        "gain": 0,
+        "games": [
+          {
+            "order": [
+              "2-Endgame-v009",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": 188,
+              "2": 25
+            }
+          },
+          {
+            "order": [
+              "2-Endgame-v008",
+              "2-Echo-v002"
+            ],
+            "raw": {
+              "1": 188,
+              "2": 25
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v009"
+            ],
+            "raw": {
+              "1": 150,
+              "2": -69
+            }
+          },
+          {
+            "order": [
+              "2-Echo-v002",
+              "2-Endgame-v008"
+            ],
+            "raw": {
+              "1": 150,
+              "2": -69
+            }
+          }
+        ]
+      }
+    ],
+    "referee_seats_for_changed_cases": [
+      {
+        "seed": 38729414,
+        "host": 1,
+        "start_positions": {
+          "1": 0,
+          "2": 1
+        },
+        "order": [
+          "2-Endgame-v009",
+          "2-Endgame-v008"
+        ],
+        "raw": {
+          "1": 139,
+          "2": -63
+        },
+        "end": [
+          "] 被捕捉！"
+        ]
+      },
+      {
+        "seed": 38729414,
+        "host": 2,
+        "start_positions": {
+          "1": 0,
+          "2": 1
+        },
+        "order": [
+          "2-Endgame-v008",
+          "2-Endgame-v009"
+        ],
+        "raw": {
+          "1": -67,
+          "2": 137
+        },
+        "end": [
+          "] 被捕捉！"
+        ]
+      },
+      {
+        "seed": 38729403,
+        "host": 2,
+        "start_positions": {
+          "2": 0,
+          "1": 1
+        },
+        "order": [
+          "2-Echo-v002",
+          "2-Endgame-v009"
+        ],
+        "raw": {
+          "1": 151,
+          "2": -67
+        },
+        "end": [
+          "] 被捕捉！"
+        ]
+      },
+      {
+        "seed": 38729413,
+        "host": 1,
+        "start_positions": {
+          "2": 0,
+          "1": 1
+        },
+        "order": [
+          "2-Endgame-v009",
+          "2-Echo-v002"
+        ],
+        "raw": {
+          "1": 147,
+          "2": -78
+        },
+        "end": [
+          "] 被捕捉！"
+        ]
+      },
+      {
+        "seed": 38729421,
+        "host": 2,
+        "start_positions": {
+          "2": 0,
+          "1": 1
+        },
+        "order": [
+          "2-Echo-v002",
+          "2-Endgame-v009"
+        ],
+        "raw": {
+          "1": -64,
+          "2": 148
+        },
+        "end": [
+          "] 被捕捉！"
+        ]
+      }
+    ],
+    "same_opponent_coverage": {
+      "maps": 32,
+      "scored_games": 96,
+      "same_opponent_seat_pairs": 32,
+      "pairs_with_action_change": 3,
+      "pairs_with_raw_change": 3,
+      "positive_pairs": 0,
+      "negative_pairs": 0,
+      "candidate_decisions": 433,
+      "parent_decisions": 416
+    },
+    "changed_actions_in_same_opponent_pairs": [
+      {
+        "seed": 38729403,
+        "host": 2,
+        "first_difference": {
+          "candidate": {
+            "round": 2,
+            "step": 6,
+            "sha256": "1f35b8ad30b4c2e6172dfd6a9d62865426800594b158bb435e9eb200f4350fa1",
+            "action": "上",
+            "reason": "回走一步可重新进入已走过的双向门。计入原方向空撞交权后对手追到本格的风险，整组和两组样本都支持返门续走。"
+          },
+          "parent": {
+            "round": 2,
+            "step": 6,
+            "sha256": "9b63a4adf3afa04bf3b0fd960e70525f1aead149e381c845d0aa6bfad28b64e8",
+            "action": "右",
+            "reason": "向右探边。约 55% 的候选会碰壁，新的四面提示可以区分这些候选。"
+          }
+        },
+        "pre_divergence_view_hash_mismatches": 9,
+        "candidate_raw": {
+          "1": 151,
+          "2": -67
+        },
+        "parent_raw": {
+          "1": 197,
+          "2": 36
+        },
+        "delta": 0,
+        "candidate_decisions": 13,
+        "parent_decisions": 12
+      },
+      {
+        "seed": 38729413,
+        "host": 1,
+        "first_difference": {
+          "candidate": {
+            "round": 2,
+            "step": 9,
+            "sha256": "d5575814041e9b5ddebbd8b32aa052b4f552aeecbf04d2c1c43128367b45cf61",
+            "action": "下",
+            "reason": "回走一步可重新进入已走过的双向门。计入原方向空撞交权后对手追到本格的风险，整组和两组样本都支持返门续走。"
+          },
+          "parent": {
+            "round": 2,
+            "step": 9,
+            "sha256": "d5575814041e9b5ddebbd8b32aa052b4f552aeecbf04d2c1c43128367b45cf61",
+            "action": "上",
+            "reason": "向上探索。结合历史墙形和公开轨迹，约 90% 的候选允许该步，继续寻找得分位置。"
+          }
+        },
+        "pre_divergence_view_hash_mismatches": 0,
+        "candidate_raw": {
+          "1": 147,
+          "2": -78
+        },
+        "parent_raw": {
+          "1": 154,
+          "2": -78
+        },
+        "delta": 0,
+        "candidate_decisions": 17,
+        "parent_decisions": 21
+      },
+      {
+        "seed": 38729421,
+        "host": 2,
+        "first_difference": {
+          "candidate": {
+            "round": 3,
+            "step": 6,
+            "sha256": "37d3c2a25d96110729d261c7c012f35b605c422b69e7c2f99abf4692e8b29b9a",
+            "action": "下",
+            "reason": "回走一步可重新进入已走过的双向门。计入原方向空撞交权后对手追到本格的风险，整组和两组样本都支持返门续走。"
+          },
+          "parent": {
+            "round": 3,
+            "step": 6,
+            "sha256": "37d3c2a25d96110729d261c7c012f35b605c422b69e7c2f99abf4692e8b29b9a",
+            "action": "上",
+            "reason": "向上探索。结合历史墙形和公开轨迹，约 90% 的候选允许该步，继续寻找得分位置。"
+          }
+        },
+        "pre_divergence_view_hash_mismatches": 0,
+        "candidate_raw": {
+          "1": -64,
+          "2": 148
+        },
+        "parent_raw": {
+          "1": -64,
+          "2": 149
+        },
+        "delta": 0,
+        "candidate_decisions": 40,
+        "parent_decisions": 20
+      }
+    ],
+    "matched_replay": {
+      "method": "Freeze one seat's exact original views and run both executable binaries on those same bytes. This also controls for the alternate opening image fingerprint observed between natural repeated runs for seed 38729403.",
+      "parent_self_play_seed": 38729414,
+      "parent_self_play_repeated_twice": {
+        "1": -67,
+        "2": 137
+      },
+      "same_input_first_changes": [
+        {
+          "seed": 38729414,
+          "host": 1,
+          "direct": true,
+          "raw": {
+            "1": 139,
+            "2": -63
+          },
+          "first_difference": {
+            "round": 2,
+            "step": 4,
+            "candidate": "下",
+            "parent": "左",
+            "candidate_reason": "回走一步可重新进入已走过的双向门。计入原方向空撞交权后对手追到本格的风险，整组和两组样本都支持返门续走。",
+            "parent_reason": "向左探索。结合历史墙形和公开轨迹，约 80% 的候选允许该步，继续寻找得分位置。",
+            "raw_view_sha256": "728bc289639a57854374d9f7f15a16976654abebd9ad5a86b2a5ec734c34f4d8"
+          }
+        },
+        {
+          "seed": 38729414,
+          "host": 2,
+          "direct": true,
+          "raw": {
+            "1": -67,
+            "2": 137
+          },
+          "first_difference": null
+        },
+        {
+          "seed": 38729403,
+          "host": 2,
+          "direct": false,
+          "raw": {
+            "1": 151,
+            "2": -67
+          },
+          "first_difference": {
+            "round": 2,
+            "step": 6,
+            "candidate": "上",
+            "parent": "右",
+            "candidate_reason": "回走一步可重新进入已走过的双向门。计入原方向空撞交权后对手追到本格的风险，整组和两组样本都支持返门续走。",
+            "parent_reason": "向右探边。约 55% 的候选会碰壁，新的四面提示可以区分这些候选。",
+            "raw_view_sha256": "c161ac99264ef5b13886fcb542db934ff8205519c568565ef38d0f1c3130509d"
+          }
+        },
+        {
+          "seed": 38729413,
+          "host": 1,
+          "direct": false,
+          "raw": {
+            "1": 147,
+            "2": -78
+          },
+          "first_difference": {
+            "round": 2,
+            "step": 9,
+            "candidate": "下",
+            "parent": "上",
+            "candidate_reason": "回走一步可重新进入已走过的双向门。计入原方向空撞交权后对手追到本格的风险，整组和两组样本都支持返门续走。",
+            "parent_reason": "向上探索。结合历史墙形和公开轨迹，约 90% 的候选允许该步，继续寻找得分位置。",
+            "raw_view_sha256": "db5ebb2f91181a1abfdbd68144f857c3c4e93e0f5c09d8558f72f55c5ac68ec7"
+          }
+        },
+        {
+          "seed": 38729421,
+          "host": 2,
+          "direct": false,
+          "raw": {
+            "1": -64,
+            "2": 148
+          },
+          "first_difference": {
+            "round": 3,
+            "step": 6,
+            "candidate": "下",
+            "parent": "上",
+            "candidate_reason": "回走一步可重新进入已走过的双向门。计入原方向空撞交权后对手追到本格的风险，整组和两组样本都支持返门续走。",
+            "parent_reason": "向上探索。结合历史墙形和公开轨迹，约 90% 的候选允许该步，继续寻找得分位置。",
+            "raw_view_sha256": "da6340ea8914f589f854900bf42a3255046f6814fdabcd605bd4a5bca5d21d17"
+          }
+        }
+      ]
+    }
+  }
+}

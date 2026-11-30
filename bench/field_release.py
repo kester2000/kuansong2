@@ -10,6 +10,7 @@ from bench.selection import binary_hash
 from bench.strategy_router import build
 from bench.zero_sum import zero_sum_scores
 from runtime.process.player import decide, player
+from runtime.strategy_names import BY_NAME, strategy_name
 
 
 def audit(directory):
@@ -119,9 +120,12 @@ def release(previous, output, gates, duel_check=None, confirmation_first=None):
                 raise ValueError("overlapping verification maps")
             approvals[size]["walked_stop_check"] = dict(report=(duel_check/"report.json").as_posix(),
                                                         sha256=binary_hash(duel_check/"report.json"))
-    for lane in [*lanes.values(),*exact.values()]:
+    for size, lane in [*lanes.items(), *exact.items()]:
         if binary_hash(Path(lane["path"])) != lane["sha256"]:
             raise ValueError("route input digest mismatch")
+        entry = BY_NAME.get(lane["name"])
+        if entry and lane["sha256"] == entry["sha256"]:
+            lane["name"] = strategy_name(lane["name"], int(size))
     output.mkdir(parents=True,exist_ok=True)
     executable = output / ("kuansong_20261124_lanes_" + output.name)
     build(executable, [Path(lanes[s]["path"]) for s in ("2","3","4")],

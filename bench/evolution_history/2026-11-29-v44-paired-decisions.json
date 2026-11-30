@@ -1,0 +1,31 @@
+{
+  "206040043-3": {
+    "seed": 206040043,
+    "seat": 3,
+    "opponents": [
+      "kuansong_11_23",
+      "greedy_walk",
+      "kuansong_2026_11_25_v54"
+    ],
+    "candidate_raw": {
+      "1": 0,
+      "2": 50,
+      "3": 198,
+      "4": 69
+    },
+    "incumbent_raw": {
+      "1": 0,
+      "2": 50,
+      "3": 198,
+      "4": 129
+    },
+    "zero_sum_seat_gain": 502,
+    "round": 9,
+    "step": 5,
+    "normalized_view_sha256": "42967de85236d6d90b393980471bc581ac16acc624e01d4003a996d17ec2f880",
+    "candidate_action": "上",
+    "incumbent_action": "停止",
+    "candidate_reason": "当前猎物为2号，向上推进并根据墙壁和声响更新判断。",
+    "incumbent_reason": "当前猎物为2号，结束行动并核对捕捉结果。"
+  }
+}

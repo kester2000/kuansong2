@@ -1,0 +1,2797 @@
+{
+  "inputs": {
+    "first_seed": 218020000,
+    "maps": 48,
+    "referee": "4cb01e3c8055e7a84ff5d1776ed9000dd78b00d09a51f0b596a756debccf72aa",
+    "plugin": "d93c50af775d91304ece5713b7f1d777498e584471fc5674a0b53cbea83297cd",
+    "renderer": "c038d234cc18a40e357dced7b136401198ef424a515a4bc0f3007423ff9c9b3d",
+    "fixture": "218c11976be010078fd23f06c5da50970f91d186e1e7cb22f69f00826fc041a4",
+    "versions": {
+      "kuansong_v72.1": "f943e23d576d487dd5f3d82119d0d7b4672333079b038b55ba768fb94de26afa",
+      "handover-scorebound": "dc8699e54ac30076a018b0474a06a86d507b87939f4a06403f154f493a530983"
+    }
+  },
+  "stats": {
+    "1": {
+      "pairs": 48,
+      "trigger_boards": 9,
+      "earlier": 8,
+      "later": 0,
+      "mean_rounds": [
+        11.541666666666666,
+        8.75
+      ],
+      "zero_sum_gain": 83.33333333333333,
+      "changed_outcomes": 2
+    },
+    "2": {
+      "pairs": 48,
+      "trigger_boards": 7,
+      "earlier": 7,
+      "later": 0,
+      "mean_rounds": [
+        7.270833333333333,
+        4.791666666666667
+      ],
+      "zero_sum_gain": 83.33333333333333,
+      "changed_outcomes": 2
+    }
+  },
+  "games": 192,
+  "rows": [
+    {
+      "seed": 218020000,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 25,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 46,
+      "triggered": []
+    },
+    {
+      "seed": 218020000,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 25,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 46,
+      "triggered": []
+    },
+    {
+      "seed": 218020000,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 13,
+        "2": 17
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 11,
+      "triggered": []
+    },
+    {
+      "seed": 218020000,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 13,
+        "2": 17
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 11,
+      "triggered": []
+    },
+    {
+      "seed": 218020001,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 25,
+        "2": 38
+      },
+      "zero_sum": -1000,
+      "rounds": 20,
+      "decisions": 52,
+      "triggered": []
+    },
+    {
+      "seed": 218020001,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 25,
+        "2": 38
+      },
+      "zero_sum": -1000,
+      "rounds": 20,
+      "decisions": 52,
+      "triggered": []
+    },
+    {
+      "seed": 218020001,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 13,
+        "2": 40
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 19,
+      "triggered": []
+    },
+    {
+      "seed": 218020001,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 13,
+        "2": 40
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 19,
+      "triggered": []
+    },
+    {
+      "seed": 218020002,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 36,
+        "2": 14
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 49,
+      "triggered": []
+    },
+    {
+      "seed": 218020002,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 36,
+        "2": 10
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 14,
+      "triggered": [
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020002,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 13,
+        "2": 22
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 11,
+      "triggered": []
+    },
+    {
+      "seed": 218020002,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 13,
+        "2": 22
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 11,
+      "triggered": []
+    },
+    {
+      "seed": 218020003,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 36,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 50,
+      "triggered": []
+    },
+    {
+      "seed": 218020003,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 36,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 50,
+      "triggered": []
+    },
+    {
+      "seed": 218020003,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 9,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 9,
+      "triggered": []
+    },
+    {
+      "seed": 218020003,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 9,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 9,
+      "triggered": []
+    },
+    {
+      "seed": 218020004,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 36,
+        "2": 17
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 51,
+      "triggered": []
+    },
+    {
+      "seed": 218020004,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 36,
+        "2": 17
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 51,
+      "triggered": []
+    },
+    {
+      "seed": 218020004,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 47,
+        "2": 48
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 21,
+      "triggered": []
+    },
+    {
+      "seed": 218020004,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 47,
+        "2": 48
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 21,
+      "triggered": []
+    },
+    {
+      "seed": 218020005,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 25,
+        "2": 0
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 47,
+      "triggered": []
+    },
+    {
+      "seed": 218020005,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 25,
+        "2": 0
+      },
+      "zero_sum": 1000,
+      "rounds": 4,
+      "decisions": 15,
+      "triggered": [
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020005,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 17,
+        "2": 20
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 13,
+      "triggered": []
+    },
+    {
+      "seed": 218020005,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 17,
+        "2": 20
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 13,
+      "triggered": []
+    },
+    {
+      "seed": 218020006,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 31,
+        "2": 17
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 49,
+      "triggered": []
+    },
+    {
+      "seed": 218020006,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 31,
+        "2": 17
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 49,
+      "triggered": []
+    },
+    {
+      "seed": 218020006,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": -82,
+        "2": 139
+      },
+      "zero_sum": 1000,
+      "rounds": 2,
+      "decisions": 16,
+      "triggered": []
+    },
+    {
+      "seed": 218020006,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": -82,
+        "2": 139
+      },
+      "zero_sum": 1000,
+      "rounds": 2,
+      "decisions": 16,
+      "triggered": []
+    },
+    {
+      "seed": 218020007,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 22,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 11,
+      "triggered": []
+    },
+    {
+      "seed": 218020007,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 22,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 11,
+      "triggered": []
+    },
+    {
+      "seed": 218020007,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 0,
+        "2": 25
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 45,
+      "triggered": []
+    },
+    {
+      "seed": 218020007,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 0,
+        "2": 25
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 45,
+      "triggered": []
+    },
+    {
+      "seed": 218020008,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 36,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 52,
+      "triggered": []
+    },
+    {
+      "seed": 218020008,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 36,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 4,
+      "decisions": 20,
+      "triggered": [
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020008,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": -73,
+        "2": 146
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 23,
+      "triggered": []
+    },
+    {
+      "seed": 218020008,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": -73,
+        "2": 146
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 23,
+      "triggered": []
+    },
+    {
+      "seed": 218020009,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 26,
+        "2": 22
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 50,
+      "triggered": []
+    },
+    {
+      "seed": 218020009,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 26,
+        "2": 22
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 50,
+      "triggered": []
+    },
+    {
+      "seed": 218020009,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 9,
+        "2": 45
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 19,
+      "triggered": []
+    },
+    {
+      "seed": 218020009,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 9,
+        "2": 45
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 19,
+      "triggered": []
+    },
+    {
+      "seed": 218020010,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 25,
+        "2": 28
+      },
+      "zero_sum": -1000,
+      "rounds": 20,
+      "decisions": 49,
+      "triggered": []
+    },
+    {
+      "seed": 218020010,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 25,
+        "2": 9
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 11,
+      "triggered": [
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020010,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 9,
+        "2": 18
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 9,
+      "triggered": []
+    },
+    {
+      "seed": 218020010,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 9,
+        "2": 18
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 9,
+      "triggered": []
+    },
+    {
+      "seed": 218020011,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 25,
+        "2": 18
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 12,
+      "triggered": []
+    },
+    {
+      "seed": 218020011,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 25,
+        "2": 18
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 12,
+      "triggered": []
+    },
+    {
+      "seed": 218020011,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 6,
+        "2": 22
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 45,
+      "triggered": []
+    },
+    {
+      "seed": 218020011,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 6,
+        "2": 22
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 11,
+      "triggered": [
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020012,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 173,
+        "2": -91
+      },
+      "zero_sum": 1000,
+      "rounds": 2,
+      "decisions": 31,
+      "triggered": []
+    },
+    {
+      "seed": 218020012,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 173,
+        "2": -91
+      },
+      "zero_sum": 1000,
+      "rounds": 2,
+      "decisions": 31,
+      "triggered": []
+    },
+    {
+      "seed": 218020012,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 0,
+        "2": 22
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 11,
+      "triggered": []
+    },
+    {
+      "seed": 218020012,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 0,
+        "2": 22
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 11,
+      "triggered": []
+    },
+    {
+      "seed": 218020013,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 183,
+        "2": 0
+      },
+      "zero_sum": 1000,
+      "rounds": 2,
+      "decisions": 10,
+      "triggered": []
+    },
+    {
+      "seed": 218020013,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 183,
+        "2": 0
+      },
+      "zero_sum": 1000,
+      "rounds": 2,
+      "decisions": 10,
+      "triggered": []
+    },
+    {
+      "seed": 218020013,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 13,
+        "2": 28
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 13,
+      "triggered": []
+    },
+    {
+      "seed": 218020013,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 13,
+        "2": 28
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 13,
+      "triggered": []
+    },
+    {
+      "seed": 218020014,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 30,
+        "2": 22
+      },
+      "zero_sum": 1000,
+      "rounds": 4,
+      "decisions": 15,
+      "triggered": []
+    },
+    {
+      "seed": 218020014,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 30,
+        "2": 22
+      },
+      "zero_sum": 1000,
+      "rounds": 4,
+      "decisions": 15,
+      "triggered": []
+    },
+    {
+      "seed": 218020014,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 19,
+        "2": 28
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 48,
+      "triggered": []
+    },
+    {
+      "seed": 218020014,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 9,
+        "2": 28
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 12,
+      "triggered": [
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020015,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 22,
+        "2": 18
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 13,
+      "triggered": []
+    },
+    {
+      "seed": 218020015,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 22,
+        "2": 18
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 13,
+      "triggered": []
+    },
+    {
+      "seed": 218020015,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 25,
+        "2": 13
+      },
+      "zero_sum": -1000,
+      "rounds": 20,
+      "decisions": 47,
+      "triggered": []
+    },
+    {
+      "seed": 218020015,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 9,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 10,
+      "triggered": [
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020016,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 32,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 16,
+      "triggered": []
+    },
+    {
+      "seed": 218020016,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 32,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 16,
+      "triggered": []
+    },
+    {
+      "seed": 218020016,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 13,
+        "2": 28
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 14,
+      "triggered": []
+    },
+    {
+      "seed": 218020016,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 13,
+        "2": 28
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 14,
+      "triggered": []
+    },
+    {
+      "seed": 218020017,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 22,
+        "2": 9
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 45,
+      "triggered": []
+    },
+    {
+      "seed": 218020017,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 22,
+        "2": 9
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 11,
+      "triggered": [
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020017,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 9,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 9,
+      "triggered": []
+    },
+    {
+      "seed": 218020017,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 9,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 9,
+      "triggered": []
+    },
+    {
+      "seed": 218020018,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 17,
+        "2": 33
+      },
+      "zero_sum": -1000,
+      "rounds": 20,
+      "decisions": 49,
+      "triggered": []
+    },
+    {
+      "seed": 218020018,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 17,
+        "2": 33
+      },
+      "zero_sum": -1000,
+      "rounds": 20,
+      "decisions": 49,
+      "triggered": []
+    },
+    {
+      "seed": 218020018,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 19,
+        "2": 30
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 13,
+      "triggered": []
+    },
+    {
+      "seed": 218020018,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 19,
+        "2": 30
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 13,
+      "triggered": []
+    },
+    {
+      "seed": 218020019,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 20,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 13,
+      "triggered": []
+    },
+    {
+      "seed": 218020019,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 20,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 13,
+      "triggered": []
+    },
+    {
+      "seed": 218020019,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 33,
+        "2": 22
+      },
+      "zero_sum": -1000,
+      "rounds": 20,
+      "decisions": 49,
+      "triggered": []
+    },
+    {
+      "seed": 218020019,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 9,
+        "2": 22
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 10,
+      "triggered": [
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020020,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 22,
+        "2": 9
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 47,
+      "triggered": []
+    },
+    {
+      "seed": 218020020,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 22,
+        "2": 9
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 47,
+      "triggered": []
+    },
+    {
+      "seed": 218020020,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 9,
+        "2": 17
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 12,
+      "triggered": []
+    },
+    {
+      "seed": 218020020,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 9,
+        "2": 17
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 12,
+      "triggered": []
+    },
+    {
+      "seed": 218020021,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 28,
+        "2": 43
+      },
+      "zero_sum": -1000,
+      "rounds": 20,
+      "decisions": 53,
+      "triggered": []
+    },
+    {
+      "seed": 218020021,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 28,
+        "2": 43
+      },
+      "zero_sum": -1000,
+      "rounds": 20,
+      "decisions": 53,
+      "triggered": []
+    },
+    {
+      "seed": 218020021,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 9,
+        "2": 22
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 10,
+      "triggered": []
+    },
+    {
+      "seed": 218020021,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 9,
+        "2": 22
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 10,
+      "triggered": []
+    },
+    {
+      "seed": 218020022,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 22,
+        "2": 17
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 48,
+      "triggered": []
+    },
+    {
+      "seed": 218020022,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 22,
+        "2": 17
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 48,
+      "triggered": []
+    },
+    {
+      "seed": 218020022,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 9,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 9,
+      "triggered": []
+    },
+    {
+      "seed": 218020022,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 9,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 9,
+      "triggered": []
+    },
+    {
+      "seed": 218020023,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 25,
+        "2": 9
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 45,
+      "triggered": []
+    },
+    {
+      "seed": 218020023,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 25,
+        "2": 9
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 45,
+      "triggered": []
+    },
+    {
+      "seed": 218020023,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 9,
+        "2": 22
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 12,
+      "triggered": []
+    },
+    {
+      "seed": 218020023,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 9,
+        "2": 22
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 12,
+      "triggered": []
+    },
+    {
+      "seed": 218020024,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 40,
+        "2": 17
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 18,
+      "triggered": []
+    },
+    {
+      "seed": 218020024,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 40,
+        "2": 17
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 18,
+      "triggered": []
+    },
+    {
+      "seed": 218020024,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 22,
+        "2": 30
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 50,
+      "triggered": []
+    },
+    {
+      "seed": 218020024,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 6,
+        "2": 30
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 12,
+      "triggered": [
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020025,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 28,
+        "2": 9
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 49,
+      "triggered": []
+    },
+    {
+      "seed": 218020025,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 28,
+        "2": 9
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 49,
+      "triggered": []
+    },
+    {
+      "seed": 218020025,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 17,
+        "2": 22
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 12,
+      "triggered": []
+    },
+    {
+      "seed": 218020025,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 17,
+        "2": 22
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 12,
+      "triggered": []
+    },
+    {
+      "seed": 218020026,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 72,
+        "2": 9
+      },
+      "zero_sum": 1000,
+      "rounds": 4,
+      "decisions": 18,
+      "triggered": []
+    },
+    {
+      "seed": 218020026,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 72,
+        "2": 9
+      },
+      "zero_sum": 1000,
+      "rounds": 4,
+      "decisions": 18,
+      "triggered": []
+    },
+    {
+      "seed": 218020026,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 13,
+        "2": 25
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 13,
+      "triggered": []
+    },
+    {
+      "seed": 218020026,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 13,
+        "2": 25
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 13,
+      "triggered": []
+    },
+    {
+      "seed": 218020027,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 47,
+        "2": 9
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 10,
+      "triggered": []
+    },
+    {
+      "seed": 218020027,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 47,
+        "2": 9
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 10,
+      "triggered": []
+    },
+    {
+      "seed": 218020027,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 9,
+        "2": 18
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 9,
+      "triggered": []
+    },
+    {
+      "seed": 218020027,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 9,
+        "2": 18
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 9,
+      "triggered": []
+    },
+    {
+      "seed": 218020028,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 27,
+        "2": 22
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 13,
+      "triggered": []
+    },
+    {
+      "seed": 218020028,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 27,
+        "2": 22
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 13,
+      "triggered": []
+    },
+    {
+      "seed": 218020028,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 9,
+        "2": 33
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 14,
+      "triggered": []
+    },
+    {
+      "seed": 218020028,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 9,
+        "2": 33
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 14,
+      "triggered": []
+    },
+    {
+      "seed": 218020029,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 25,
+        "2": 40
+      },
+      "zero_sum": -1000,
+      "rounds": 20,
+      "decisions": 53,
+      "triggered": []
+    },
+    {
+      "seed": 218020029,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 25,
+        "2": 40
+      },
+      "zero_sum": -1000,
+      "rounds": 20,
+      "decisions": 53,
+      "triggered": []
+    },
+    {
+      "seed": 218020029,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 9,
+        "2": 18
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 9,
+      "triggered": []
+    },
+    {
+      "seed": 218020029,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 9,
+        "2": 18
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 9,
+      "triggered": []
+    },
+    {
+      "seed": 218020030,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 33,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 18,
+      "triggered": []
+    },
+    {
+      "seed": 218020030,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 33,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 18,
+      "triggered": []
+    },
+    {
+      "seed": 218020030,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 13,
+        "2": 17
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 12,
+      "triggered": []
+    },
+    {
+      "seed": 218020030,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 13,
+        "2": 17
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 12,
+      "triggered": []
+    },
+    {
+      "seed": 218020031,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 22,
+        "2": 18
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 11,
+      "triggered": []
+    },
+    {
+      "seed": 218020031,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 22,
+        "2": 18
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 11,
+      "triggered": []
+    },
+    {
+      "seed": 218020031,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 35,
+        "2": 25
+      },
+      "zero_sum": -1000,
+      "rounds": 20,
+      "decisions": 51,
+      "triggered": []
+    },
+    {
+      "seed": 218020031,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 35,
+        "2": 25
+      },
+      "zero_sum": -1000,
+      "rounds": 20,
+      "decisions": 51,
+      "triggered": []
+    },
+    {
+      "seed": 218020032,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 22,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 11,
+      "triggered": []
+    },
+    {
+      "seed": 218020032,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 22,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 11,
+      "triggered": []
+    },
+    {
+      "seed": 218020032,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 13,
+        "2": 17
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 47,
+      "triggered": []
+    },
+    {
+      "seed": 218020032,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 13,
+        "2": 17
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 47,
+      "triggered": []
+    },
+    {
+      "seed": 218020033,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 28,
+        "2": 32
+      },
+      "zero_sum": -1000,
+      "rounds": 20,
+      "decisions": 52,
+      "triggered": []
+    },
+    {
+      "seed": 218020033,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 28,
+        "2": 32
+      },
+      "zero_sum": -1000,
+      "rounds": 20,
+      "decisions": 52,
+      "triggered": [
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020033,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 22,
+        "2": 25
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 16,
+      "triggered": []
+    },
+    {
+      "seed": 218020033,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 22,
+        "2": 25
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 16,
+      "triggered": []
+    },
+    {
+      "seed": 218020034,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 31,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 14,
+      "triggered": []
+    },
+    {
+      "seed": 218020034,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 31,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 14,
+      "triggered": []
+    },
+    {
+      "seed": 218020034,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 9,
+        "2": 25
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 47,
+      "triggered": []
+    },
+    {
+      "seed": 218020034,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 9,
+        "2": 25
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 13,
+      "triggered": [
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020035,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 193,
+        "2": 9
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 16,
+      "triggered": []
+    },
+    {
+      "seed": 218020035,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 193,
+        "2": 9
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 16,
+      "triggered": []
+    },
+    {
+      "seed": 218020035,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 22,
+        "2": 22
+      },
+      "zero_sum": 0,
+      "rounds": 3,
+      "decisions": 16,
+      "triggered": []
+    },
+    {
+      "seed": 218020035,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 22,
+        "2": 22
+      },
+      "zero_sum": 0,
+      "rounds": 3,
+      "decisions": 16,
+      "triggered": []
+    },
+    {
+      "seed": 218020036,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 18,
+        "2": 20
+      },
+      "zero_sum": -1000,
+      "rounds": 20,
+      "decisions": 48,
+      "triggered": []
+    },
+    {
+      "seed": 218020036,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 18,
+        "2": 9
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 9,
+      "triggered": [
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020036,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 9,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 9,
+      "triggered": []
+    },
+    {
+      "seed": 218020036,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 9,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 9,
+      "triggered": []
+    },
+    {
+      "seed": 218020037,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 30,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 13,
+      "triggered": []
+    },
+    {
+      "seed": 218020037,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 30,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 13,
+      "triggered": []
+    },
+    {
+      "seed": 218020037,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 9,
+        "2": 38
+      },
+      "zero_sum": 1000,
+      "rounds": 4,
+      "decisions": 18,
+      "triggered": []
+    },
+    {
+      "seed": 218020037,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 9,
+        "2": 38
+      },
+      "zero_sum": 1000,
+      "rounds": 4,
+      "decisions": 18,
+      "triggered": []
+    },
+    {
+      "seed": 218020038,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 31,
+        "2": 9
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 47,
+      "triggered": []
+    },
+    {
+      "seed": 218020038,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 31,
+        "2": 9
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 47,
+      "triggered": []
+    },
+    {
+      "seed": 218020038,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 9,
+        "2": 22
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 10,
+      "triggered": []
+    },
+    {
+      "seed": 218020038,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 9,
+        "2": 22
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 10,
+      "triggered": []
+    },
+    {
+      "seed": 218020039,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 43,
+        "2": 9
+      },
+      "zero_sum": 1000,
+      "rounds": 4,
+      "decisions": 20,
+      "triggered": []
+    },
+    {
+      "seed": 218020039,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 43,
+        "2": 9
+      },
+      "zero_sum": 1000,
+      "rounds": 4,
+      "decisions": 20,
+      "triggered": []
+    },
+    {
+      "seed": 218020039,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 17,
+        "2": 33
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 16,
+      "triggered": []
+    },
+    {
+      "seed": 218020039,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 17,
+        "2": 33
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 16,
+      "triggered": []
+    },
+    {
+      "seed": 218020040,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 22,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 12,
+      "triggered": []
+    },
+    {
+      "seed": 218020040,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 22,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 12,
+      "triggered": []
+    },
+    {
+      "seed": 218020040,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 18,
+        "2": 45
+      },
+      "zero_sum": 1000,
+      "rounds": 4,
+      "decisions": 18,
+      "triggered": []
+    },
+    {
+      "seed": 218020040,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 18,
+        "2": 45
+      },
+      "zero_sum": 1000,
+      "rounds": 4,
+      "decisions": 18,
+      "triggered": []
+    },
+    {
+      "seed": 218020041,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 31,
+        "2": 25
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 52,
+      "triggered": []
+    },
+    {
+      "seed": 218020041,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 31,
+        "2": 6
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 14,
+      "triggered": [
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020041,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 9,
+        "2": 18
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 9,
+      "triggered": []
+    },
+    {
+      "seed": 218020041,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 9,
+        "2": 18
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 9,
+      "triggered": []
+    },
+    {
+      "seed": 218020042,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 28,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 49,
+      "triggered": []
+    },
+    {
+      "seed": 218020042,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 28,
+        "2": 9
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 14,
+      "triggered": [
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020042,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 9,
+        "2": 18
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 9,
+      "triggered": []
+    },
+    {
+      "seed": 218020042,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 9,
+        "2": 18
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 9,
+      "triggered": []
+    },
+    {
+      "seed": 218020043,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 13,
+        "2": 9
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 9,
+      "triggered": []
+    },
+    {
+      "seed": 218020043,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 13,
+        "2": 9
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 9,
+      "triggered": []
+    },
+    {
+      "seed": 218020043,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 9,
+        "2": 20
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 45,
+      "triggered": []
+    },
+    {
+      "seed": 218020043,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 9,
+        "2": 20
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 11,
+      "triggered": [
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020044,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 27,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 13,
+      "triggered": []
+    },
+    {
+      "seed": 218020044,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 27,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 13,
+      "triggered": []
+    },
+    {
+      "seed": 218020044,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 36,
+        "2": 33
+      },
+      "zero_sum": -1000,
+      "rounds": 20,
+      "decisions": 51,
+      "triggered": []
+    },
+    {
+      "seed": 218020044,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 36,
+        "2": 33
+      },
+      "zero_sum": -1000,
+      "rounds": 20,
+      "decisions": 51,
+      "triggered": []
+    },
+    {
+      "seed": 218020045,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 82,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 4,
+      "decisions": 24,
+      "triggered": []
+    },
+    {
+      "seed": 218020045,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 82,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 4,
+      "decisions": 24,
+      "triggered": []
+    },
+    {
+      "seed": 218020045,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 9,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 9,
+      "triggered": []
+    },
+    {
+      "seed": 218020045,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 9,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 9,
+      "triggered": []
+    },
+    {
+      "seed": 218020046,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 22,
+        "2": 9
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 10,
+      "triggered": []
+    },
+    {
+      "seed": 218020046,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 22,
+        "2": 9
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 10,
+      "triggered": []
+    },
+    {
+      "seed": 218020046,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 25,
+        "2": 28
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 52,
+      "triggered": []
+    },
+    {
+      "seed": 218020046,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 25,
+        "2": 28
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 52,
+      "triggered": []
+    },
+    {
+      "seed": 218020047,
+      "seat": 1,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 25,
+        "2": 17
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 48,
+      "triggered": []
+    },
+    {
+      "seed": 218020047,
+      "seat": 1,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 25,
+        "2": 17
+      },
+      "zero_sum": 1000,
+      "rounds": 20,
+      "decisions": 48,
+      "triggered": []
+    },
+    {
+      "seed": 218020047,
+      "seat": 2,
+      "version": "kuansong_v72.1",
+      "scores": {
+        "1": 9,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 9,
+      "triggered": []
+    },
+    {
+      "seed": 218020047,
+      "seat": 2,
+      "version": "handover-scorebound",
+      "scores": {
+        "1": 9,
+        "2": 13
+      },
+      "zero_sum": 1000,
+      "rounds": 3,
+      "decisions": 9,
+      "triggered": []
+    }
+  ],
+  "verified_turn_order_for_triggered_games": [
+    {
+      "seed": 218020002,
+      "runner_slot": 1,
+      "referee_turn_order": 0,
+      "triggered": [
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020005,
+      "runner_slot": 1,
+      "referee_turn_order": 0,
+      "triggered": [
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020008,
+      "runner_slot": 1,
+      "referee_turn_order": 0,
+      "triggered": [
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020010,
+      "runner_slot": 1,
+      "referee_turn_order": 0,
+      "triggered": [
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020011,
+      "runner_slot": 2,
+      "referee_turn_order": 0,
+      "triggered": [
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020014,
+      "runner_slot": 2,
+      "referee_turn_order": 0,
+      "triggered": [
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020015,
+      "runner_slot": 2,
+      "referee_turn_order": 0,
+      "triggered": [
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020017,
+      "runner_slot": 1,
+      "referee_turn_order": 0,
+      "triggered": [
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020019,
+      "runner_slot": 2,
+      "referee_turn_order": 0,
+      "triggered": [
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020024,
+      "runner_slot": 2,
+      "referee_turn_order": 0,
+      "triggered": [
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020033,
+      "runner_slot": 1,
+      "referee_turn_order": 0,
+      "triggered": [
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020034,
+      "runner_slot": 2,
+      "referee_turn_order": 0,
+      "triggered": [
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020036,
+      "runner_slot": 1,
+      "referee_turn_order": 0,
+      "triggered": [
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020041,
+      "runner_slot": 1,
+      "referee_turn_order": 0,
+      "triggered": [
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020042,
+      "runner_slot": 1,
+      "referee_turn_order": 0,
+      "triggered": [
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 218020043,
+      "runner_slot": 2,
+      "referee_turn_order": 0,
+      "triggered": [
+        [
+          3,
+          0
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1403 @@
+{
+  "5986": [
+    {
+      "round": 1,
+      "role": "宽松",
+      "step": 1,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 81
+    },
+    {
+      "round": 1,
+      "role": "宽松",
+      "step": 2,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 81
+    },
+    {
+      "round": 1,
+      "role": "宽松",
+      "step": 3,
+      "blocked": true,
+      "base": 81,
+      "also_walls": 81,
+      "also_catalog": 81
+    },
+    {
+      "round": 1,
+      "role": "黑桃三",
+      "step": 1,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 81
+    },
+    {
+      "round": 1,
+      "role": "黑桃三",
+      "step": 2,
+      "blocked": true,
+      "base": 81,
+      "also_walls": 80
+    },
+    {
+      "round": 2,
+      "role": "宽松",
+      "step": 1,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 80
+    },
+    {
+      "round": 2,
+      "role": "宽松",
+      "step": 2,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 80
+    },
+    {
+      "round": 2,
+      "role": "宽松",
+      "step": 3,
+      "blocked": true,
+      "base": 81,
+      "also_walls": 80,
+      "also_catalog": 80
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 1,
+      "blocked": true,
+      "base": 81,
+      "also_walls": 78
+    },
+    {
+      "round": 3,
+      "role": "宽松",
+      "step": 1,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 78
+    },
+    {
+      "round": 3,
+      "role": "宽松",
+      "step": 2,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 78
+    },
+    {
+      "round": 3,
+      "role": "宽松",
+      "step": 3,
+      "blocked": true,
+      "base": 81,
+      "also_walls": 78,
+      "also_catalog": 78
+    },
+    {
+      "round": 3,
+      "role": "黑桃三",
+      "step": 1,
+      "blocked": true,
+      "base": 81,
+      "also_walls": 78
+    },
+    {
+      "round": 4,
+      "role": "宽松",
+      "step": 1,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 78
+    },
+    {
+      "round": 4,
+      "role": "宽松",
+      "step": 2,
+      "blocked": false,
+      "base": 80,
+      "also_walls": 77
+    },
+    {
+      "round": 4,
+      "role": "宽松",
+      "step": 3,
+      "blocked": false,
+      "base": 80,
+      "also_walls": 77
+    },
+    {
+      "round": 4,
+      "role": "宽松",
+      "step": 4,
+      "blocked": false,
+      "base": 16,
+      "also_walls": 16,
+      "also_catalog": 16
+    },
+    {
+      "round": 4,
+      "role": "宽松",
+      "step": 5,
+      "blocked": false,
+      "base": 16,
+      "also_walls": 16
+    },
+    {
+      "round": 4,
+      "role": "宽松",
+      "step": 6,
+      "blocked": false,
+      "base": 16,
+      "also_walls": 16
+    },
+    {
+      "round": 4,
+      "role": "宽松",
+      "step": 7,
+      "blocked": false,
+      "base": 16,
+      "also_walls": 16
+    },
+    {
+      "round": 4,
+      "role": "宽松",
+      "step": 8,
+      "blocked": false,
+      "base": 16,
+      "also_walls": 16
+    },
+    {
+      "round": 4,
+      "role": "宽松",
+      "step": 9,
+      "blocked": false,
+      "base": 16,
+      "also_walls": 16
+    },
+    {
+      "round": 4,
+      "role": "宽松",
+      "step": 10,
+      "blocked": false,
+      "base": 16,
+      "also_walls": 16
+    },
+    {
+      "round": 4,
+      "role": "宽松",
+      "step": 11,
+      "blocked": false,
+      "base": 16,
+      "also_walls": 16,
+      "also_catalog": 16
+    },
+    {
+      "round": 4,
+      "role": "黑桃三",
+      "step": 1,
+      "blocked": false,
+      "base": 15,
+      "also_walls": 15
+    },
+    {
+      "round": 4,
+      "role": "黑桃三",
+      "step": 2,
+      "blocked": false,
+      "base": 15,
+      "also_walls": 15
+    },
+    {
+      "round": 4,
+      "role": "黑桃三",
+      "step": 3,
+      "blocked": false,
+      "base": 15,
+      "also_walls": 15
+    },
+    {
+      "round": 4,
+      "role": "黑桃三",
+      "step": 4,
+      "blocked": false,
+      "base": 15,
+      "also_walls": 15
+    },
+    {
+      "round": 4,
+      "role": "黑桃三",
+      "step": 5,
+      "blocked": false,
+      "base": 15,
+      "also_walls": 15
+    },
+    {
+      "round": 4,
+      "role": "黑桃三",
+      "step": 6,
+      "blocked": false,
+      "base": 15,
+      "also_walls": 15
+    },
+    {
+      "round": 4,
+      "role": "黑桃三",
+      "step": 7,
+      "blocked": true,
+      "base": 15,
+      "also_walls": 11
+    }
+  ],
+  "6060": [
+    {
+      "round": 1,
+      "role": "黑桃三",
+      "step": 1,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 81
+    },
+    {
+      "round": 1,
+      "role": "黑桃三",
+      "step": 2,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 81
+    },
+    {
+      "round": 1,
+      "role": "黑桃三",
+      "step": 3,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 81
+    },
+    {
+      "round": 1,
+      "role": "黑桃三",
+      "step": 4,
+      "blocked": true,
+      "base": 81,
+      "also_walls": 81
+    },
+    {
+      "round": 1,
+      "role": "宽松",
+      "step": 1,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 81
+    },
+    {
+      "round": 1,
+      "role": "宽松",
+      "step": 2,
+      "blocked": false,
+      "base": 79,
+      "also_walls": 79
+    },
+    {
+      "round": 1,
+      "role": "宽松",
+      "step": 3,
+      "blocked": false,
+      "base": 79,
+      "also_walls": 79,
+      "also_catalog": 78
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 1,
+      "blocked": false,
+      "base": 79,
+      "also_walls": 79
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 2,
+      "blocked": false,
+      "base": 78,
+      "also_walls": 78
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 3,
+      "blocked": false,
+      "base": 77,
+      "also_walls": 77
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 4,
+      "blocked": false,
+      "base": 77,
+      "also_walls": 77
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 5,
+      "blocked": false,
+      "base": 76,
+      "also_walls": 76
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 6,
+      "blocked": true,
+      "base": 76,
+      "also_walls": 76
+    }
+  ],
+  "6100": [
+    {
+      "round": 1,
+      "role": "宽松",
+      "step": 1,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 81
+    },
+    {
+      "round": 1,
+      "role": "宽松",
+      "step": 2,
+      "blocked": true,
+      "base": 81,
+      "also_walls": 81,
+      "also_catalog": 81
+    },
+    {
+      "round": 1,
+      "role": "黑桃三",
+      "step": 1,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 81
+    },
+    {
+      "round": 1,
+      "role": "黑桃三",
+      "step": 2,
+      "blocked": true,
+      "base": 81,
+      "also_walls": 81
+    },
+    {
+      "round": 2,
+      "role": "宽松",
+      "step": 1,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 81
+    },
+    {
+      "round": 2,
+      "role": "宽松",
+      "step": 2,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 81
+    },
+    {
+      "round": 2,
+      "role": "宽松",
+      "step": 3,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 80
+    },
+    {
+      "round": 2,
+      "role": "宽松",
+      "step": 4,
+      "blocked": true,
+      "base": 81,
+      "also_walls": 80,
+      "also_catalog": 80
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 1,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 80
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 2,
+      "blocked": true,
+      "base": 81,
+      "also_walls": 79
+    },
+    {
+      "round": 3,
+      "role": "宽松",
+      "step": 1,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 79
+    },
+    {
+      "round": 3,
+      "role": "宽松",
+      "step": 2,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 79
+    },
+    {
+      "round": 3,
+      "role": "宽松",
+      "step": 3,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 79
+    },
+    {
+      "round": 3,
+      "role": "宽松",
+      "step": 4,
+      "blocked": true,
+      "base": 81,
+      "also_walls": 79,
+      "also_catalog": 77
+    },
+    {
+      "round": 3,
+      "role": "黑桃三",
+      "step": 1,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 79
+    },
+    {
+      "round": 3,
+      "role": "黑桃三",
+      "step": 2,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 78
+    },
+    {
+      "round": 3,
+      "role": "黑桃三",
+      "step": 3,
+      "blocked": true,
+      "base": 81,
+      "also_walls": 76
+    },
+    {
+      "round": 4,
+      "role": "宽松",
+      "step": 1,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 74
+    },
+    {
+      "round": 4,
+      "role": "宽松",
+      "step": 2,
+      "blocked": true,
+      "base": 81,
+      "also_walls": 73,
+      "also_catalog": 68
+    },
+    {
+      "round": 4,
+      "role": "黑桃三",
+      "step": 1,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 73
+    },
+    {
+      "round": 4,
+      "role": "黑桃三",
+      "step": 2,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 73
+    },
+    {
+      "round": 5,
+      "role": "宽松",
+      "step": 1,
+      "blocked": true,
+      "base": 81,
+      "also_walls": 73,
+      "also_catalog": 68
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 1,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 72
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 2,
+      "blocked": false,
+      "base": 77,
+      "also_walls": 67
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 3,
+      "blocked": false,
+      "base": 77,
+      "also_walls": 67
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 4,
+      "blocked": false,
+      "base": 77,
+      "also_walls": 67
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 5,
+      "blocked": false,
+      "base": 77,
+      "also_walls": 66
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 6,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 62
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 7,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 62
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 8,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 62
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 9,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 62
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 10,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 62
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 11,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 62
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 12,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 62
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 13,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 62
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 14,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 62
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 15,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 62
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 16,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 62
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 17,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 62
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 18,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 61
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 19,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 60
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 20,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 60
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 21,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 59
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 22,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 58
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 23,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 58
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 24,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 58
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 25,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 58
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 26,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 58
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 27,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 58
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 28,
+      "blocked": false,
+      "base": 70,
+      "also_walls": 57
+    },
+    {
+      "round": 5,
+      "role": "黑桃三",
+      "step": 29,
+      "blocked": false,
+      "base": 70,
+      "also_walls": 57
+    }
+  ],
+  "6202": [
+    {
+      "round": 1,
+      "role": "黑桃三",
+      "step": 1,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 81
+    },
+    {
+      "round": 1,
+      "role": "黑桃三",
+      "step": 2,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 81
+    },
+    {
+      "round": 1,
+      "role": "宽松",
+      "step": 1,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 81
+    },
+    {
+      "round": 1,
+      "role": "宽松",
+      "step": 2,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 81
+    },
+    {
+      "round": 1,
+      "role": "宽松",
+      "step": 3,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 81,
+      "also_catalog": 81
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 1,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 81
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 2,
+      "blocked": false,
+      "base": 80,
+      "also_walls": 80
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 3,
+      "blocked": false,
+      "base": 79,
+      "also_walls": 79
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 4,
+      "blocked": false,
+      "base": 79,
+      "also_walls": 79
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 5,
+      "blocked": false,
+      "base": 78,
+      "also_walls": 78
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 6,
+      "blocked": false,
+      "base": 77,
+      "also_walls": 77
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 7,
+      "blocked": false,
+      "base": 77,
+      "also_walls": 77
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 8,
+      "blocked": false,
+      "base": 76,
+      "also_walls": 76
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 9,
+      "blocked": true,
+      "base": 76,
+      "also_walls": 75
+    },
+    {
+      "round": 2,
+      "role": "宽松",
+      "step": 1,
+      "blocked": false,
+      "base": 76,
+      "also_walls": 75,
+      "also_catalog": 50
+    },
+    {
+      "round": 3,
+      "role": "黑桃三",
+      "step": 1,
+      "blocked": false,
+      "base": 76,
+      "also_walls": 75
+    },
+    {
+      "round": 3,
+      "role": "黑桃三",
+      "step": 2,
+      "blocked": false,
+      "base": 75,
+      "also_walls": 74
+    },
+    {
+      "round": 3,
+      "role": "黑桃三",
+      "step": 3,
+      "blocked": false,
+      "base": 74,
+      "also_walls": 73
+    },
+    {
+      "round": 3,
+      "role": "黑桃三",
+      "step": 4,
+      "blocked": false,
+      "base": 74,
+      "also_walls": 73
+    },
+    {
+      "round": 3,
+      "role": "黑桃三",
+      "step": 5,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 72
+    },
+    {
+      "round": 3,
+      "role": "黑桃三",
+      "step": 6,
+      "blocked": true,
+      "base": 73,
+      "also_walls": 71
+    },
+    {
+      "round": 3,
+      "role": "宽松",
+      "step": 1,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 71
+    },
+    {
+      "round": 3,
+      "role": "宽松",
+      "step": 2,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 69
+    },
+    {
+      "round": 3,
+      "role": "宽松",
+      "step": 3,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 69
+    },
+    {
+      "round": 3,
+      "role": "宽松",
+      "step": 4,
+      "blocked": true,
+      "base": 73,
+      "also_walls": 67,
+      "also_catalog": 31
+    },
+    {
+      "round": 4,
+      "role": "黑桃三",
+      "step": 1,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 67
+    },
+    {
+      "round": 4,
+      "role": "黑桃三",
+      "step": 2,
+      "blocked": false,
+      "base": 72,
+      "also_walls": 66
+    },
+    {
+      "round": 4,
+      "role": "黑桃三",
+      "step": 3,
+      "blocked": false,
+      "base": 71,
+      "also_walls": 64
+    },
+    {
+      "round": 4,
+      "role": "黑桃三",
+      "step": 4,
+      "blocked": false,
+      "base": 71,
+      "also_walls": 64
+    },
+    {
+      "round": 4,
+      "role": "黑桃三",
+      "step": 5,
+      "blocked": false,
+      "base": 70,
+      "also_walls": 63
+    },
+    {
+      "round": 4,
+      "role": "黑桃三",
+      "step": 6,
+      "blocked": false,
+      "base": 69,
+      "also_walls": 62
+    },
+    {
+      "round": 4,
+      "role": "黑桃三",
+      "step": 7,
+      "blocked": true,
+      "base": 69,
+      "also_walls": 61
+    },
+    {
+      "round": 4,
+      "role": "宽松",
+      "step": 1,
+      "blocked": false,
+      "base": 69,
+      "also_walls": 61
+    },
+    {
+      "round": 4,
+      "role": "宽松",
+      "step": 2,
+      "blocked": false,
+      "base": 69,
+      "also_walls": 61
+    },
+    {
+      "round": 4,
+      "role": "宽松",
+      "step": 3,
+      "blocked": false,
+      "base": 69,
+      "also_walls": 61
+    },
+    {
+      "round": 4,
+      "role": "宽松",
+      "step": 4,
+      "blocked": true,
+      "base": 69,
+      "also_walls": 56,
+      "also_catalog": 16
+    }
+  ],
+  "6613": [
+    {
+      "round": 1,
+      "role": "宽松",
+      "step": 1,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 81
+    },
+    {
+      "round": 1,
+      "role": "宽松",
+      "step": 2,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 81
+    },
+    {
+      "round": 1,
+      "role": "宽松",
+      "step": 3,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 81
+    },
+    {
+      "round": 1,
+      "role": "宽松",
+      "step": 4,
+      "blocked": true,
+      "base": 81,
+      "also_walls": 81,
+      "also_catalog": 81
+    },
+    {
+      "round": 1,
+      "role": "黑桃三",
+      "step": 1,
+      "blocked": false,
+      "base": 78,
+      "also_walls": 78
+    },
+    {
+      "round": 1,
+      "role": "黑桃三",
+      "step": 2,
+      "blocked": false,
+      "base": 78,
+      "also_walls": 78
+    },
+    {
+      "round": 1,
+      "role": "黑桃三",
+      "step": 3,
+      "blocked": false,
+      "base": 76,
+      "also_walls": 76
+    },
+    {
+      "round": 1,
+      "role": "黑桃三",
+      "step": 4,
+      "blocked": false,
+      "base": 76,
+      "also_walls": 76
+    },
+    {
+      "round": 1,
+      "role": "黑桃三",
+      "step": 5,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 73
+    },
+    {
+      "round": 1,
+      "role": "黑桃三",
+      "step": 6,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 73
+    },
+    {
+      "round": 1,
+      "role": "黑桃三",
+      "step": 7,
+      "blocked": false,
+      "base": 73,
+      "also_walls": 73
+    }
+  ],
+  "6641": [
+    {
+      "round": 1,
+      "role": "宽松",
+      "step": 1,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 81
+    },
+    {
+      "round": 1,
+      "role": "宽松",
+      "step": 2,
+      "blocked": true,
+      "base": 81,
+      "also_walls": 81,
+      "also_catalog": 81
+    },
+    {
+      "round": 1,
+      "role": "黑桃三",
+      "step": 1,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 80
+    },
+    {
+      "round": 1,
+      "role": "黑桃三",
+      "step": 2,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 80
+    },
+    {
+      "round": 1,
+      "role": "黑桃三",
+      "step": 3,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 80
+    },
+    {
+      "round": 1,
+      "role": "黑桃三",
+      "step": 4,
+      "blocked": true,
+      "base": 81,
+      "also_walls": 80
+    },
+    {
+      "round": 2,
+      "role": "宽松",
+      "step": 1,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 80
+    },
+    {
+      "round": 2,
+      "role": "宽松",
+      "step": 2,
+      "blocked": false,
+      "base": 81,
+      "also_walls": 80
+    },
+    {
+      "round": 2,
+      "role": "宽松",
+      "step": 3,
+      "blocked": false,
+      "base": 79,
+      "also_walls": 79
+    },
+    {
+      "round": 2,
+      "role": "宽松",
+      "step": 4,
+      "blocked": false,
+      "base": 15,
+      "also_walls": 15,
+      "also_catalog": 14
+    },
+    {
+      "round": 2,
+      "role": "宽松",
+      "step": 5,
+      "blocked": false,
+      "base": 15,
+      "also_walls": 15
+    },
+    {
+      "round": 2,
+      "role": "宽松",
+      "step": 6,
+      "blocked": false,
+      "base": 15,
+      "also_walls": 15
+    },
+    {
+      "round": 2,
+      "role": "宽松",
+      "step": 7,
+      "blocked": false,
+      "base": 4,
+      "also_walls": 4,
+      "also_catalog": 4
+    },
+    {
+      "round": 2,
+      "role": "宽松",
+      "step": 8,
+      "blocked": false,
+      "base": 4,
+      "also_walls": 4
+    },
+    {
+      "round": 2,
+      "role": "宽松",
+      "step": 9,
+      "blocked": false,
+      "base": 2,
+      "also_walls": 2,
+      "also_catalog": 2
+    },
+    {
+      "round": 2,
+      "role": "宽松",
+      "step": 10,
+      "blocked": false,
+      "base": 2,
+      "also_walls": 2
+    },
+    {
+      "round": 2,
+      "role": "宽松",
+      "step": 11,
+      "blocked": false,
+      "base": 2,
+      "also_walls": 2,
+      "also_catalog": 2
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 1,
+      "blocked": false,
+      "base": 2,
+      "also_walls": 2
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 2,
+      "blocked": false,
+      "base": 2,
+      "also_walls": 2
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 3,
+      "blocked": false,
+      "base": 2,
+      "also_walls": 2
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 4,
+      "blocked": false,
+      "base": 2,
+      "also_walls": 2
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 5,
+      "blocked": false,
+      "base": 2,
+      "also_walls": 2
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 6,
+      "blocked": false,
+      "base": 2,
+      "also_walls": 2
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 7,
+      "blocked": false,
+      "base": 2,
+      "also_walls": 2
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 8,
+      "blocked": false,
+      "base": 2,
+      "also_walls": 2
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 9,
+      "blocked": false,
+      "base": 2,
+      "also_walls": 2
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 10,
+      "blocked": false,
+      "base": 2,
+      "also_walls": 2
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 11,
+      "blocked": false,
+      "base": 2,
+      "also_walls": 2
+    },
+    {
+      "round": 2,
+      "role": "黑桃三",
+      "step": 12,
+      "blocked": false,
+      "base": 2,
+      "also_walls": 2
+    }
+  ]
+}

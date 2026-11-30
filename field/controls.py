@@ -1,7 +1,10 @@
 """Group controls for the 2.0 field session."""
+import json
 import re
 import time
 from pathlib import Path
+
+from runtime.strategy_names import executable_name, strategy_name
 
 HELP = ("宽松：加入后自动参赛。\n"
         "#宽松 加入｜#宽松 退出｜#宽松 战绩｜#宽松 版本｜#宽松 帮助\n"
@@ -51,6 +54,26 @@ def plain(event):
         return body.strip()
     return "".join(p["data"].get("text","") if p.get("type")=="text" else
                    "" if p.get("type")=="reply" else "\ufffc" for p in body or []).strip()
+
+
+def strategy_version(executable):
+    player = Path(executable)
+    fallback = f"当前 C++ 策略：{strategy_name(executable_name(player))}"
+    try:
+        versions = json.loads(Path(str(player) + ".versions.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return fallback
+    if not isinstance(versions, dict) or not all(
+            isinstance(versions.get(str(size)), str) and re.fullmatch(r"[\w.+-]+", versions[str(size)])
+            for size in range(2, 9)):
+        return fallback
+    versions = {str(size): strategy_name(versions[str(size)], size) for size in range(2, 9)}
+    lines = ["当前 C++ 策略", f"2 人：{versions['2']}", f"3 人：{versions['3']}"]
+    if len({versions[str(size)] for size in range(4, 9)}) == 1:
+        lines.append(f"4+ 人：{versions['4']}")
+    else:
+        lines.extend(f"{size} 人：{versions[str(size)]}" for size in range(4, 9))
+    return "\n".join(lines)
 
 
 class Controls:
@@ -119,7 +142,7 @@ class Controls:
         if help_requested:
             return await reply(HELP.replace("#宽松",fields[0]))
         if body == "版本":
-            return await reply(f"当前 C++ 策略：{Path(c['player']).stem}")
+            return await reply(strategy_version(c["player"]))
         if not self.settings.get("enabled",True):
             return True
         other = self.session.active_group and self.session.active_group != c["group"]

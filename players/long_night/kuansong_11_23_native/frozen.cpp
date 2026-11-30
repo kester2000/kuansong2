@@ -1,3 +1,6 @@
+#ifdef KUANSONG_ARCHIPELAGO
+#include "../archipelago.hpp"
+#endif
 #define night frozen_entry
 #ifdef KUANSONG_CORE_PLANNER
 #include "core/narration.hpp"

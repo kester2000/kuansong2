@@ -1,0 +1,25 @@
+{
+  "210020083-2": {
+    "seed": 210020083,
+    "seat": 2,
+    "opponents": [
+      "kuansong_2026_11_25_v54"
+    ],
+    "candidate_raw": {
+      "1": -63,
+      "2": 154
+    },
+    "incumbent_raw": {
+      "1": 144,
+      "2": -55
+    },
+    "zero_sum_seat_gain": 2000,
+    "round": 3,
+    "step": 1,
+    "normalized_view_sha256": "55ce6c751a2827f1ef65f0fc3f88e29d34b33e478ae08f1cfc7f921fdf8ce721",
+    "candidate_action": "下",
+    "incumbent_action": "右",
+    "candidate_reason": "向下探索。结合历史墙形和公开轨迹，约 70% 的候选允许该步，继续寻找得分位置。",
+    "incumbent_reason": "向右试走。按地形与公开步数，剩余 10 步内有路线可能抵达逃生舱或完成点杀。"
+  }
+}

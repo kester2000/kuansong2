@@ -1,0 +1,35 @@
+{
+  "package_sha256": "c2a8f8292a11bbd3f6a6e7ac286352b2a41cb1dd100d01c4285d95611a5b3c37",
+  "revisions": {
+    "v44": {
+      "commit": "a4d7754c20be949eff32a8f62c775f9d6a561182",
+      "target": "kuansong_2026_11_24_v44",
+      "source_archive_sha256": "6a9fed82da142e1d0ec81fb7fcffb0a056b3818a0eac446306d45f05c6516dd7",
+      "archived_sha256": "e4a9be17116cbb4a39b8ba5a709116831e84d70739f4282d214f75bb8cdec44b",
+      "rebuilt_sha256": "e4a9be17116cbb4a39b8ba5a709116831e84d70739f4282d214f75bb8cdec44b",
+      "same_binary": true,
+      "same_machine_code": true,
+      "differing_sections": []
+    },
+    "v60": {
+      "commit": "e353542afce72120a5a076f524d18c5439091c7a",
+      "target": "kuansong_2026_11_25_v60",
+      "source_archive_sha256": "d7555ab4ad21b83120674d6bb53306103aea299eda2be44ea12827a3a8dc589b",
+      "archived_sha256": "9c7179f6501bd957aa34d399a48f796a26517bf426af8a144841514c616df89a",
+      "rebuilt_sha256": "9c7179f6501bd957aa34d399a48f796a26517bf426af8a144841514c616df89a",
+      "same_binary": true,
+      "same_machine_code": true,
+      "differing_sections": []
+    },
+    "v72": {
+      "commit": "3ed9834be76a2c8a9668d4e83ae280fbbc4f994a",
+      "target": "kuansong_2026_11_27_v72",
+      "source_archive_sha256": "785156bf2c9cfae28eff3ed31496b39a3673ac08835e686ad535380b668d7d54",
+      "archived_sha256": "7dd5cf2cda6f5241faf2a67d49f7ad34c9b704f326dc0d60bc8cb89b27ac0955",
+      "rebuilt_sha256": "7dd5cf2cda6f5241faf2a67d49f7ad34c9b704f326dc0d60bc8cb89b27ac0955",
+      "same_binary": true,
+      "same_machine_code": true,
+      "differing_sections": []
+    }
+  }
+}

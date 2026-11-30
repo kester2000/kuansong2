@@ -238,6 +238,15 @@ struct Pool {
             return;
         }
         if(!constrainEdge(w,p,e.arg,e.dash==e.arg,!blocked))return;
+#ifdef KUANSONG_PUBLIC_EDGES_207
+        if(e.bearing!=-3){
+            const int q=step(p,e.arg);
+            bool permanent=true;
+            each(w.domain[slot(p)],[&](int b){if(rawWall(b,p,e.arg)>=3)permanent=false;});
+            each(w.domain[slot(q)],[&](int b){if(rawWall(b,q,e.arg^1)>=3)permanent=false;});
+            if(permanent)w.revealed.publicEdge(a,p,e.arg,e.dash==e.arg,blocked);
+        }
+#endif
         if(blocked){if(reduce(w))out.push_back(w);return;}
         land(w,a,step(p,e.arg),e,out,false);
     }

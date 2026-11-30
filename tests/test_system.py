@@ -95,6 +95,50 @@ class FieldTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(self.db.flag("paused"))
         self.driver.send_group.assert_awaited_once()
 
+    async def test_reconnect_resumes_after_unknown_send_without_repeating_it(self):
+        for raw in (self.opening,self.secret):
+            await self.session.ingest(raw,self.driver)
+        self.driver.send_group.side_effect = RuntimeError("delivery not confirmed")
+        with self.assertRaises(RuntimeError):
+            await self.session.ingest(self.turn,self.driver)
+        self.session.close()
+        self.session = Session(self.config,self.db)
+        self.driver.send_group.side_effect = None
+        # Both messages fall within one second and the old prompt anchors the page.
+        advanced = message(4,("1",),"[第 1 步] 向 上 移动\n请继续行动（剩余时间 413 秒）")
+        advanced["time"] = self.turn["time"]
+        self.driver.call.side_effect = [{"messages":[self.turn,advanced]}, {"messages":[self.secret]}]
+        with patch("field.history.time.time",return_value=advanced["time"]+1):
+            await catch_up(self.driver,self.config,self.session)
+        await self.session.ingest(advanced,self.driver)
+        self.assertEqual(self.driver.send_group.await_count,2)
+        self.assertEqual(self.db.db.execute("SELECT seq,receipt FROM actions ORDER BY seq").fetchall(),
+                         [(3,None),(4,"receipt-1")])
+        self.session.close()
+        self.session = Session(self.config,self.db)
+        self.assertFalse(self.db.flag("paused"))
+
+    async def test_unconfirmed_action_resumes_next_round_after_history_gap(self):
+        for raw in (self.opening,self.secret):
+            await self.session.ingest(raw,self.driver)
+        self.driver.send_group.side_effect = TimeoutError()
+        with self.assertRaises(TimeoutError):
+            await self.session.ingest(self.turn,self.driver)
+        self.driver.call.side_effect = [{"messages":[]}]
+        with self.assertRaisesRegex(ValueError,"boundary missing"):
+            await catch_up(self.driver,self.config,self.session)
+        self.driver.call.side_effect = [{"messages":[self.turn]}, {"messages":[self.secret]}]
+        await catch_up(self.driver,self.config,self.session)
+        await self.session.ingest(message(4,"请 ",("1",)," 在公屏选择方向移动"),self.driver)
+        self.driver.send_group.assert_awaited_once()
+        self.driver.send_group.side_effect = None
+        await self.session.ingest(message(5,"主阶段 >> 第 3 回合"),self.driver)
+        await self.session.ingest(message(6,"请 ",("1",)," 在公屏选择方向移动"),self.driver)
+        self.assertEqual(self.driver.send_group.await_count,2)
+        self.session.close()
+        self.session = Session(self.config,self.db)
+        self.assertFalse(self.db.flag("paused"))
+
     async def test_gap_recovery_is_silent(self):
         await self.session.ingest(self.opening,self.driver)
         await self.session.ingest(self.secret,self.driver)

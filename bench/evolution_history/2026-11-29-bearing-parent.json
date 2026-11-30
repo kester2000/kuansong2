@@ -1,0 +1,32 @@
+{
+  "loss": {
+    "seed": 200020013,
+    "seat": 2,
+    "parent": "kuansong_v72.1",
+    "parent_hash": "f943e23d576d487dd5f3d82119d0d7b4672333079b038b55ba768fb94de26afa",
+    "parent_raw": {
+      "1": 146,
+      "2": -50
+    },
+    "child_raw": {
+      "1": 146,
+      "2": -50
+    },
+    "same_choices": true
+  },
+  "gain": {
+    "seed": 200020029,
+    "seat": 1,
+    "parent": "kuansong_v72.1",
+    "parent_hash": "f943e23d576d487dd5f3d82119d0d7b4672333079b038b55ba768fb94de26afa",
+    "parent_raw": {
+      "1": 148,
+      "2": -72
+    },
+    "child_raw": {
+      "1": 148,
+      "2": -72
+    },
+    "same_choices": true
+  }
+}
